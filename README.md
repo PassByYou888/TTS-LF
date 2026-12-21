@@ -1,9 +1,9 @@
 # TTS-LF — 多引擎文本转语音 × LingoFuse 服务（接入 Pascal）
 
-> **状态（2026-12-21，v0.1.0，开源前整理完成，远端仓库尚未创建/推送）**：
+> **状态（2026-12-22，v0.1.0，已开源并推送到 Gitee：<https://gitee.com/passbyyou888/TTS-LF>）**：
 > 服务骨架 + 8 个现代高人气 TTS 引擎注册表已落地；
 > **Kokoro-82M v1.1（sherpa-onnx，C++ ONNX 运行时）与 MeloTTS 中文 两个引擎已实测跑通**
-> （Python LingoFuse 客户端 + Pascal 客户端 + Q 盘命令行自检 Demo 11/11 PASS，2026-12-21 22:53 复测）。
+> （Python LingoFuse 客户端 + Pascal 客户端 + Q 盘命令行自检 Demo 11/11 PASS，2026-12-22 00:03 推送前复测）。
 > 其余 6 个引擎（CosyVoice2 / GPT-SoVITS v2 / IndexTTS-2 / Spark-TTS / VoxCPM2 / Chatterbox）
 > 模型权重已下载在校验清单中，适配器与环境待补齐（`enabled=false`）。
 > Python 服务源码、`vendor/lingofuse` 绑定、模型清单/下载脚本、依赖清单、构建运行指南、平台兼容性规范均已入库；模型权重与 LingoFuse 原生 DLL 不入库。
@@ -165,7 +165,7 @@ end;
 - **硬件 / 环境**：Tesla P40 24 GB（CUDA 12.6 可用，驱动 551.78）；Python 3.14.7 服务端；envs\sherpa（3.11.18 + sherpa-onnx 2.0.4）；envs\torchbase（3.11.18 + torch 2.6.0+cu124 + transformers 4.27.4）
 - **Kokoro 自检**：12 字中文 → 2.505 s @24 kHz，synth 0.709 s（RTF 0.283），`ok: true`
 - **MeloTTS 自检**：干净上游 2091453 + 通用补丁 + 离线 `bert_map`，19 字中文 → 3.804 s @44.1 kHz，synth 7.226 s（RTF 1.9），`ok: true`
-- **Pascal 自检**：`_1500_TTS_CLI.exe --auto`（22:53）→ 11/11 PASS，exit 0，53.1 s；Kokoro 4.81 s @24 kHz synth 1.33 s RTF 0.28；MeloTTS 5.69 s @44.1 kHz synth 10.35 s RTF 1.82
+- **Pascal 自检**：`_1500_TTS_CLI.exe --auto`（23:47 提交后复测）→ 11/11 PASS，exit 0；Kokoro 4.82 s @24 kHz synth 1.62 s RTF 0.34；MeloTTS 5.73 s @44.1 kHz synth 10.15 s RTF 1.77
 - **MeloTTS GPU 对照**：同样文本 P40 上 10.1 s（RTF 3.12）反而比 CPU 慢，因此默认 `device="cpu"`
 - **Delphi 编译兼容**：Studio 37.0 `dcc32` / `dcc64` 编译 5 个 TTS 单元 exit 0（L2，仅编译）
 - **模型下载/校验**：本地 `download_models.py --check` 11/11 组模型完整；模型已上传自有 ModelScope 仓库 `PassByYou888/tts-lf-models`（514 个文件、32,814,147,198 B），`melotts-zh` 与 `kokoro` 从自有仓库实拉 + SHA256 复核通过；上游 `upstream` 与 `hf` 源保留为切换开关
@@ -177,7 +177,7 @@ end;
 2. 命令行 Demo 为主；**LCL 可视化自检台与截图尚未制作**（参考 `Q:\CTranslate2Pascal_Demo` 的 `_1499_CTranslate2_LCL`）。
 3. 长文本未分句切分（`max_text_chars=2000` 内整段送入引擎）；参考音频克隆（CosyVoice2 / GPT-SoVITS / IndexTTS-2 的 zero-shot）将在对应适配器加入 `reference_audio/ref_text` 参数。
 4. 模型已上传到自有 ModelScope 仓库 `PassByYou888/tts-lf-models`（revision `master`，公开；510 个模型文件 + 模型卡/清单/校验文件），下载脚本默认从该仓库拉取，可用 `--source upstream` 或 `--source hf` 切回上游。
-5. **远端仓库尚未创建/推送**（本地分支 `main` 已有提交；按 Z-KB Gitee 流程在 AIBASE1 建仓并推送，尚未执行）。提交目标按知识库流程为 Gitee `passbyyou888/TTS-LF`，最终以用户确认为准。
+5. **Gitee 仓库已公开**：<https://gitee.com/passbyyou888/TTS-LF>（公开仓库，默认分支 `main`，16 个逻辑分组提交，964 个受控文件，Apache-2.0；2026-12-22 00:03 由 AIBASE1 SSH 推送并复核）。后续更新按 Z-KB《Gitee 更新代码标准流程》推进。
 6. 仅 Windows x64 验证；Linux / macOS / 其它编译器未实测，详见 [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md)。
 
 ## 9. 许可与归属
