@@ -1,0 +1,8 @@
+04:14:10  service version=0.1.0 engines=8 default=kokoro
+04:14:11  queued segment 1 role=旁白 engine=kokoro voice=3 chars=26
+04:14:11  queued segment 2 role=林夏 engine=kokoro voice=10 chars=12
+04:14:11  queued segment 3 role=周屿 engine=melotts voice=ZH chars=14
+04:15:09  segment 1 ok role=旁白 engine=kokoro audio=U:\TTS-LF\out\tts_kokoro_20261222_041411_001.wav duration=5.750 sample_rate=24000 synth=1.996 rtf=0.347 bytes=276068
+04:15:09  segment 2 ok role=林夏 engine=kokoro audio=U:\TTS-LF\out\tts_kokoro_20261222_041419_002.wav duration=2.868 sample_rate=24000 synth=1.057 rtf=0.368 bytes=137700
+04:15:09  segment 3 ok role=周屿 engine=melotts audio=U:\TTS-LF\out\tts_melotts_20261222_041420_003.wav duration=2.732 sample_rate=44100 synth=10.460 rtf=3.829 bytes=240998
+04:15:11  shot ok: Q:\TTSPascal_Demo\Binary\1502_dubbing_test.png (True 1280x840)

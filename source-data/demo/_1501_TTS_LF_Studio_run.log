@@ -1,0 +1,4 @@
+04:13:39  service version=0.1.0 engines=8 default=kokoro
+04:13:41  synth start engine=kokoro voice=3 speed=1.00 chars=19
+04:13:48  synth ok engine=kokoro voice=3 audio=U:\TTS-LF\out\tts_kokoro_20261222_041341_001.wav duration=4.210 sample_rate=24000 synth=1.365 rtf=0.324 bytes=202114
+04:13:49  shot ok: Q:\TTSPascal_Demo\Binary\1501_studio_test.png (True 1280x840)

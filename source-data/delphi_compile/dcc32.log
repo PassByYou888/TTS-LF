@@ -7,7 +7,7 @@ Q:\TTSPascal_Demo\Common\lingofuse_import.pas(892) Warning: W1000 Symbol 'UTF8De
 Q:\TTSPascal_Demo\Common\lingofuse_import.pas(903) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
 Q:\TTSPascal_Demo\Common\lingofuse_import.pas(1059) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
 Q:\TTSPascal_Demo\Common\lingofuse_import.pas(1305) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
-Q:\TTSPascal_Demo\Common\TTS.Service.Manager.pas(101) Warning: W1050 WideChar reduced to byte char in set expressions.  Consider using 'CharInSet' function in 'System.SysUtils' unit, or 'TCharHelper.IsInArray' function in 'System.Character' unit.
-Q:\TTSPascal_Demo\Common\TTS.Service.Manager.pas(128) Warning: W1057 Implicit string cast from 'RawByteString' to 'string'
-Q:\TTSPascal_Demo\Common\TTS.Service.Manager.pas(483) Hint: H2077 Value assigned to 'asked' never used
-165997 lines, 1.91 seconds, 2395872 bytes code, 93604 bytes data.
+Q:\TTSPascal_Demo\Common\TTS.Service.Manager.pas(103) Warning: W1050 WideChar reduced to byte char in set expressions.  Consider using 'CharInSet' function in 'System.SysUtils' unit, or 'TCharHelper.IsInArray' function in 'System.Character' unit.
+Q:\TTSPascal_Demo\Common\TTS.Service.Manager.pas(475) Hint: H2077 Value assigned to 'asked' never used
+Q:\TTSPascal_Demo\Common\TTS.Facade.pas(126) Hint: H2077 Value assigned to 'TTTSFacade.EnsureReady' never used
+166326 lines, 2.30 seconds, 2395928 bytes code, 93604 bytes data.
