@@ -211,7 +211,7 @@ C:\Python314\python.exe -X utf8 tests\lf_client_smoke.py ipc:tts kokoro
 
 ### 7.1 FPC 3.2.2（已运行验证，L1）
 
-被测工程位于作者机器 `Q:\TTSPascal_Demo`，其 `Common` 目录是 `clients\pascal\` 7 个单元的副本，`_1500_TTS_CLI\tts_demo_cli.lpr` 与仓库 `clients\pascal\demo\tts_demo_cli.lpr` 相同。在仓库内直接编译的做法：
+被测工程位于作者机器 `Q:\TTSPascal_Demo`，其 `Common` 目录是 `clients\pascal\` 8 个 Pascal 单元（6 个 TTS 接口单元 + lingofuse_import/helper）的副本，`_1500_TTS_CLI\tts_demo_cli.lpr` 与仓库 `clients\pascal\demo\tts_demo_cli.lpr` 相同。在仓库内直接编译的做法：
 
 ```powershell
 # 准备输出目录与 DCU 临时目录
@@ -230,7 +230,7 @@ New-Item -ItemType Directory -Force -Path .\Temp\dcu, .\Binary | Out-Null
 - 作者机器实测命令（Q 盘工程）：
   `cd Q:\TTSPascal_Demo\_1500_TTS_CLI; & 'C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi -Fu'Q:\TTSPascal_Demo\Common' -Fu'C:\zc\rootlink' -Fu'C:\zc\rootlink\LingoFuse\pascal' -FU'Q:\TTSPascal_Demo\Temp\dcu\_1500_TTS_CLI' -o'Q:\TTSPascal_Demo\Binary\_1500_TTS_CLI.exe' tts_demo_cli.lpr`
 - 运行前把 `deploy\` 下 4 个 DLL 复制到 exe 同级目录，并设置环境变量：
-  - `TTS_LF_ROOT`：TTS-LF 仓库目录（默认依次找 exe 向上 4 级、`D:\git\TTS-LF`）。
+  - `TTS_LF_ROOT`：TTS-LF 服务脚本目录（**优先级最高**：`TTS_LF_ROOT` → exe 向上 4 级 → 开发树 `D:\git\TTS-LF`；实测指向 `U:\TTS-LF\app` 时自动拉起 U 盘服务并输出到 `U:\TTS-LF\out\`）。
   - `TTS_LF_PYTHON`：服务端 Python（默认 `C:\Python314\python.exe`）。
 - 运行全量自检（自动拉起服务 → 11 项检查 → 停止服务）：
 
@@ -240,29 +240,65 @@ New-Item -ItemType Directory -Force -Path .\Temp\dcu, .\Binary | Out-Null
 .\Binary\tts_demo_cli.exe --synth --engine=kokoro --text="你好，世界"
 ```
 
-预期：`--auto` 约 50 秒，11/11 PASS（service_ready、client_connect、info、list_engines、list_voices_kokoro、synth_kokoro、synth_melotts、error_unknown_engine、error_empty_text、workers_ready、service_stopped），并生成 `_1500_TTS_CLI_result.json`、`_1500_TTS_CLI_run.log`。仓库 `source-data\demo\` 保存了最近一次 11/11 PASS 的结果 JSON 与运行日志。
+预期：`--auto` 约 50–80 秒，11/11 PASS（service_ready、client_connect、info、list_engines、list_voices_kokoro、synth_kokoro、synth_melotts、error_unknown_engine、error_empty_text、workers_ready、service_stopped），并生成 `_1500_TTS_CLI_result.json`、`_1500_TTS_CLI_run.log`。仓库 `source-data\demo\` 保存了最近一次 11/11 PASS 的结果 JSON 与运行日志。
 
 ### 7.2 Delphi 37.0（编译兼容验证，L2）
 
-仓库提供最小冒烟工程 `clients\pascal\demo\TTSDelphiCompileTest.dpr`（`uses System.SysUtils, TTS.Types, TTS.Json, TTS.Protocol, TTS.Client, TTS.Service.Manager`）。在 RAD Studio 37.0 命令行环境（`rsvars.bat`）下执行：
+仓库提供最小冒烟工程 `clients\pascal\demo\TTSDelphiCompileTest.dpr`（`uses System.SysUtils, TTS.Types, TTS.Json, TTS.Protocol, TTS.Client, TTS.Service.Manager, TTS.Facade`）。在 RAD Studio 37.0 命令行环境（`rsvars.bat`）下执行：
 
 ```bat
 call "C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\rsvars.bat"
 set "BDSLIB=C:\Program Files (x86)\Embarcadero\Studio\37.0\lib"
 cd /d <工作目录>\delphi_compile
 
-dcc32.exe -B -Q -NS"System;System.Win;Winapi;Vcl;Data;Xml;Web" ^
-  -U"D:\git\TTS-LF\clients\pascal" -I"D:\git\TTS-LF\clients\pascal" ^
+dcc32.exe -B -Q -NSSystem ^
+  -U"%BDSLIB%\win32\release;%BDSLIB%\win32\debug;D:\git\TTS-LF\clients\pascal;C:\zc\rootlink;C:\zc\rootlink\LingoFuse\pascal" ^
+  -I"D:\git\TTS-LF\clients\pascal;C:\zc\rootlink;C:\zc\rootlink\LingoFuse\pascal" ^
   -NU".\dcu32" -E"." TTSDelphiCompileTest.dpr > dcc32.log 2>&1
 
-dcc64.exe -B -Q -NS"System;System.Win;Winapi;Vcl;Data;Xml;Web" ^
-  -U"D:\git\TTS-LF\clients\pascal" -I"D:\git\TTS-LF\clients\pascal" ^
+dcc64.exe -B -Q -NSSystem ^
+  -U"%BDSLIB%\win64\release;%BDSLIB%\win64\debug;D:\git\TTS-LF\clients\pascal;C:\zc\rootlink;C:\zc\rootlink\LingoFuse\pascal" ^
+  -I"D:\git\TTS-LF\clients\pascal;C:\zc\rootlink;C:\zc\rootlink\LingoFuse\pascal" ^
   -NU".\dcu64" -E"." TTSDelphiCompileTest.dpr > dcc64.log 2>&1
 ```
 
-作者机器实测（2026-12-21）：`dcc32` 与 `dcc64` 均 exit 0，日志无 Error/Fatal（仅 Warning/Hint），生成 `TTSDelphiCompileTest.exe`（约 4.1 MB）。完整日志见 `source-data\delphi_compile\dcc32.log` 与 `dcc64.log`。
+作者机器实测（2026-12-22，更新 TTS.Facade 后复编）：`dcc32` 与 `dcc64` 均 exit 0，日志无 Error/Fatal（仅 Warning/Hint），覆盖 6 个 TTS 接口单元（含 `TTS.Facade.pas`）。完整日志见 `source-data\delphi_compile\dcc32.log` 与 `dcc64.log`。
 
 注意：这里只声明“Delphi 37.0 Win32 / Win64 编译兼容（L2）”，不声明 Delphi 运行期验证；Delphi 运行 Demo 未提供，Pascal 运行验收以 FPC 3.2.2 为准。若直接运行 `dcc32` 报 `F2613 Unit 'SysUtils' not found`，说明没有先 `call rsvars.bat` 或未设置 `BDSLIB` / `-NS` 命名空间参数。
+
+### 7.3 LCL 图形 Demo（Windows x64 + Lazarus 4.8 / FPC 3.2.2，已运行验证）
+
+仓库 `demos\pascal\` 提供两个面向应用层用户的图形 Demo，界面正文使用 12pt 及以上字号，真实运行截图见仓库 `demos\screenshots\` 与 `README.md` §10。
+
+- **`_1501_TTS_LF_Studio`（TTS-LF 语音工坊）** — 用途：单段文本合成、7 引擎切换、音色/语速调整、真实 WAV 波形与时长/采样率/RTF 指标预览、试听与打开输出目录。点击路径：打开程序 → 在「输入文案」输入文字 → 点击「选择引擎」卡片（如 Kokoro）→ 点击「音色」选择 → 拖动「语速」→ 点击「开始合成」→ 点击右侧「试听这段语音」（或左下「试听」）→ 点击「打开输出目录」。截图：`demos/screenshots/1501_tts_lf_studio.jpg`。
+- **`_1502_TTS_LF_Dubbing`（有声剧场 · 多角色配音工坊）** — 用途：多角色对白分段合成、时间轴与总时长/平均 RTF 统计、单段试听与整段顺播。点击路径：打开程序 → 在左侧三张角色卡文本框修改台词 → 点击「重新合成全剧」→ 点击角色卡右侧播放按钮或右侧「成片片段」行试听单段 → 点击「播放全剧」→ 点击「打开输出目录」。截图：`demos/screenshots/1502_tts_lf_dubbing.jpg`。
+
+**公共依赖与编译：**
+
+- 需要 Lazarus 4.8 / FPC 3.2.2（`C:\lazarus\lazbuild.exe`），并把 4 个 LingoFuse DLL 复制到 exe 同级目录；模型、引擎 venv 与 `TTS_LAB_ROOT` 按本文 §4–§5 准备。
+- LPI 的搜索路径已写入 `..\..\..\clients\pascal;..\Common;C:\zc\rootlink;C:\zc\rootlink\LingoFuse\pascal`，输出目录为 `..\Binary\`（作者机器对应 `Q:\TTSPascal_Demo\Binary\`）。
+- 作者机器实测编译（工程副本在 `Q:\TTSPascal_Demo`）：
+
+```powershell
+& 'C:\lazarus\lazbuild.exe' 'Q:\TTSPascal_Demo\_1501_TTS_LF_Studio\_1501_TTS_LF_Studio.lpi'
+& 'C:\lazarus\lazbuild.exe' 'Q:\TTSPascal_Demo\_1502_TTS_LF_Dubbing\_1502_TTS_LF_Dubbing.lpi'
+```
+
+**运行与自动截图：**
+
+```powershell
+# 推荐先把 TTS_LF_ROOT 指向服务目录（U 盘部署时为 U:\TTS-LF\app），并确保 4 个 DLL 在 exe 同级
+$env:TTS_LF_ROOT = 'U:\TTS-LF\app'
+$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+
+# 交互模式：直接双击 exe；自动模式：真实合成、截屏、写结果 JSON/日志并以 exit code 0 退出
+.\Binary\_1501_TTS_LF_Studio.exe --auto --endpoint=ipc:tts_lf --shot=.\Binary\1501_studio.png
+.\Binary\_1502_TTS_LF_Dubbing.exe --auto --endpoint=ipc:tts_lf --shot=.\Binary\1502_dubbing.png
+```
+
+- 两个 Demo 都内置 `TTTSServiceManager`/`TTTSClient`：可附着已启动的 LingoFuse 服务，也可在 `TTS_LF_ROOT` 指向正确目录时由 Demo 自动拉起服务；`1501` 的自动模式结束时会请求关闭由它连接的服务，便于无人值守测试。
+- 自动模式在 exe 同目录生成 `_1501_TTS_LF_Studio_result.json` / `_1501_TTS_LF_Studio_run.log` 与 `_1502_TTS_LF_Dubbing_result.json` / `_1502_TTS_LF_Dubbing_run.log`；截图由 `PrintWindow(PW_RENDERFULLCONTENT)` 抓取，1280×840，不含鼠标指针，统一转 JPG（质量 50）入库。
+- 2026-12-22 实测（真实 U 盘服务 `U:\TTS-LF\app` + 端点 `ipc:tts_lf`）：`_1501_TTS_LF_Studio.exe` exit 0，Kokoro 中文默认音色 #3，4.21 s @24 kHz，synth 1.365 s，RTF 0.324，真实波形 62 根包络；`_1502_TTS_LF_Dubbing.exe` exit 0，3/3 角色分段成功（Kokoro ×2 + MeloTTS），总时长 11.35 s，平均 RTF 1.515。证据归档在 `source-data\demo\`。
 
 ## 8. 其它脚本与行为说明
 
@@ -296,6 +332,7 @@ dcc64.exe -B -Q -NS"System;System.Win;Winapi;Vcl;Data;Xml;Web" ^
 - **GPT-SoVITS v2**：GPU CUDA 实测 `ok: true`，32 kHz，5.14 s，synth 21.166 s，RTF 4.118（含冷启动 wall 95.1 s）
 - **CosyVoice2**：GPU CUDA 实测 `ok: true`，24 kHz，3.24 s，synth 7.904 s，RTF 2.440（含冷启动 wall 85.3 s）
 - **Python 客户端冒烟**：`tests\lf_client_smoke.py ipc:tts <engine>` 逐个引擎对 U 盘常驻服务测试 7/7 PASS；证据归档在 `source-data\lingofuse_smoke\`（含 `SMOKE_SUMMARY.txt` 与 `lf_smoke_<engine>.log`）
-- **Pascal 自检**：`_1500_TTS_CLI.exe --auto` 对 U 盘常驻服务附着测试 11/11 PASS，exit 0（Kokoro 与 MeloTTS 合成输出到 `U:\TTS-LF\out\`）
-- **Delphi 兼容**：Studio 37.0 `dcc32` / `dcc64` 编译 5 个 TTS 单元 exit 0（L2，仅编译）
+- **Pascal 自检**：`_1500_TTS_CLI.exe --auto` 通过 `TTS_LF_ROOT=U:\TTS-LF\app` 自动拉起 U 盘服务，11/11 PASS，exit 0（Kokoro 与 MeloTTS 合成输出到 `U:\TTS-LF\out\`）
+- **Pascal LCL 图形 Demo**：`_1501_TTS_LF_Studio` exit 0（Kokoro 4.21 s @24 kHz，RTF 0.324，真实波形 62 根包络）；`_1502_TTS_LF_Dubbing` exit 0（3/3 段成功，总时长 11.35 s，平均 RTF 1.515）；均以 1280×840 自动截图，证据在 `source-data\demo\`，截图在 `demos\screenshots\`
+- **Delphi 兼容**：Studio 37.0 `dcc32` / `dcc64` 编译 6 个 TTS 接口单元（含 `TTS.Facade`）exit 0（L2，仅编译）
 - **模型校验**：`download_models.py --check` 11/11 组模型完整；自有 ModelScope 旧合集仓 `PassByYou888/tts-lf-models`（514 文件、32,814,147,198 B）上传并核验 510/510 SHA256 一致；2026-12-22 拆分为 8 个每引擎独立仓 + 7 个扩展模型仓，公开 API 逐文件核对 11/11 通过；自有仓库实拉 `melotts-zh` 与 `kokoro` 通过

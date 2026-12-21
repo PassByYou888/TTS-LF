@@ -35,14 +35,14 @@
 
 - 服务本体与模型下载器只依赖 Python 标准库，设计上可在任何提供 Python 3.10+ 的桌面/服务器系统运行；当前只在 Windows x64 + Python 3.14.7 实测。
 - Pascal 客户端只依赖 LingoFuse 运行库与 Object Pascal RTL，不链接任何 TTS 原生库；源码按 Delphi / FPC 双编译器模式书写，设计上可移植到其它带 LingoFuse 绑定的平台，当前只在 Windows x64 验证。
-- 引擎 worker 采用「一引擎一进程 + 独立 venv」设计，后续 6 个引擎（CosyVoice2 / GPT-SoVITS v2 / IndexTTS-2 / Spark-TTS / VoxCPM2 / Chatterbox）保留统一适配器接口（`init(spec, cfg)` / `synth(q)`），模型时已下载到本地，适配器与环境尚未建立。
+- 引擎 worker 采用「一引擎一进程 + 独立 venv」设计，统一适配器接口为 `init(spec, cfg)` / `synth(q)`；Kokoro / MeloTTS / Chatterbox / VoxCPM2 / Spark-TTS / GPT-SoVITS v2 / CosyVoice2 共 7 个引擎已建立独立环境并实测通过，`indextts2` 因缺辅助模型暂未启用。
 
 未验证或明确不支持：
 
 - **Linux、macOS、其它 CPU 架构（ARM/RISC-V 等）**：未编译、未运行、未验证；`vendor/lingofuse` 之外的 LingoFuse 原生库需按目标平台另行提供。
 - **Delphi 运行期与 Delphi Demo**：未验证，只做 RAD Studio 37.0 Win32/Win64 单元编译兼容（L2）；Lazarus / FPC 为唯一运行验证编译器。
-- **其余 6 个引擎**：`config/service.json` 中 `enabled=false`，无适配器、无虚拟环境、无实测；`tts.list_engines` 显示 `disabled`。GPU 推理路径（如 `device=cuda`）未在 TTS-LF worker 中做验收测试。
-- **长文本切分、参考音频零样本克隆参数、GUI 自检台与截图**：未实现；当前 Demo 为命令行程序，没有图形界面截图。
+- **`indextts2`**：`config/service.json` 中 `enabled=false`，缺少 `semantic_codec_model.safetensors`、`campplus_cn_common.bin`、`bigvgan` 辅助模型，尚未做运行验收；其余 7 个引擎的 GPU 推理路径已在 Tesla P40 上实测。
+- **长文本分句切分、Delphi VCL 图形 Demo**：未实现；LCL 图形 Demo 仅在 Windows x64 + FPC/Lazarus 验证并已附真实截图（`demos/screenshots/`）。
 - **32 位 Windows、Windows on ARM、Python 3.10–3.13 服务端、除作者机器外的 GPU 型号**：未实测。
 
 ## 5. 编译器、语言模式与构建链
@@ -56,7 +56,7 @@
 
 - Windows x64；LingoFuse 原生运行时 DLL：`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`（不入 Git，由 `scripts/fetch_runtime.ps1` 从 LingoFuse 发行包/本地构建复制到 `deploy/`；Pascal Demo 的 exe 同级目录也需要一份）。
 - LingoFuse Python 绑定：仓库内置 `vendor/lingofuse/`（MIT，43 个文件，约 857 KB，纯 Python + 调用本机 DLL；上游 `Bridge_User_Guide.md` 因宽表格不符合 Gitee 排版规范未入库）。
-- 模型权重：不入 Git；`config/models.json` 登记 11 组，`scripts/download_models.py` 从 ModelScope 上游或 hf-mirror.com 下载到 `<TTS_LAB_ROOT>/models`（清单内合计约 26.6 GiB）；上游自建镜像 `PassByYou888/*` 尚未上传。
+- 模型权重：不入 Git；`config/models.json` 登记 11 组，`scripts/download_models.py` 默认从自有 ModelScope 每引擎独立仓库 `PassByYou888/tts-lf-*` 下载到 `<TTS_LAB_ROOT>/models`（可切换 `upstream`/`hf` 源；扩展模型另有 7 个独立仓，见 README §5.1）。
 - Python 服务本体不依赖第三方包；两个 venv 与 `models/` 由 `TTS_LAB_ROOT`（或 `config/service.json` 的 `data_root`）定位，配置文件本身使用 `${TTS_LAB_ROOT}` 占位符，与具体盘符解耦。
 
 ## 7. 兼容性边界与已知限制
@@ -65,7 +65,7 @@
 - MeloTTS 中文 BERT 实际加载的是 `chinese-roberta-wwm-ext-large`（位于 `gpt-sovits` 模型目录），不是 `bert-base-multilingual-uncased`；后者仍被 `chinese_mix.py` 引用，因此两者都列为运行必需。
 - MeloTTS 上游未打补丁时会导入日语 G2P 依赖，在仅装中文/英文依赖的 Windows 环境直接失败；必须以 `scripts/setup_engines.py` 应用补丁后的工作区为准。
 - `--source hf` 下个别小元数据文件（`tokenizer_config.json`）与 ModelScope 基准哈希不同（内容语义一致，下载器警告并保留）；大文件哈希不一致会报错。
-- 当前 Demo 只有命令行形态，没有 LCL/VCL 图形自检台与截图；作者机器上的 Delphi 编译兼容验证不代替运行验证。
+- 图形 Demo 仅在 Windows x64 + FPC 3.2.2 / Lazarus 4.8 LCL 上运行验证，真实截图见 `demos/screenshots/`；作者机器上的 Delphi 编译兼容验证不代替 Delphi 运行验证。
 - 合成耗时受 CPU 型号与线程数影响；MeloTTS 在作者 Tesla P40 上 GPU 反而比 CPU 慢，默认 `device=cpu` 是实测选择，不是限制。
 
 ## 8. 构建与验证入口
@@ -75,11 +75,11 @@
 - 模型校验/下载：`python download_models.py --check [--hash]`、`python download_models.py [--source hf]`。
 - 引擎源码准备：`python scripts/setup_engines.py --check` / `python scripts/setup_engines.py`。
 - LingoFuse 运行时：`powershell -File scripts/fetch_runtime.ps1 -Source <目录>`。
-- Pascal Demo 编译：`fpc.exe -Mdelphi -Fu"<repo>\clients\pascal" -Fu"<LingoFuse>\pascal" -FU".\Temp\dcu" -o".\Binary\tts_demo_cli.exe" clients\pascal\demo\tts_demo_cli.lpr`；运行 `tts_demo_cli.exe --auto`。完整步骤与 Delphi 冒烟命令见 `docs/BUILD_AND_RUN.md`。
+- Pascal Demo 编译：`fpc.exe -Mdelphi -Fu"<repo>\clients\pascal" -Fu"<LingoFuse>\pascal" -FU".\Temp\dcu" -o".\Binary\tts_demo_cli.exe" clients\pascal\demo\tts_demo_cli.lpr`；运行 `tts_demo_cli.exe --auto`。LCL 图形 Demo 用 `lazbuild demos\pascal\_1501_TTS_LF_Studio\_1501_TTS_LF_Studio.lpi` 与 `_1502_TTS_LF_Dubbing.lpi` 编译，支持 `--auto --endpoint=ipc:tts_lf --shot=<png>`。完整步骤与 Delphi 冒烟命令见 `docs/BUILD_AND_RUN.md` §7。
 
 ## 9. 复核记录与维护规则
 
-- 本文件整理日期：2026-12-21；整理前基线提交：`60f78d1`。
-- 本次整理新增模型清单/下载脚本/引擎准备脚本/构建运行指南/兼容性规范，并把 `workers/melotts.py` 的 BERT 路径改为离线重映射、修正 `spark-tts` 与 `indextts2` 许可证记录；未把任何 L2/L3 结论写成运行级验证。
+- 本文件整理日期：2026-12-21；复核更新：2026-12-22（7 引擎 U 盘实测、`TTS.Facade`/若干 API、两个 LCL 图形 Demo 与截图、自有 ModelScope 模型仓）。
+- 2026-12-22 复核：Pascal 客户端新增 `Health`/`Bye`/`ShutdownService` 与 `TTTSFacade`，`TTS_LF_ROOT` 提升为服务脚本定位最高优先级并在 U 盘服务上实测；两个 LCL 图形 Demo 在真实 U 盘服务上自动实跑 exit 0 并附 1280×840 截图；Delphi 37.0 只维持 L2 编译兼容结论。
 - 若在目标平台完成真实运行验证，请补充：OS 与版本、CPU 架构、编译器与版本、构建命令、运行或自测结果、日期，再把相应目标从 L2/L3 上调。
 - 新增目标平台、编译器版本、引擎适配器或模型时，须同步更新本文件、README、`config/service.json`、`config/models.json` 与 `THIRD_PARTY_NOTICES.md`。

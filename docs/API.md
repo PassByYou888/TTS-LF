@@ -181,26 +181,30 @@ stdin/stdout 每行一个 JSON：
 uses TTS.Types, TTS.Json, TTS.Protocol, TTS.Client, TTS.Service.Manager;
 
 // 1) 附着/拉起服务
-Mgr := TTTSServiceManager.Create;
+Mgr := TTTSServiceManager.Create(TTSDefaultServiceConfig('', TTS_DEFAULT_ENDPOINT, ''));
 try
-  Mgr.EnsureService;          // 先探测 ipc:tts 上已有服务；没有则用 TShellRunner 后台拉起 tts_lf_service.py 并等 tts.info
+  Msg := '';
+  if not Mgr.EnsureService(Msg) then   // 先探测 ipc:tts 上已有服务；没有则用 TShellRunner 后台拉起 tts_lf_service.py 并等 tts.info
+    raise Exception.Create(string(Msg));
   C := TTTSClient.Create(TTS_DEFAULT_ENDPOINT, TTS_SERVICE_APP_NAME);
   if C.Connect then
   try
     // 2) 查询
     Info := C.Info;                     // TTTSServiceInfo
-    Engs := C.ListEngines;              // array of TTTSEngineInfo
-    Voices := C.ListVoices('kokoro');   // array of TTSVoiceInfo
+    Health := C.Health;                 // tts.health（同样汇总为 TTTSServiceInfo）
+    Engs := C.ListEngines;              // TTTSEngineList
+    Voices := C.ListVoices('kokoro');   // TTTSVoiceList
     // 3) 合成
     R := C.Synthesize('要合成的中文文本', 'kokoro', '', 1.0, '');
     if R.Ok then
       ShowMessage(Format('%s  %.2fs @%dHz', [R.AudioPath, R.DurationS, R.SampleRate]))
     else
       ShowMessage(R.ErrorCode + ': ' + R.ErrorMessage);
-    // 4) 可选：关闭服务（多客户端时传 force=False 只提示）
-    C.ShutdownService('demo done');
+    // 4) 可选：只通知服务移除自己，或请求关闭服务
+    C.Bye('demo done');                 // tts.bye：只移除调用方，不退出服务
+    C.ShutdownService('demo done');     // tts.shutdown：请求服务退出（多客户端场景慎用）
   finally
-    C.Disconnect;                     // 发 tts.bye 并释放 mesh 引用
+    C.Disconnect;                       // 发 tts.bye 并释放 mesh 引用
     C.Free;
   end;
 finally
@@ -210,11 +214,53 @@ end;
 
 要点：
 
-- `TTTSClient.Connect` 先 `LF_PrepareDone`（每进程仅一次），再建 mesh 连接；`Disconnect` 发 `tts.bye`。同名事件回调里**禁止**再调 `LF_Call`。
+- `TTTSClient` 方法：`Connect / Sync / Disconnect / WaitForApi / ServicePresent / Ping / Info / Health / ListEngines / ListVoices / Synthesize / Bye / ShutdownService / Shutdown`。
+  `Connect` 先 `LF_PrepareDone`（每进程仅一次），再建 mesh 连接；`Disconnect` 发 `tts.bye`。同名事件回调里**禁止**再调 `LF_Call`。
 - 所有方法不抛异常：失败时返回 `Ok=False` 并填 `ErrorCode` / `ErrorMessage`（代码即 §3 错误码，或客户端侧 `CLIENT_NOT_CONNECTED` / `TIMEOUT` / `BAD_RESPONSE`）。
-- `TTTSServiceManager.EnsureService` 找服务脚本顺序：exe 目录向上 4 级（开发树）→ 环境变量 `TTS_LF_ROOT` → `D:\git\TTS-LF`；
+- `TTTSServiceManager.Create` 需要传入 `TTTSServiceConfig`，通常由 `TTSDefaultServiceConfig(BaseDir, Endpoint, LogFile)` 生成。
+- `TTTSServiceManager.EnsureService`（别名 `EnsureRunning`）找服务脚本顺序：**环境变量 `TTS_LF_ROOT` 优先** → exe 目录向上 4 级 → 开发树 `D:\git\TTS-LF`；
   Python 顺序：`TTS_LF_PYTHON` → `C:\Python314\python.exe` → PATH。日志写 `<exe目录>\tts_service_stdout.log` 与 `tts_service_stderr.log`。
-- `StopService` 发 `tts.shutdown` 并等端口释放；若已有其他客户端附着仍会执行（命令行 demo 独占场景）。
+- `StopService`（别名 `ShutdownService`）发 `tts.shutdown` 并等端口释放；若已有其他客户端附着仍会执行（命令行 demo 独占场景）。
+- 环境变量 `TTS_LF_ROOT` 已在 FPC 3.2.2 实测验证：指向 `U:\TTS-LF\app` 时，`_1500_TTS_CLI.exe --auto` 自动拉起 U 盘服务并通过 11/11 自检（输出写入 `U:\TTS-LF\out\`）。
+
+### 5.1 高层封装 `TTTSFacade`（推荐应用层直接使用）
+
+`clients\pascal\TTS.Facade.pas` 把「探测/拉起服务 → 连接 → 等 `tts.info` → 查询/合成 → 关闭」收敛为一个不抛异常的门面对象，适合不关心 LingoFuse 细节的 Pascal 应用直接使用：
+
+```pascal
+uses TTS.Types, TTS.Facade;
+
+var
+  F: TTTSFacade;
+  Msg: string;
+  R: TTTSSynthResult;
+  Opt: TTTSSpeakOptions;
+begin
+  F := TTTSFacade.Create(TTS_DEFAULT_ENDPOINT, True, False); // AutoStart=True, AutoStop=False（共享服务不随程序退出）
+  try
+    if not F.EnsureReady(Msg) then
+      begin
+        ShowMessage('TTS-LF 不可用: ' + Msg);
+        Exit;
+      end;
+    // 简写：默认引擎/音色
+    R := F.Speak('把想法变成声音，让每一段文字都有温度。');
+    // 或显式指定参数：
+    Opt := TTSDefaultSpeakOptions('kokoro');
+    Opt.Voice := '3';
+    Opt.Speed := 1.0;
+    R := F.SpeakOptions('你好，这是 TTS.Facade 合成的语音。', Opt);
+    if not R.Ok then
+      ShowMessage(string(R.ErrorCode) + ': ' + string(R.ErrorMessage));
+  finally
+    F.Free; // Bye + Disconnect；仅当 AutoStop=True 且服务由本对象拉起时才 ShutdownService
+  end;
+end;
+```
+
+- 构造：`TTTSFacade.Create(const AEndpoint = TTS_DEFAULT_ENDPOINT; AAutoStart = True; AAutoStop = False; const ABaseDir = ''; const ALogFile = '')`。
+- 方法：`EnsureReady(out Msg)`、`Info`、`Engines`、`Voices(Engine)`、`Speak(Text, Engine, Voice, Speed, OutPath)`、`SpeakOptions(Text, Opt)`、`Close`。
+- 属性：`Ready`、`LastError`、`Client`、`Manager`；`TTTSSpeakOptions` 字段：`Engine`、`Voice`、`Speed`、`OutPath`，可用 `TTSDefaultSpeakOptions(Engine)` 初始化。
 
 ## 6. Python 客户端（`tests\lf_client_smoke.py`）
 
