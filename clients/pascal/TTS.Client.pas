@@ -57,6 +57,7 @@ type
     function WaitForApi(const ApiName: string; TimeoutMs: Integer = 15000): Boolean;
     function ServicePresent(TimeoutMs: Integer = 800): Boolean;
     function Ping(TimeoutMs: uint64 = TTS_TIMEOUT_INFO_MS): Boolean;
+    function Health(TimeoutMs: uint64 = TTS_TIMEOUT_INFO_MS): TTTSServiceInfo;
 
     function CallRaw(const Api: string; Request: TZ_JsonObject;
       TimeoutMs: uint64 = TTS_TIMEOUT_SYNTH_MS): TPascalString;
@@ -70,6 +71,8 @@ type
     function Synthesize(const Text: TPascalString; const Engine: string = 'kokoro';
       const Voice: string = ''; Speed: Double = 1.0; const OutPath: string = '';
       TimeoutMs: uint64 = TTS_TIMEOUT_SYNTH_MS): TTTSSynthResult;
+    function Bye(const Reason: string = ''; TimeoutMs: uint64 = TTS_TIMEOUT_INFO_MS): Boolean;
+    function ShutdownService(const Reason: string = ''; TimeoutMs: uint64 = 5000): Boolean;
     function Shutdown: Boolean;
 
     property Connected: Boolean read FConnected;
@@ -364,6 +367,27 @@ begin
   end;
 end;
 
+function TTTSClient.Health(TimeoutMs: uint64): TTTSServiceInfo;
+var
+  req: TZ_JsonObject;
+  raw: TPascalString;
+  root: TZ_JsonObject;
+begin
+  req := TTSNewObject;
+  try
+    raw := CallRaw(TTS_API_HEALTH, req, TimeoutMs);
+  finally
+    DisposeObject(req);
+  end;
+  root := TTSParseText(raw);
+  try
+    Result := TTSParseInfo(root, raw);
+  finally
+    if root <> nil then
+      DisposeObject(root);
+  end;
+end;
+
 function TTTSClient.ListEngines(TimeoutMs: uint64): TTTSEngineList;
 var
   req: TZ_JsonObject;
@@ -435,7 +459,7 @@ begin
   end;
 end;
 
-function TTTSClient.Shutdown: Boolean;
+function TTTSClient.Bye(const Reason: string; TimeoutMs: uint64): Boolean;
 var
   req: TZ_JsonObject;
   raw: TPascalString;
@@ -443,7 +467,9 @@ var
 begin
   req := TTSNewObject;
   try
-    raw := CallRaw(TTS_API_SHUTDOWN, req, 5000);
+    if Reason <> '' then
+      TTSSetS(req, 'reason', Reason);
+    raw := CallRaw('tts.bye', req, TimeoutMs);
   finally
     DisposeObject(req);
   end;
@@ -454,6 +480,34 @@ begin
     if root <> nil then
       DisposeObject(root);
   end;
+end;
+
+function TTTSClient.ShutdownService(const Reason: string; TimeoutMs: uint64): Boolean;
+var
+  req: TZ_JsonObject;
+  raw: TPascalString;
+  root: TZ_JsonObject;
+begin
+  req := TTSNewObject;
+  try
+    if Reason <> '' then
+      TTSSetS(req, 'reason', Reason);
+    raw := CallRaw(TTS_API_SHUTDOWN, req, TimeoutMs);
+  finally
+    DisposeObject(req);
+  end;
+  root := TTSParseText(raw);
+  try
+    Result := TTSEnvelopeOk(root);
+  finally
+    if root <> nil then
+      DisposeObject(root);
+  end;
+end;
+
+function TTTSClient.Shutdown: Boolean;
+begin
+  Result := ShutdownService('');
 end;
 
 end.

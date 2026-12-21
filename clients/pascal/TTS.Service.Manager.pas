@@ -67,8 +67,10 @@ type
     function IsAlive: Boolean;
     function Attach(out Msg: TPascalString): Boolean;
     function EnsureRunning(out Msg: TPascalString): Boolean;
+    function EnsureService(out Msg: TPascalString): Boolean;
     function StartProcess: Boolean;
     function StopService(TimeoutMs: Integer = 15000): Boolean;
+    function ShutdownService(TimeoutMs: Integer = 15000): Boolean;
     procedure Trace(const S: string);
     property Config_: TTTSServiceConfig read FCfg;
     property StartedByUs: Boolean read FStartedByUs;
@@ -113,26 +115,12 @@ begin
 end;
 
 function EnvVarValue(const Name: string): string;
-{$IFDEF MSWINDOWS}
-var
-  buf: array[0..2047] of WideChar;
-  n: DWORD;
-  ws: WideString;
 begin
-  Result := '';
-  ws := WideString(Name);
-  n := GetEnvironmentVariableW(PWideChar(ws), @buf[0], Length(buf));
-  if (n > 0) and (n < DWORD(Length(buf))) then
-    begin
-      buf[n] := #0;
-      Result := UTF8Encode(WideString(@buf[0]));
-    end;
+  // SysUtils.GetEnvironmentVariable is Unicode-aware on Delphi and returns the
+  // active-codepage string on FPC; simpler and more reliable than manual
+  // WideChar buffer juggling across both compilers.
+  Result := SysUtils.GetEnvironmentVariable(Name);
 end;
-{$ELSE}
-begin
-  Result := GetEnvironmentVariable(Name);
-end;
-{$ENDIF}
 
 function PathJoin(const A, B: string): string;
 begin
@@ -148,7 +136,19 @@ var
   tried: string;
 begin
   tried := '';
-  // 1) the given base dir and up to 4 parents
+  // 1) explicit TTS_LF_ROOT always wins (lets a U-disk/repo checkout override local copies)
+  d := EnvVarValue('TTS_LF_ROOT');
+  if d <> '' then
+    begin
+      cand := PathJoin(d, 'tts_lf_service.py');
+      tried := tried + cand + '; ';
+      if FileExistsSimple(cand) then
+        begin
+          Note := 'script found via TTS_LF_ROOT: ' + cand;
+          Exit(cand);
+        end;
+    end;
+  // 2) the given base dir and up to 4 parents
   d := BaseDir;
   for i := 0 to 4 do
     begin
@@ -166,18 +166,6 @@ begin
         Break;
       d := cand;
     end;
-  // 2) TTS_LF_ROOT
-  d := EnvVarValue('TTS_LF_ROOT');
-  if d <> '' then
-    begin
-      cand := PathJoin(d, 'tts_lf_service.py');
-      tried := tried + cand + '; ';
-      if FileExistsSimple(cand) then
-        begin
-          Note := 'script found via TTS_LF_ROOT: ' + cand;
-          Exit(cand);
-        end;
-    end;
   // 3) development tree fallback
   cand := 'D:\git\TTS-LF\tts_lf_service.py';
   tried := tried + cand + '; ';
@@ -189,7 +177,6 @@ begin
   Note := 'tts_lf_service.py not found; tried: ' + tried;
   Result := '';
 end;
-
 function FindPython(const RootDir: string; out Note: string): string;
 var
   cand: string;
@@ -380,6 +367,11 @@ begin
   FLastMessage := Msg;
 end;
 
+function TTTSServiceManager.EnsureService(out Msg: TPascalString): Boolean;
+begin
+  Result := EnsureRunning(Msg);
+end;
+
 function TTTSServiceManager.StartProcess: Boolean;
 var
   cmd, workDir: string;
@@ -517,6 +509,11 @@ begin
     end;
   FLastMessage := 'service still running after ' + IntToStr(TimeoutMs) + ' ms';
   Result := False;
+end;
+
+function TTTSServiceManager.ShutdownService(TimeoutMs: Integer): Boolean;
+begin
+  Result := StopService(TimeoutMs);
 end;
 
 end.
