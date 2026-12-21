@@ -1,6 +1,6 @@
 # TTS-LF — 多引擎文本转语音 × LingoFuse 服务（接入 Pascal）
 
-> **状态（2026-12-22，v0.1.0，已开源并推送到 Gitee：<https://gitee.com/passbyyou888/TTS-LF>）**：
+> **状态（2026-12-22，v0.1.0，已开源并推送到 GitHub：<https://github.com/PassByYou888/TTS-LF>）**：
 > 服务骨架 + 8 个现代高人气 TTS 引擎注册表已落地；
 > **Kokoro-82M v1.1（sherpa-onnx，C++ ONNX 运行时）与 MeloTTS 中文 两个引擎已实测跑通**
 > （Python LingoFuse 客户端 + Pascal 客户端 + Q 盘命令行自检 Demo 11/11 PASS，2026-12-22 00:03 推送前复测）。
@@ -177,7 +177,7 @@ end;
 2. 命令行 Demo 为主；**LCL 可视化自检台与截图尚未制作**（参考 `Q:\CTranslate2Pascal_Demo` 的 `_1499_CTranslate2_LCL`）。
 3. 长文本未分句切分（`max_text_chars=2000` 内整段送入引擎）；参考音频克隆（CosyVoice2 / GPT-SoVITS / IndexTTS-2 的 zero-shot）将在对应适配器加入 `reference_audio/ref_text` 参数。
 4. 模型已上传到自有 ModelScope 仓库 `PassByYou888/tts-lf-models`（revision `master`，公开；510 个模型文件 + 模型卡/清单/校验文件），下载脚本默认从该仓库拉取，可用 `--source upstream` 或 `--source hf` 切回上游。
-5. **Gitee 仓库已公开**：<https://gitee.com/passbyyou888/TTS-LF>（公开仓库，默认分支 `main`，16 个逻辑分组提交，964 个受控文件，Apache-2.0；2026-12-22 00:03 由 AIBASE1 SSH 推送并复核）。后续更新按 Z-KB《Gitee 更新代码标准流程》推进。
+5. **GitHub 仓库已公开**：<https://github.com/PassByYou888/TTS-LF>（公开仓库，默认分支 `main`，16 个逻辑分组提交，964 个受控文件，Apache-2.0；2026-12-22 00:03 由 AIBASE1 SSH 推送并复核）。后续更新按 Z-KB《GitHub 更新代码标准流程》推进。
 6. 仅 Windows x64 验证；Linux / macOS / 其它编译器未实测，详见 [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md)。
 
 ## 9. 许可与归属

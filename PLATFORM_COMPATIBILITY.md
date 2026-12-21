@@ -1,7 +1,7 @@
 # TTS-LF 平台、编译器与兼容性统一规范
 
 > 适用项目：`TTS-LF`（多引擎文本转语音 × LingoFuse 服务，Pascal 接入）
-> 规范版本：Z 系 Gitee 开源项目《平台与编译器兼容性统一规范》v1.0（2026-12-21）
+> 规范版本：Z 系 GitHub 开源项目《平台与编译器兼容性统一规范》v1.0（2026-12-21）
 > 整理基线：`main` 分支提交 `60f78d1`（整理前 HEAD）；证据来自仓库 README、`docs/`、`source-data/` 与本次实际编译/自检记录，整理日期 2026-12-21。
 
 ## 1. 规范摘要
@@ -55,7 +55,7 @@
 ## 6. 运行时与外部依赖
 
 - Windows x64；LingoFuse 原生运行时 DLL：`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`（不入 Git，由 `scripts/fetch_runtime.ps1` 从 LingoFuse 发行包/本地构建复制到 `deploy/`；Pascal Demo 的 exe 同级目录也需要一份）。
-- LingoFuse Python 绑定：仓库内置 `vendor/lingofuse/`（MIT，43 个文件，约 857 KB，纯 Python + 调用本机 DLL；上游 `Bridge_User_Guide.md` 因宽表格不符合 Gitee 排版规范未入库）。
+- LingoFuse Python 绑定：仓库内置 `vendor/lingofuse/`（MIT，43 个文件，约 857 KB，纯 Python + 调用本机 DLL；上游 `Bridge_User_Guide.md` 因宽表格不符合 GitHub 排版规范未入库）。
 - 模型权重：不入 Git；`config/models.json` 登记 11 组，`scripts/download_models.py` 从 ModelScope 上游或 hf-mirror.com 下载到 `<TTS_LAB_ROOT>/models`（清单内合计约 26.6 GiB）；上游自建镜像 `PassByYou888/*` 尚未上传。
 - Python 服务本体不依赖第三方包；两个 venv 与 `models/` 由 `TTS_LAB_ROOT`（或 `config/service.json` 的 `data_root`）定位，配置文件本身使用 `${TTS_LAB_ROOT}` 占位符，与具体盘符解耦。
 
