@@ -1,9 +1,9 @@
 # TTS-LF — ignored paths
 # ---- runtime / generated ----
-logs/
-out/
-Temp/
-Binary/
+/logs/
+/out/
+/Temp/
+/Binary/
 *.dcu
 *.exe
 *.o
@@ -18,7 +18,7 @@ deploy/*.dll
 *.part
 *.parts/
 # ---- model weights never live in the source repo (downloaded by scripts/download_models.py) ----
-models/
+/models/
 *.safetensors
 *.pth
 *.ckpt

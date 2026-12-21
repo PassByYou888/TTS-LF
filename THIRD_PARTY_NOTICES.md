@@ -5,14 +5,15 @@ TTS-LF 自有代码（`tts_lf_service.py`、`src/ttslf/`、`clients/pascal/` 中
 ## 1. 随仓库包含的第三方源码
 
 - **LingoFuse Python 绑定 `lingofuse`（43 个文件，约 857 KB；上游 `Bridge_User_Guide.md` 因宽表格不符合 Gitee 排版规范未入库）** — 位置: `vendor/lingofuse/`；来源: `X:\LingoFuse\py\lingofuse`（LingoFuse 项目）；许可: MIT（Copyright (c) 2026 老张）；说明: 仅 Python 源码，供服务进程调用 LingoFuse 原生 DLL；与上游逐文件 SHA256 一致，未修改
-- **MeloTTS 兼容补丁** — 位置: `patches/melotts/0001-lazy-language-imports.patch`；来源: 本仓库编写（针对 `myshell-ai/MeloTTS` 提交 `2091453`）；许可: Apache-2.0（同本仓库）；说明: 只改导入逻辑，不复制 MeloTTS 源码，不包含本机绝对路径
+- **上游 TTS 引擎源码副本（6 个引擎，868 个文件，约 76.27 MB）** — 位置: `engines/<引擎名>/`；来源: zAI_Build（`U:\TTS-LF\repos`）中通过 Python 语法编译检查的 checkouts（去掉 `.git` 与缓存）：`chatterbox`（`ab55923`，MIT）、`CosyVoice`（`06becc8`，Apache-2.0）、`GPT-SoVITS`（`6d51ffc`，MIT）、`MeloTTS`（`2091453` + 本仓库补丁，MIT）、`Spark-TTS`（`2f1ea90`，代码 Apache-2.0）、`VoxCPM`（`300e426`，Apache-2.0）；许可证原文在 `LICENSES/`；说明: 仅作为源码副本与离线构建参考分发，版权归各上游作者，详见 `engines/README.md`
+- **MeloTTS 兼容补丁** — 位置: `patches/melotts/0001-lazy-language-imports.patch`；来源: 本仓库编写（针对 `myshell-ai/MeloTTS` 提交 `2091453`）；许可: Apache-2.0（同本仓库）；说明: 只改导入逻辑，不包含本机绝对路径；`engines/MeloTTS/` 已应用该补丁
 
 
 ## 2. 不随仓库分发的二进制与模型
 
 - LingoFuse 原生运行时：`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`（`deploy/` 被 `.gitignore` 忽略，由 `scripts/fetch_runtime.ps1` 从 LingoFuse 发行包或本地构建复制）。LingoFuse 为 MIT；mimalloc 为 MIT（https://github.com/microsoft/mimalloc）。
-- 模型权重与分词器：全部不入 Git 仓库，由 `scripts/download_models.py` 按 `config/models.json` 从上游下载；`config/models.json` 记录了每个文件的大小与 SHA256。
-- MeloTTS 源码 checkout：由 `scripts/setup_engines.py` 从 https://github.com/myshell-ai/MeloTTS 克隆到 `<TTS_LAB_ROOT>/repos/MeloTTS`（MIT）并应用本仓库补丁。
+- 模型权重与分词器：全部不入 Git 仓库；默认由 `scripts/download_models.py` 按 `config/models.json` 从自有 ModelScope 国内镜像仓库 `PassByYou888/tts-lf-models`（<https://www.modelscope.cn/models/PassByYou888/tts-lf-models>）下载，可用 `--source upstream` 或 `--source hf` 切回上游；`config/models.json` 记录了每个文件的大小与 SHA256。自有仓库仅作收集与国内镜像，不主张对第三方模型权重的原创权利，再次分发须保留上游许可与归属。
+- MeloTTS 源码：已随仓库提供 `engines/MeloTTS/`（MIT，已应用补丁）；`scripts/setup_engines.py` 仍可在线从 https://github.com/myshell-ai/MeloTTS 克隆到 `<TTS_LAB_ROOT>/repos/MeloTTS` 并应用补丁。
 
 ## 3. 已接入引擎（`enabled=true`）
 
