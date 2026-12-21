@@ -9,8 +9,9 @@ Examples
 --------
     python scripts/download_models.py --check
     python scripts/download_models.py --check --hash --model melotts-zh
-    python scripts/download_models.py                     # download missing / broken files
-    python scripts/download_models.py --model kokoro --source hf
+    python scripts/download_models.py                     # default: PassByYou888/tts-lf-models
+    python scripts/download_models.py --source hf --model kokoro
+    python scripts/download_models.py --source upstream --model melotts-zh
     python scripts/download_models.py --dest E:\\TTS_Lab --check
 
 Data root resolution (same rules as ttslf/config.py):
@@ -109,10 +110,16 @@ def select_models(manifest, names):
 
 
 def file_url(model, rel_path, source, source_spec):
-    if source == "modelscope":
-        spec = (model.get("sources") or {}).get("modelscope") or {}
+    if source in ("modelscope", "upstream"):
+        spec = (model.get("sources") or {}).get(source) or {}
+        if not spec.get("repo"):
+            raise RuntimeError("模型 %s 未登记 %s 来源" % (model["name"], source))
         template = source_spec["url"]
-        url = template.format(repo=spec["repo"], revision=spec.get("revision") or "master", path=rel_path)
+        repo_path = rel_path
+        prefix = str(spec.get("prefix") or "").strip("/")
+        if prefix and not repo_path.startswith(prefix + "/"):
+            repo_path = prefix + "/" + repo_path
+        url = template.format(repo=spec["repo"], revision=spec.get("revision") or "master", path=repo_path)
     elif source == "hf":
         spec = (model.get("sources") or {}).get("hf") or {}
         if not spec.get("repo"):
@@ -264,7 +271,7 @@ def cmd_check(args, manifest, models, source_spec, target_root):
     for model in models:
         model_dir = os.path.join(target_root, model["dest"].replace("/", os.sep))
         name = model["name"]
-        if model.get("archive"):
+        if model.get("archive") and not model.get("files"):
             problems = check_archive_model(model_dir, model)
             if not problems and do_hash:
                 tar_path = os.path.join(model_dir, model["archive"]["url"].rsplit("/", 1)[-1])
@@ -280,10 +287,13 @@ def cmd_check(args, manifest, models, source_spec, target_root):
                 print("  [%s] %-32s 关键文件/目录 %d 项齐全" % (" OK ", name, files_total))
             continue
         files = model.get("files") or []
+        files_dir = model_dir
+        if model.get("archive"):
+            files_dir = os.path.join(model_dir, model["archive"].get("creates", ""))
         ok = bad = missing = 0
         details = []
         for entry in files:
-            status, detail = check_plain_file(model_dir, entry, do_hash)
+            status, detail = check_plain_file(files_dir, entry, do_hash)
             if status == "OK":
                 ok += 1
             elif status == "MISSING":
@@ -316,7 +326,7 @@ def cmd_download(args, manifest, models, sources, target_root):
     for model in models:
         name = model["name"]
         model_dir = os.path.join(target_root, model["dest"].replace("/", os.sep))
-        if model.get("archive"):
+        if model.get("archive") and source != "modelscope":
             print("[%s] 发行包（%s）" % (name, model["title"]))
             try:
                 problems = ensure_archive_model(model, model_dir, source, source_spec, False, False,
@@ -332,10 +342,13 @@ def cmd_download(args, manifest, models, sources, target_root):
                 print("  [完成] %s" % model_dir)
             continue
         files = model.get("files") or []
+        files_dir = model_dir
+        if model.get("archive") and source == "modelscope":
+            files_dir = os.path.join(model_dir, model["archive"].get("creates", ""))
         print("[%s] %s（%d 个文件，%s）" % (name, model["title"], len(files), fmt_size(sum(e.get("size") or 0 for e in files))))
         for idx, entry in enumerate(files, 1):
             rel = entry["path"]
-            target = os.path.join(model_dir, rel.replace("/", os.sep))
+            target = os.path.join(files_dir, rel.replace("/", os.sep))
             label = "%s [%d/%d]" % (rel, idx, len(files))
             need = args.force
             if not need and os.path.isfile(target):
@@ -368,7 +381,7 @@ def cmd_download(args, manifest, models, sources, target_root):
                         os.remove(target)
                         failures.append((name + "/" + rel, msg))
                         print("  [失败] %s，已删除" % msg)
-        print("  [完成] %s" % model_dir)
+        print("  [完成] %s" % files_dir)
     if failures:
         print("\n失败项 %d:" % len(failures))
         for k, msg in failures:
@@ -380,6 +393,8 @@ def cmd_download(args, manifest, models, sources, target_root):
 
 def source_label(source):
     if source == "modelscope":
+        return "自有 ModelScope 仓库 PassByYou888/tts-lf-models（默认）"
+    if source == "upstream":
         return "ModelScope 上游仓库"
     if source == "hf":
         return "hf-mirror.com 镜像"
@@ -393,7 +408,8 @@ def main(argv=None):
     parser.add_argument("--hash", action="store_true", help="校验/下载时同时核对 SHA256（较慢）")
     parser.add_argument("--model", action="append", default=[], help="只处理指定模型名，可重复或用逗号分隔")
     parser.add_argument("--dest", default=None, help="数据根目录（默认取 TTS_LAB_ROOT 或 service.json data_root）")
-    parser.add_argument("--source", choices=["modelscope", "hf"], default=None, help="文件来源（默认 modelscope）")
+    parser.add_argument("--source", choices=["modelscope", "upstream", "hf"], default=None,
+                        help="文件来源：modelscope=自有仓库(默认)，upstream=ModelScope 上游，hf=hf-mirror；也可用环境变量 TTS_MODEL_SOURCE")
     parser.add_argument("--force", action="store_true", help="强制重新下载已有文件")
     parser.add_argument("--retries", type=int, default=3, help="单个文件重试次数（默认 3）")
     parser.add_argument("--manifest", default=MANIFEST_PATH, help="模型清单路径（默认 config/models.json）")
@@ -408,7 +424,7 @@ def main(argv=None):
         print("提示: --dest 只影响本次下载位置；请同步设置 TTS_LAB_ROOT 或在 config/service.json 的 data_root 指向同一目录。")
     if args.check:
         return cmd_check(args, manifest, models, sources, target_root)
-    args.source = args.source or manifest.get("default_source") or "modelscope"
+    args.source = args.source or os.environ.get("TTS_MODEL_SOURCE") or manifest.get("default_source") or "modelscope"
     return cmd_download(args, manifest, models, sources, target_root)
 
 
