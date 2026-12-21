@@ -1,0 +1,34 @@
+# TTS-LF — ignored paths
+# ---- runtime / generated ----
+logs/
+out/
+Temp/
+*.dcu
+*.exe
+*.o
+*.ppu
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+# ---- deployed binaries (LingoFuse runtime DLLs: copy from X:\LingoFuse\bin or a LingoFuse release) ----
+deploy/*.dll
+# ---- third-party runtime snapshot (populate from X:\LingoFuse\py\lingofuse, not tracked) ----
+vendor/lingofuse/
+# ---- model weights never live in the source repo (they are published on ModelScope) ----
+models/
+*.safetensors
+*.pth
+*.ckpt
+*.onnx
+*.bin
+# ---- local env / IDE ----
+.env
+.venv/
+*.local.json
+.idea/
+.vscode/
+*.bak
+_result.json
+*_result.json
+tts_service_std*.log
