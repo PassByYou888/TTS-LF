@@ -139,16 +139,16 @@ C:\Python314\python.exe -X utf8 download_models.py --check
 # 2) 只检查已启用引擎必需的模型（kokoro、melotts-zh、两个 BERT、gpt-sovits 里的 chinese-roberta）
 C:\Python314\python.exe -X utf8 download_models.py --check --hash --model kokoro,melotts-zh,bert-base-multilingual-uncased,bert-base-uncased,gpt-sovits
 
-# 3) 下载全部缺失文件（默认走自有 ModelScope 仓库 PassByYou888/tts-lf-models；支持 .part 断点续传）
+# 3) 下载全部缺失文件（默认走自有 ModelScope 每引擎独立仓库，见 config/models.json；支持 .part 断点续传）
 C:\Python314\python.exe -X utf8 download_models.py
 C:\Python314\python.exe -X utf8 download_models.py --model kokoro --source upstream
 C:\Python314\python.exe -X utf8 download_models.py --model kokoro --source hf
 C:\Python314\python.exe -X utf8 download_models.py --dest E:\TTS_Lab_Data --check
 ```
 
-参数：`--check` 只校验；`--hash` 额外核对 SHA256（全量约 3–4 分钟）；`--model` 可重复或用逗号分隔；`--source modelscope|upstream|hf` 选择来源（默认 `modelscope` = 自有仓库 `PassByYou888/tts-lf-models`；`upstream` = 各模型原始 ModelScope 上游仓库；`hf` 走 `hf-mirror.com`，小元数据文件如 `tokenizer_config.json` 排版不同会给出警告并保留，大权重文件哈希不符会删除并报错；也可用环境变量 `TTS_MODEL_SOURCE` 指定）；`--dest` 指定数据根目录；`--force` 强制重下；`--retries` 重试次数。
+参数：`--check` 只校验；`--hash` 额外核对 SHA256（全量约 3–4 分钟）；`--model` 可重复或用逗号分隔；`--source modelscope|upstream|hf` 选择来源（默认 `modelscope` = 各模型对应的自有独立仓库，如 `tts-lf-kokoro`、`tts-lf-melotts`；`upstream` = 各模型原始 ModelScope 上游仓库；`hf` 走 `hf-mirror.com`，小元数据文件如 `tokenizer_config.json` 排版不同会给出警告并保留，大权重文件哈希不符会删除并报错；也可用环境变量 `TTS_MODEL_SOURCE` 指定）；`--dest` 指定数据根目录；`--force` 强制重下；`--retries` 重试次数。
 
-模型清单、上游仓库 ID、许可证与注意事项见 `docs\MODEL_DEPLOYMENT.md`。下载脚本已在作者机器实测：`melotts-zh`、`kokoro` 从自有仓库 `PassByYou888/tts-lf-models` 下载 + SHA256 校验通过；上游 ModelScope 与 hf-mirror 路径亦验证通过；本地全部 11 组模型 `--check` 通过。
+模型清单、上游仓库 ID、许可证与注意事项见 `docs\MODEL_DEPLOYMENT.md`。下载脚本已在作者机器实测：`melotts-zh`、`kokoro` 早先从合集仓 `PassByYou888/tts-lf-models` 下载 + SHA256 校验通过；拆分到每引擎独立仓后已用公开 API 逐文件核对 11/11 组模型路径与大小；上游 ModelScope 与 hf-mirror 路径亦验证通过；本地全部 11 组模型 `--check` 通过。
 
 ## 6. 启动服务并自检
 
@@ -256,4 +256,4 @@ dcc64.exe -B -Q -NS"System;System.Win;Winapi;Vcl;Data;Xml;Web" ^
 - **Python 客户端冒烟**：`tests\lf_client_smoke.py ipc:tts kokoro` exit 0（约 16 秒）
 - **Pascal 自检**：`_1500_TTS_CLI.exe --auto` 11/11 PASS，exit 0（23:47 提交后复测；Kokoro 4.82 s @24 kHz synth 1.62 s RTF 0.34；MeloTTS 5.73 s @44.1 kHz synth 10.15 s RTF 1.77）
 - **Delphi 兼容**：Studio 37.0 `dcc32` / `dcc64` 编译 5 个 TTS 单元 exit 0（L2，仅编译）
-- **模型校验**：`download_models.py --check` 11/11 组模型完整；自有 ModelScope `PassByYou888/tts-lf-models`（514 文件、32,814,147,198 B）上传并核验 510/510 SHA256 一致；自有仓库实拉 `melotts-zh` 与 `kokoro` 通过
+- **模型校验**：`download_models.py --check` 11/11 组模型完整；自有 ModelScope 旧合集仓 `PassByYou888/tts-lf-models`（514 文件、32,814,147,198 B）上传并核验 510/510 SHA256 一致；2026-12-22 拆分为 8 个每引擎独立仓 + 7 个扩展模型仓，公开 API 逐文件核对 11/11 通过；自有仓库实拉 `melotts-zh` 与 `kokoro` 通过

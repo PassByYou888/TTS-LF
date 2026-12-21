@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "TTS-LF 模型清单：相对 TTS_LAB_ROOT 的目录、自有 ModelScope（默认）/ 上游 ModelScope / hf-mirror 三种来源、每个运行文件的字节数与 SHA256。模型权重不入 Git 仓库，用 scripts/download_models.py 下载。",
+  "description": "TTS-LF 模型清单：相对 TTS_LAB_ROOT 的目录、自有 ModelScope 每引擎独立仓库（默认）/ 上游 ModelScope / hf-mirror 三种来源、每个运行文件的字节数与 SHA256。模型权重不入 Git 仓库，用 scripts/download_models.py 下载。",
   "default_source": "modelscope",
   "sources": {
     "modelscope": {
@@ -72,9 +72,9 @@
       ],
       "sources": {
         "modelscope": {
-          "repo": "PassByYou888/tts-lf-models",
+          "repo": "PassByYou888/tts-lf-kokoro",
           "revision": "master",
-          "prefix": "kokoro/kokoro-multi-lang-v1_1"
+          "prefix": ""
         }
       },
       "files": [
@@ -1949,7 +1949,7 @@
           "sha256": "1ac2b6fa56b1442320c4de7db08353bab8963a2b57f365eebcdd3a2d3562f8d7"
         },
         {
-          "path": "README.md",
+          "path": "sherpa-onnx-model-readme.md",
           "size": 114,
           "sha256": "e2d39356ea4d67ac15c39a7e5a238ea12b0f6fb8a55bb0c87bc2f659eb1cf7ac"
         },
@@ -1978,9 +1978,9 @@
       "dest": "models/melotts-zh",
       "sources": {
         "modelscope": {
-          "repo": "PassByYou888/tts-lf-models",
+          "repo": "PassByYou888/tts-lf-melotts",
           "revision": "master",
-          "prefix": "melotts-zh"
+          "prefix": ""
         },
         "hf": {
           "repo": "myshell-ai/MeloTTS-Chinese",
@@ -2016,7 +2016,7 @@
       "dest": "models/bert-base-multilingual-uncased",
       "sources": {
         "modelscope": {
-          "repo": "PassByYou888/tts-lf-models",
+          "repo": "PassByYou888/tts-lf-melotts",
           "revision": "master",
           "prefix": "bert-base-multilingual-uncased"
         },
@@ -2074,7 +2074,7 @@
       "dest": "models/bert-base-uncased",
       "sources": {
         "modelscope": {
-          "repo": "PassByYou888/tts-lf-models",
+          "repo": "PassByYou888/tts-lf-melotts",
           "revision": "master",
           "prefix": "bert-base-uncased"
         },
@@ -2133,9 +2133,9 @@
       "dest": "models/gpt-sovits",
       "sources": {
         "modelscope": {
-          "repo": "PassByYou888/tts-lf-models",
+          "repo": "PassByYou888/tts-lf-gpt-sovits",
           "revision": "master",
-          "prefix": "gpt-sovits"
+          "prefix": ""
         },
         "hf": {
           "repo": "lj1995/GPT-SoVITS",
@@ -2211,9 +2211,9 @@
       "dest": "models/cosyvoice2",
       "sources": {
         "modelscope": {
-          "repo": "PassByYou888/tts-lf-models",
+          "repo": "PassByYou888/tts-lf-cosyvoice2",
           "revision": "master",
-          "prefix": "cosyvoice2"
+          "prefix": ""
         },
         "hf": {
           "repo": "FunAudioLLM/CosyVoice2-0.5B",
@@ -2299,9 +2299,9 @@
       "dest": "models/indextts2",
       "sources": {
         "modelscope": {
-          "repo": "PassByYou888/tts-lf-models",
+          "repo": "PassByYou888/tts-lf-indextts2",
           "revision": "master",
-          "prefix": "indextts2"
+          "prefix": ""
         },
         "hf": {
           "repo": "IndexTeam/IndexTTS-2",
@@ -2417,9 +2417,9 @@
       "dest": "models/spark-tts",
       "sources": {
         "modelscope": {
-          "repo": "PassByYou888/tts-lf-models",
+          "repo": "PassByYou888/tts-lf-spark-tts",
           "revision": "master",
-          "prefix": "spark-tts"
+          "prefix": ""
         },
         "hf": {
           "repo": "SparkAudio/Spark-TTS-0.5B",
@@ -2520,9 +2520,9 @@
       "dest": "models/voxcpm2",
       "sources": {
         "modelscope": {
-          "repo": "PassByYou888/tts-lf-models",
+          "repo": "PassByYou888/tts-lf-voxcpm2",
           "revision": "master",
-          "prefix": "voxcpm2"
+          "prefix": ""
         },
         "hf": {
           "repo": "OpenBMB/VoxCPM2",
@@ -2583,9 +2583,9 @@
       "dest": "models/chatterbox",
       "sources": {
         "modelscope": {
-          "repo": "PassByYou888/tts-lf-models",
+          "repo": "PassByYou888/tts-lf-chatterbox",
           "revision": "master",
-          "prefix": "chatterbox"
+          "prefix": ""
         },
         "hf": {
           "repo": "ResembleAI/chatterbox",
@@ -2651,7 +2651,7 @@
       "dest": "models/w2v-bert-2.0",
       "sources": {
         "modelscope": {
-          "repo": "PassByYou888/tts-lf-models",
+          "repo": "PassByYou888/tts-lf-indextts2",
           "revision": "master",
           "prefix": "w2v-bert-2.0"
         },
