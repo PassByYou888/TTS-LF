@@ -1,5 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Smoke test: talk to a running TTS-LF service over LingoFuse (pure Python)."""
+"""Smoke test: talk to a running TTS-LF service over LingoFuse (pure Python).
+
+Usage:  python tests/lf_client_smoke.py [endpoint] [engine] [--shutdown-server]
+Default leaves the service running (sends tts.bye, then C4.full_cleanup()).
+Do NOT ask the service to shut down from this same C4 client unless you accept
+that the process may linger in a terminating state once the server is gone.
+"""
 
 from __future__ import annotations
 
@@ -26,7 +32,7 @@ from lingofuse import C4  # noqa: E402
 def main() -> int:
     endpoint = sys.argv[1] if len(sys.argv) > 1 else "ipc:tts"
     engine = sys.argv[2] if len(sys.argv) > 2 else "kokoro"
-    shutdown = "--no-shutdown" not in sys.argv
+    shutdown = "--shutdown-server" in sys.argv
     t0 = time.time()
     client = C4("TTS", endpoint, timeout=300000)
     info = client.json_call("tts.info", {})
@@ -40,11 +46,26 @@ def main() -> int:
     ok = bool(r.get("ok")) and os.path.isfile(r.get("data", {}).get("audio_path", ""))
     print("SMOKE", "PASS" if ok else "FAIL")
     if shutdown:
+        # NOTE: asking the service to stop from inside this same C4 client leaves
+        # the native IPC reader stuck once the server goes away, so the process
+        # only exits cleanly when the service is still up. Kept behind an
+        # explicit flag; normal smoke runs leave the server alive and call bye.
         try:
             client.json_call("tts.shutdown", {"reason": "smoke"})
             print("shutdown requested")
         except Exception as exc:  # noqa: BLE001
             print("shutdown call error (expected on teardown):", exc)
+    else:
+        try:
+            client.json_call("tts.bye", {"reason": "smoke"})
+        except Exception as exc:  # noqa: BLE001
+            print("bye call error:", exc)
+    # Stop the LingoFuse event loop and unload the library so its native IPC
+    # threads are joined before the process exits.
+    try:
+        C4.full_cleanup()
+    except Exception as exc:  # noqa: BLE001
+        print("full_cleanup error:", exc)
     return 0 if ok else 1
 
 

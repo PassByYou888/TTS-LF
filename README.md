@@ -70,7 +70,7 @@ C:\Python314\python.exe D:\git\TTS-LF\tts_lf_service.py --selftest --engine melo
 C:\Python314\python.exe D:\git\TTS-LF\tts_lf_service.py
 # 或后台启动：powershell -File D:\git\TTS-LF\scripts\start_service.ps1
 
-# 4) Python 客户端冒烟（合成后调用 tts.shutdown）
+# 4) Python 客户端冒烟（info / list_engines / list_voices / synthesize → tts.bye → C4.full_cleanup → os._exit）
 C:\Python314\python.exe D:\git\TTS-LF\tests\lf_client_smoke.py ipc:tts kokoro
 
 # 5) Pascal 端：Q:\TTSPascal_Demo\Binary\_1500_TTS_CLI.exe --auto

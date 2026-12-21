@@ -229,8 +229,9 @@ end;
 C:\Python314\python.exe D:\git\TTS-LF\tests\lf_client_smoke.py ipc:tts kokoro "你好，我是 LingoFuse 的 Python 客户端。"
 ```
 
-脚本用 `vendor\lingofuse` 的 `Client` / `C4` 连接 `ipc:tts`，调用 `tts.info` / `tts.list_engines` / `tts.list_voices` / `tts.synthesize`，
-校验返回并调用 `tts.shutdown`。注意：LingoFuse C4 有非 daemon 读线程，脚本必须显式 `C4.full_cleanup()` 或 `os._exit`，否则解释器退出时会挂住。
+脚本用 `vendor\lingofuse` 的 `C4` 连接 `ipc:tts`，依次调用 `tts.info` / `tts.list_engines` / `tts.list_voices` / `tts.synthesize`，校验返回后 `tts.bye`，再 `C4.full_cleanup()` 停事件循环并 `os._exit(code)` 退出；实测 exit=0、约 16 s（含服务启动 3 s 与 Kokoro worker 冷启动）。
+
+**退出注意**：LingoFuse C4 有原生读线程，脚本结束前必须 `C4.full_cleanup()`（或 `C4.shutdown()`）+ `os._exit`，否则解释器退出时会挂住。另外**不要用同一个 Python C4 客户端发 `tts.shutdown` 后等它自己退出**：服务在 0.3 s 内消失，客户端的原生 IPC 线程会卡在收尾状态，进程变成单线程残留（`--shutdown-server` 仅保留给不关心进程残留的场景）。正常做法是冒烟脚本发 `tts.bye` 后自行退出；停服务交给 Pascal 的 `ShutdownService`（实测可干净停掉并退出）或外部 `Stop-Process` / 重启机器。
 
 ## 7. 配置项（`config\service.json`）
 
