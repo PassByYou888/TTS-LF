@@ -73,7 +73,7 @@ Piper 原仓已归档、继任为 GPL-3.0；bark.cpp / TTS.cpp / moss-tts.cpp �
   其中 Kokoro 多语言包取自 sherpa-onnx GitHub Release（`kokoro-multi-lang-v1_1.tar.bz2`，348 MB）。
 - 断点续传：`modelscope download` 对已存在的 `*.incomplete` 自动续传；Spark-TTS 单文件用 `--include` 精确补齐。
 - 运行环境：`envs\sherpa`（Python 3.11 + sherpa-onnx 2.0.4 + numpy）、`envs\torchbase`（Python 3.11 + torch 2.6.0+cu124
-  + torchaudio + MeloTTS 依赖 + transformers 4.27）。GPU：独立 NVIDIA GPU（CUDA 12.6 可用，但 MeloTTS 在 NVIDIA GPU 上反而比 CPU 慢）。
+  + torchaudio + MeloTTS 依赖 + transformers 4.27）。GPU：GPU 环境（CUDA）（CUDA 12.6 可用，但 MeloTTS 在 NVIDIA GPU 上反而比 CPU 慢）。
 
 ## 4. 后续接入顺序建议
 

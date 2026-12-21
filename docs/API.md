@@ -125,7 +125,7 @@ MeloTTS：`{"engine":"melotts","default":"ZH","count":1,"voices":[{"id":"ZH","na
 - **`wall_ms`** — 来源: 服务；含义: 端到端墙钟耗时，**含**首次冷启动 worker 加载模型的时间
 
 
-实测（2026-12-21，TestHost-5 NVIDIA GPU）：
+实测（2026-12-21，GPU 环境（CUDA） NVIDIA GPU）：
 
 ```text
 kokoro  voice=3  → pascal_kokoro_demo.wav   4.813 s @24000 Hz  synth 1.434 s  rtf 0.298  wall 5942 ms   231078 B

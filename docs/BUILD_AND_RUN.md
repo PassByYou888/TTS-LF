@@ -1,6 +1,6 @@
 # TTS-LF 编译与运行指南
 
-本文档面向第一次在本机落地 TTS-LF 的开发者，覆盖：运行环境、LingoFuse 运行时获取、七个已实测 Python 引擎的虚拟环境与依赖、模型下载、服务自检、Pascal（FPC / Delphi 兼容）编译与 Demo 运行。文中实测版本均来自 2026-12-21 / 2026-12-22 作者机器（Windows 11 x64，TestHost-5 + 独立 NVIDIA GPU，本地运行根目录 `<tts-workspace>`）。
+本文档面向第一次在本机落地 TTS-LF 的开发者，覆盖：运行环境、LingoFuse 运行时获取、七个已实测 Python 引擎的虚拟环境与依赖、模型下载、服务自检、Pascal（FPC / Delphi 兼容）编译与 Demo 运行。文中实测版本均来自 2026-12-21 / 2026-12-22 作者机器（Windows 11 x64，GPU 环境（CUDA），本地运行根目录 `<tts-workspace>`）。
 
 ## 1. 前置条件
 
@@ -321,7 +321,7 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'
 - **MeloTTS 在 GPU 上反而更慢**：作者在 NVIDIA GPU 上实测 RTF 3.12（CPU 为 1.76），因此 `config/service.json` 默认 `device: cpu`。如需 GPU 可自行改为 `cuda` 并实测。
 
 
-## 10. 已实测基线（2026-12-21 / 2026-12-22，TestHost-5：Windows 11 x64 + 独立 NVIDIA GPU）
+## 10. 已实测基线（2026-12-21 / 2026-12-22，GPU 环境（CUDA）：Windows 11 x64 + GPU 环境（CUDA））
 
 - **服务端 Python**：3.14.7，`tts_lf_service.py --selftest` 的 7 个已启用引擎全部 `ok: true`
 - **Kokoro**：12 字中文 → 2.505 s @24 kHz，synth 0.709 s，RTF 0.283（本地部署配置复测：3.775 s @24 kHz，synth 1.118 s，RTF 0.296）
