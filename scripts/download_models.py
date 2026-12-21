@@ -9,7 +9,7 @@ Examples
 --------
     python scripts/download_models.py --check
     python scripts/download_models.py --check --hash --model melotts-zh
-    python scripts/download_models.py                     # default: PassByYou888/tts-lf-models
+    python scripts/download_models.py                     # default: 每引擎独立自有仓库（见 config/models.json，如 PassByYou888/tts-lf-kokoro）
     python scripts/download_models.py --source hf --model kokoro
     python scripts/download_models.py --source upstream --model melotts-zh
     python scripts/download_models.py --dest E:\\TTS_Lab --check
@@ -393,7 +393,7 @@ def cmd_download(args, manifest, models, sources, target_root):
 
 def source_label(source):
     if source == "modelscope":
-        return "自有 ModelScope 仓库 PassByYou888/tts-lf-models（默认）"
+        return "自有 ModelScope 每引擎独立仓库（默认，仓库 ID 见 config/models.json；旧合集仓 PassByYou888/tts-lf-models 保留）"
     if source == "upstream":
         return "ModelScope 上游仓库"
     if source == "hf":
