@@ -4,7 +4,7 @@
 > stars / forks / language / license / pushed_at / archived 均为接口原值；星数随时间变化，本文只代表当日快照。
 > 筛选目标：**人气高（stars 多、用的人多、实际案例多）、现代化（2024 年以后仍活跃、现代架构）、许可证清晰、
 > 支持中文、可本地推理**；语言不限 Python / C / C++。
-> 本地落盘：`D:\TTS_Lab\repos\`（源码）与 `D:\TTS_Lab\models\`（权重，ModelScope / HuggingFace 镜像）。
+> 本地落盘：`<tts-workspace>\repos\`（源码）与 `<tts-workspace>\models\`（权重，ModelScope / HuggingFace 镜像）。
 
 ## 1. 候选总表（按 stars 降序）
 
@@ -67,13 +67,13 @@ Piper 原仓已归档、继任为 GPL-3.0；bark.cpp / TTS.cpp / moss-tts.cpp �
 
 ## 3. 下载与核验方式（本轮实际执行）
 
-- 源码：`git clone --depth 1` 到 `D:\TTS_Lab\repos\{CosyVoice,GPT-SoVITS,index-tts,MeloTTS,Spark-TTS,VoxCPM}`；
+- 源码：`git clone --depth 1` 到 `<tts-workspace>\repos\{CosyVoice,GPT-SoVITS,index-tts,MeloTTS,Spark-TTS,VoxCPM}`；
   CosyVoice 的 `third_party/Matcha-TTS` 子模块单独浅克隆补齐。
-- 权重：ModelScope CLI（`modelscope download --model <上游> --local_dir D:\TTS_Lab\models\<name>`）优先（国内直连快），
+- 权重：ModelScope CLI（`modelscope download --model <上游> --local_dir <tts-workspace>\models\<name>`）优先（国内直连快），
   其中 Kokoro 多语言包取自 sherpa-onnx GitHub Release（`kokoro-multi-lang-v1_1.tar.bz2`，348 MB）。
 - 断点续传：`modelscope download` 对已存在的 `*.incomplete` 自动续传；Spark-TTS 单文件用 `--include` 精确补齐。
 - 运行环境：`envs\sherpa`（Python 3.11 + sherpa-onnx 2.0.4 + numpy）、`envs\torchbase`（Python 3.11 + torch 2.6.0+cu124
-  + torchaudio + MeloTTS 依赖 + transformers 4.27）。GPU：Tesla P40 24 GB（CUDA 12.6 可用，但 MeloTTS 在 P40 上反而比 CPU 慢）。
+  + torchaudio + MeloTTS 依赖 + transformers 4.27）。GPU：独立 NVIDIA GPU（CUDA 12.6 可用，但 MeloTTS 在 NVIDIA GPU 上反而比 CPU 慢）。
 
 ## 4. 后续接入顺序建议
 

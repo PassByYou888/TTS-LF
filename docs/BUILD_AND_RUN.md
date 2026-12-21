@@ -1,6 +1,6 @@
 # TTS-LF 编译与运行指南
 
-本文档面向第一次在本机落地 TTS-LF 的开发者，覆盖：运行环境、LingoFuse 运行时获取、两个已启用 Python 引擎的虚拟环境与依赖、模型下载、服务自检、Pascal（FPC / Delphi 兼容）编译与 Demo 运行。文中实测版本均来自 2026-12-21 作者机器（Windows 11 x64，AIBASE5）。
+本文档面向第一次在本机落地 TTS-LF 的开发者，覆盖：运行环境、LingoFuse 运行时获取、两个已启用 Python 引擎的虚拟环境与依赖、模型下载、服务自检、Pascal（FPC / Delphi 兼容）编译与 Demo 运行。文中实测版本均来自 2026-12-21 作者机器（Windows 11 x64，TestHost-5）。
 
 ## 1. 前置条件
 
@@ -16,10 +16,10 @@
 
 ## 2. 目录约定
 
-TTS-LF 把源码与数据分开存放。数据根目录代号 `<TTS_LAB_ROOT>`，默认值写在 `config/service.json` 的 `data_root` 字段（作者机器为 `D:/TTS_Lab`）；也可以用同名环境变量 `TTS_LAB_ROOT` 覆盖，优先级最高。
+TTS-LF 把源码与数据分开存放。数据根目录代号 `<TTS_LAB_ROOT>`，默认值写在 `config/service.json` 的 `data_root` 字段（作者机器为 `<tts-workspace>`）；也可以用同名环境变量 `TTS_LAB_ROOT` 覆盖，优先级最高。
 
 ```text
-<repo>\                              仓库目录（任意路径，例如 D:\git\TTS-LF）
+<repo>\                              仓库目录（任意路径，例如 <repos>\TTS-LF）
 ├─ tts_lf_service.py                 服务入口
 ├─ download_models.py                模型下载器根入口（转发 scripts\download_models.py）
 ├─ config\service.json               服务配置（路径用 ${TTS_LAB_ROOT} 占位）
@@ -48,8 +48,8 @@ TTS-LF 把源码与数据分开存放。数据根目录代号 `<TTS_LAB_ROOT>`�
 ## 3. 获取代码与 LingoFuse 运行时
 
 ```powershell
-git clone <TTS-LF 仓库地址> D:\git\TTS-LF
-cd D:\git\TTS-LF
+git clone <TTS-LF 仓库地址> <repos>\TTS-LF
+cd <repos>\TTS-LF
 
 # 复制 4 个 LingoFuse 运行时 DLL 到 .\deploy
 powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <含 4 个 DLL 的目录>
@@ -60,14 +60,14 @@ powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <含 
 
 ## 4. 准备 Python 引擎环境
 
-服务本体不需要创建虚拟环境，任意 Python 3.10+ 都可以直接运行 `tts_lf_service.py`。下面两个虚拟环境只给 worker 子进程使用。以下命令假设把 Python 3.11 的启动命令记为 `py -3.11`（也可替换为 `C:\Python311\python.exe` 等实际路径）。
+服务本体不需要创建虚拟环境，任意 Python 3.10+ 都可以直接运行 `tts_lf_service.py`。下面两个虚拟环境只给 worker 子进程使用。以下命令假设把 Python 3.11 的启动命令记为 `py -3.11`（也可替换为 `<Python>\python.exe` 等实际路径）。
 
 ### 4.1 Kokoro 引擎环境（sherpa-onnx ONNX，C++ 运行时）
 
 ```powershell
-py -3.11 -m venv D:\TTS_Lab\envs\sherpa
-D:\TTS_Lab\envs\sherpa\Scripts\python.exe -m pip install --upgrade pip
-D:\TTS_Lab\envs\sherpa\Scripts\python.exe -m pip install -r requirements\engine-kokoro-py311.txt
+py -3.11 -m venv <tts-workspace>\envs\sherpa
+<tts-workspace>\envs\sherpa\Scripts\python.exe -m pip install --upgrade pip
+<tts-workspace>\envs\sherpa\Scripts\python.exe -m pip install -r requirements\engine-kokoro-py311.txt
 ```
 
 主要依赖（完整 19 项固定版本见 `requirements\engine-kokoro-py311.txt`）：
@@ -79,7 +79,7 @@ D:\TTS_Lab\envs\sherpa\Scripts\python.exe -m pip install -r requirements\engine-
 验证：
 
 ```powershell
-D:\TTS_Lab\envs\sherpa\Scripts\python.exe -c "import sherpa_onnx, numpy, soundfile; print('sherpa-onnx', sherpa_onnx.__version__)"
+<tts-workspace>\envs\sherpa\Scripts\python.exe -c "import sherpa_onnx, numpy, soundfile; print('sherpa-onnx', sherpa_onnx.__version__)"
 ```
 
 ### 4.2 MeloTTS 引擎环境（PyTorch，CPU 推理）
@@ -87,17 +87,17 @@ D:\TTS_Lab\envs\sherpa\Scripts\python.exe -c "import sherpa_onnx, numpy, soundfi
 先安装 PyTorch 2.6.0（有 CUDA 12.4 显卡与纯 CPU 两种来源，按机器选择）：
 
 ```powershell
-py -3.11 -m venv D:\TTS_Lab\envs\torchbase
-D:\TTS_Lab\envs\torchbase\Scripts\python.exe -m pip install --upgrade pip
+py -3.11 -m venv <tts-workspace>\envs\torchbase
+<tts-workspace>\envs\torchbase\Scripts\python.exe -m pip install --upgrade pip
 
 # 二选一：
-# CUDA 12.4 版本（作者机器实测：torch 2.6.0+cu124，Tesla P40）
-D:\TTS_Lab\envs\torchbase\Scripts\python.exe -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+# CUDA 12.4 版本（作者机器实测：torch 2.6.0+cu124，NVIDIA GPU）
+<tts-workspace>\envs\torchbase\Scripts\python.exe -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 # 纯 CPU 版本
-# D:\TTS_Lab\envs\torchbase\Scripts\python.exe -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+# <tts-workspace>\envs\torchbase\Scripts\python.exe -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 
 # 再安装其余 97 个依赖（transformers 4.27.4、tokenizers 0.13.3、librosa 0.9.1 等）
-D:\TTS_Lab\envs\torchbase\Scripts\python.exe -m pip install -r requirements\engine-melotts-py311.txt
+<tts-workspace>\envs\torchbase\Scripts\python.exe -m pip install -r requirements\engine-melotts-py311.txt
 ```
 
 说明：
@@ -108,14 +108,14 @@ D:\TTS_Lab\envs\torchbase\Scripts\python.exe -m pip install -r requirements\engi
 验证：
 
 ```powershell
-D:\TTS_Lab\envs\torchbase\Scripts\python.exe -c "import torch, transformers, librosa; print(torch.__version__, transformers.__version__, librosa.__version__)"
+<tts-workspace>\envs\torchbase\Scripts\python.exe -c "import torch, transformers, librosa; print(torch.__version__, transformers.__version__, librosa.__version__)"
 ```
 
 ### 4.3 准备 MeloTTS 源码（固定提交 + 仓库补丁）
 
 ```powershell
-C:\Python314\python.exe -X utf8 scripts\setup_engines.py --check
-C:\Python314\python.exe -X utf8 scripts\setup_engines.py
+<Python>\python.exe -X utf8 scripts\setup_engines.py --check
+<Python>\python.exe -X utf8 scripts\setup_engines.py
 ```
 
 脚本会：
@@ -134,16 +134,16 @@ C:\Python314\python.exe -X utf8 scripts\setup_engines.py
 
 ```powershell
 # 1) 先看本地是否齐全（不下载）
-C:\Python314\python.exe -X utf8 download_models.py --check
+<Python>\python.exe -X utf8 download_models.py --check
 
 # 2) 只检查已启用引擎必需的模型（kokoro、melotts-zh、两个 BERT、gpt-sovits 里的 chinese-roberta）
-C:\Python314\python.exe -X utf8 download_models.py --check --hash --model kokoro,melotts-zh,bert-base-multilingual-uncased,bert-base-uncased,gpt-sovits
+<Python>\python.exe -X utf8 download_models.py --check --hash --model kokoro,melotts-zh,bert-base-multilingual-uncased,bert-base-uncased,gpt-sovits
 
 # 3) 下载全部缺失文件（默认走自有 ModelScope 每引擎独立仓库，见 config/models.json；支持 .part 断点续传）
-C:\Python314\python.exe -X utf8 download_models.py
-C:\Python314\python.exe -X utf8 download_models.py --model kokoro --source upstream
-C:\Python314\python.exe -X utf8 download_models.py --model kokoro --source hf
-C:\Python314\python.exe -X utf8 download_models.py --dest E:\TTS_Lab_Data --check
+<Python>\python.exe -X utf8 download_models.py
+<Python>\python.exe -X utf8 download_models.py --model kokoro --source upstream
+<Python>\python.exe -X utf8 download_models.py --model kokoro --source hf
+<Python>\python.exe -X utf8 download_models.py --dest <tts-workspace> --check
 ```
 
 参数：`--check` 只校验；`--hash` 额外核对 SHA256（全量约 3–4 分钟）；`--model` 可重复或用逗号分隔；`--source modelscope|upstream|hf` 选择来源（默认 `modelscope` = 各模型对应的自有独立仓库，如 `tts-lf-kokoro`、`tts-lf-melotts`；`upstream` = 各模型原始 ModelScope 上游仓库；`hf` 走 `hf-mirror.com`，小元数据文件如 `tokenizer_config.json` 排版不同会给出警告并保留，大权重文件哈希不符会删除并报错；也可用环境变量 `TTS_MODEL_SOURCE` 指定）；`--dest` 指定数据根目录；`--force` 强制重下；`--retries` 重试次数。
@@ -154,18 +154,18 @@ C:\Python314\python.exe -X utf8 download_models.py --dest E:\TTS_Lab_Data --chec
 
 ```powershell
 # 查看配置解析结果（含 data_root、引擎表）
-C:\Python314\python.exe -X utf8 tts_lf_service.py --info
-C:\Python314\python.exe -X utf8 tts_lf_service.py --engines
+<Python>\python.exe -X utf8 tts_lf_service.py --info
+<Python>\python.exe -X utf8 tts_lf_service.py --engines
 
 # 进程内自检（会拉起对应 worker 子进程，不需要先启动常驻服务）
-C:\Python314\python.exe -X utf8 tts_lf_service.py --selftest --engine kokoro --text "你好，世界"
-C:\Python314\python.exe -X utf8 tts_lf_service.py --selftest --engine melotts --text "你好，世界"
+<Python>\python.exe -X utf8 tts_lf_service.py --selftest --engine kokoro --text "你好，世界"
+<Python>\python.exe -X utf8 tts_lf_service.py --selftest --engine melotts --text "你好，世界"
 
 # 后台启动常驻服务（App "TTS"，端点 ipc:tts），日志写入 logs\service_stdout.log / service_stderr.log
 powershell -ExecutionPolicy Bypass -File scripts\start_service.ps1
 
 # Python LingoFuse 客户端冒烟（info / list_engines / list_voices / synthesize / bye）
-C:\Python314\python.exe -X utf8 tests\lf_client_smoke.py ipc:tts kokoro
+<Python>\python.exe -X utf8 tests\lf_client_smoke.py ipc:tts kokoro
 ```
 
 预期：自检输出 JSON 中 `"ok": true`，`audio_path` 指向 `<TTS_LAB_ROOT>\out\tts_<engine>_<时间>_001.wav`；Kokoro 首次冷启动约 5 秒（RTF≈0.30），MeloTTS 首次冷启动约 13–20 秒（CPU RTF≈1.8）。停止常驻服务可用 `tts.shutdown`（`tests\lf_client_smoke.py` 默认只调用 `tts.bye`，不会关闭服务）。
@@ -174,27 +174,27 @@ C:\Python314\python.exe -X utf8 tests\lf_client_smoke.py ipc:tts kokoro
 
 ### 7.1 FPC 3.2.2（已运行验证，L1）
 
-被测工程位于作者机器 `Q:\TTSPascal_Demo`，其 `Common` 目录是 `clients\pascal\` 7 个单元的副本，`_1500_TTS_CLI\tts_demo_cli.lpr` 与仓库 `clients\pascal\demo\tts_demo_cli.lpr` 相同。在仓库内直接编译的做法：
+被测工程位于作者机器 `<demos>\TTSPascal_Demo`，其 `Common` 目录是 `clients\pascal\` 7 个单元的副本，`_1500_TTS_CLI\tts_demo_cli.lpr` 与仓库 `clients\pascal\demo\tts_demo_cli.lpr` 相同。在仓库内直接编译的做法：
 
 ```powershell
 # 准备输出目录与 DCU 临时目录
 New-Item -ItemType Directory -Force -Path .\Temp\dcu, .\Binary | Out-Null
 
-# -Fu 依次：clients\pascal、LingoFuse 的 Pascal 绑定目录（即 X:\LingoFuse\pascal 的挂载点，例如 C:\zc\rootlink\LingoFuse\pascal）
-& 'C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi `
-  -Fu"D:\git\TTS-LF\clients\pascal" `
-  -Fu'C:\zc\rootlink' `
-  -Fu'C:\zc\rootlink\LingoFuse\pascal' `
-  -FU"D:\git\TTS-LF\Temp\dcu" `
-  -o"D:\git\TTS-LF\Binary\tts_demo_cli.exe" `
+# -Fu 依次：clients\pascal、LingoFuse 的 Pascal 绑定目录（即 <lingofuse-root>\pascal 的挂载点，例如 <workspace>\rootlink\LingoFuse\pascal）
+& '<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi `
+  -Fu"<repos>\TTS-LF\clients\pascal" `
+  -Fu'<workspace>\rootlink' `
+  -Fu'<workspace>\rootlink\LingoFuse\pascal' `
+  -FU"<repos>\TTS-LF\Temp\dcu" `
+  -o"<repos>\TTS-LF\Binary\tts_demo_cli.exe" `
   clients\pascal\demo\tts_demo_cli.lpr
 ```
 
-- 作者机器实测命令（Q 盘工程）：
-  `cd Q:\TTSPascal_Demo\_1500_TTS_CLI; & 'C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi -Fu'Q:\TTSPascal_Demo\Common' -Fu'C:\zc\rootlink' -Fu'C:\zc\rootlink\LingoFuse\pascal' -FU'Q:\TTSPascal_Demo\Temp\dcu\_1500_TTS_CLI' -o'Q:\TTSPascal_Demo\Binary\_1500_TTS_CLI.exe' tts_demo_cli.lpr`
+- 作者机器实测命令（图形 Demo 工程）：
+  `cd <demos>\TTSPascal_Demo\_1500_TTS_CLI; & '<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi -Fu'<demos>\TTSPascal_Demo\Common' -Fu'<workspace>\rootlink' -Fu'<workspace>\rootlink\LingoFuse\pascal' -FU'<demos>\TTSPascal_Demo\Temp\dcu\_1500_TTS_CLI' -o'<demos>\TTSPascal_Demo\Binary\_1500_TTS_CLI.exe' tts_demo_cli.lpr`
 - 运行前把 `deploy\` 下 4 个 DLL 复制到 exe 同级目录，并设置环境变量：
-  - `TTS_LF_ROOT`：TTS-LF 仓库目录（默认依次找 exe 向上 4 级、`D:\git\TTS-LF`）。
-  - `TTS_LF_PYTHON`：服务端 Python（默认 `C:\Python314\python.exe`）。
+  - `TTS_LF_ROOT`：TTS-LF 仓库目录（默认依次找 exe 向上 4 级、`<repos>\TTS-LF`）。
+  - `TTS_LF_PYTHON`：服务端 Python（默认 `<Python>\python.exe`）。
 - 运行全量自检（自动拉起服务 → 11 项检查 → 停止服务）：
 
 ```powershell
@@ -210,16 +210,16 @@ New-Item -ItemType Directory -Force -Path .\Temp\dcu, .\Binary | Out-Null
 仓库提供最小冒烟工程 `clients\pascal\demo\TTSDelphiCompileTest.dpr`（`uses System.SysUtils, TTS.Types, TTS.Json, TTS.Protocol, TTS.Client, TTS.Service.Manager`）。在 RAD Studio 37.0 命令行环境（`rsvars.bat`）下执行：
 
 ```bat
-call "C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\rsvars.bat"
-set "BDSLIB=C:\Program Files (x86)\Embarcadero\Studio\37.0\lib"
+call "<ProgramFiles>\Embarcadero\Studio\37.0\bin\rsvars.bat"
+set "BDSLIB=<ProgramFiles>\Embarcadero\Studio\37.0\lib"
 cd /d <工作目录>\delphi_compile
 
 dcc32.exe -B -Q -NS"System;System.Win;Winapi;Vcl;Data;Xml;Web" ^
-  -U"D:\git\TTS-LF\clients\pascal" -I"D:\git\TTS-LF\clients\pascal" ^
+  -U"<repos>\TTS-LF\clients\pascal" -I"<repos>\TTS-LF\clients\pascal" ^
   -NU".\dcu32" -E"." TTSDelphiCompileTest.dpr > dcc32.log 2>&1
 
 dcc64.exe -B -Q -NS"System;System.Win;Winapi;Vcl;Data;Xml;Web" ^
-  -U"D:\git\TTS-LF\clients\pascal" -I"D:\git\TTS-LF\clients\pascal" ^
+  -U"<repos>\TTS-LF\clients\pascal" -I"<repos>\TTS-LF\clients\pascal" ^
   -NU".\dcu64" -E"." TTSDelphiCompileTest.dpr > dcc64.log 2>&1
 ```
 
@@ -245,10 +245,10 @@ dcc64.exe -B -Q -NS"System;System.Win;Winapi;Vcl;Data;Xml;Web" ^
 - **`download_models.py --check` 报 SHA256 不一致**：删除对应文件后重新运行下载（脚本会自动重下）。不要手工修改权重文件。
 - **Pascal Demo 报连不上 `ipc:tts`**：先确认 `logs\service_stderr.log` 无报错；检查 `TTS_LF_ROOT`、`TTS_LF_PYTHON` 是否指向本机路径；确认 `Binary` 目录下有 4 个 LingoFuse DLL。
 - **服务退出后进程残留**：使用 `tests\lf_client_smoke.py` 或 Pascal 客户端的 `Shutdown`；Python 端正常路径会 `os._exit`。必要时用任务管理器结束残留 `python.exe`。
-- **MeloTTS 在 GPU 上反而更慢**：作者在 Tesla P40 上实测 RTF 3.12（CPU 为 1.76），因此 `config/service.json` 默认 `device: cpu`。如需 GPU 可自行改为 `cuda` 并实测。
+- **MeloTTS 在 GPU 上反而更慢**：作者在 NVIDIA GPU 上实测 RTF 3.12（CPU 为 1.76），因此 `config/service.json` 默认 `device: cpu`。如需 GPU 可自行改为 `cuda` 并实测。
 
 
-## 10. 已实测基线（2026-12-21，AIBASE5：Windows 11 x64 + Tesla P40 24 GB）
+## 10. 已实测基线（2026-12-21，TestHost-5：Windows 11 x64 + 独立 NVIDIA GPU）
 
 - **服务端 Python**：3.14.7，`tts_lf_service.py --selftest` Kokoro / MeloTTS 均 `ok: true`
 - **Kokoro**：12 字中文 → 2.505 s @24 kHz，synth 0.709 s，RTF 0.283（config 改动后复测）

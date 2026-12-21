@@ -3,7 +3,7 @@
 > **状态（2026-12-22，v0.1.0，已开源并推送到 GitHub：<https://github.com/PassByYou888/TTS-LF>）**：
 > 服务骨架 + 8 个现代高人气 TTS 引擎注册表已落地；
 > **Kokoro-82M v1.1（sherpa-onnx，C++ ONNX 运行时）与 MeloTTS 中文 两个引擎已实测跑通**
-> （Python LingoFuse 客户端 + Pascal 客户端 + Q 盘命令行自检 Demo 11/11 PASS，2026-12-22 00:03 推送前复测）。
+> （Python LingoFuse 客户端 + Pascal 客户端 + 图形 Demo 目录命令行自检 Demo 11/11 PASS，2026-12-22 00:03 推送前复测）。
 > 其余 6 个引擎（CosyVoice2 / GPT-SoVITS v2 / IndexTTS-2 / Spark-TTS / VoxCPM2 / Chatterbox）
 > 模型权重已下载在校验清单中，适配器与环境待补齐（`enabled=false`）。
 > Python 服务源码、`vendor/lingofuse` 绑定、模型清单/下载脚本、依赖清单、构建运行指南、平台兼容性规范均已入库；模型权重与 LingoFuse 原生 DLL 不入库。
@@ -43,7 +43,7 @@ flowchart TD
 - `config/models.json` — 模型清单：11 组模型的上游仓库、每个文件字节数与 SHA256
 - `src/ttslf/` — 服务核心：`config.py` / `proto.py` / `engine.py` / `lfbridge.py`
 - `src/ttslf/workers/` — `worker_main.py` + `kokoro_sherpa.py` + `melotts.py`（含离线 BERT 重映射）
-- `engines/` — 6 个上游 TTS 引擎源码副本（chatterbox / CosyVoice / GPT-SoVITS / MeloTTS / Spark-TTS / VoxCPM；固定提交，来自 zAI_Build 验证副本）
+- `engines/` — 6 个上游 TTS 引擎源码副本（chatterbox / CosyVoice / GPT-SoVITS / MeloTTS / Spark-TTS / VoxCPM；固定提交，来自构建验证副本）
 - `vendor/lingofuse/` — LingoFuse Python 绑定（已入库，MIT；原生 DLL 不入库）
 - `deploy/` — LingoFuse64.dll / z_ipc_64.dll / mimalloc*.dll（不入库，用脚本复制）
 - `patches/melotts/0001-lazy-language-imports.patch` — MeloTTS 懒加载补丁（无本机路径）
@@ -89,7 +89,7 @@ powershell -File scripts\start_service.ps1
 python tests\lf_client_smoke.py ipc:tts kokoro
 ```
 
-Pascal 自检 Demo（`clients\pascal\demo\tts_demo_cli.lpr`，作者机器工程在 `Q:\TTSPascal_Demo`）共 11 项检查：
+Pascal 自检 Demo（`clients\pascal\demo\tts_demo_cli.lpr`，作者机器工程在 `<demos>\TTSPascal_Demo`）共 11 项检查：
 服务拉起/附着 → 客户端连接 → `tts.info` → `tts.list_engines` → `tts.list_voices` → Kokoro 合成（校验 RIFF/WAVE 头与大小）→
 MeloTTS 合成 → 未知引擎错误码 → 空文本错误码 → 两个 worker 状态 `ready` → 停止服务。
 最新结果：2026-12-21 23:47（提交后复测），`_1500_TTS_CLI.exe --auto` → **11/11 PASS**，exit 0；
@@ -152,9 +152,9 @@ TTS-LF 在 ModelScope 上采用「每个 TTS 模型/引擎一个独立公开仓�
 - `PassByYou888/tts-lf-s2-pro` — 对应引擎/模型：扩展：Fish S2 Pro；内容：高表现力多语言 TTS（含 1.87 GB codec；Fish Audio Research License，仅研究/非商业免费）；概况：约 10.3 GiB
 
 - 旧合集仓 `PassByYou888/tts-lf-models`（514 个文件、约 30.56 GiB）保留作为单仓备份/对照，不再作为下载默认来源。
-- 扩展模型已下载到本地暂存（`G:\TTS_Models\extra`）并上传到独立 ModelScope 仓库，模型卡写明了上游、目录、许可证与「未接入 TTS-LF 推理适配器、未做 GPU 实测」状态；其中 CosyVoice3/OpenAudio/Fish Speech/F5-TTS/ChatTTS 多为非商业许可，商用前需核对各模型卡。
+- 扩展模型已下载到本地暂存（`<models>\extra`）并上传到独立 ModelScope 仓库，模型卡写明了上游、目录、许可证与「未接入 TTS-LF 推理适配器、未做 GPU 实测」状态；其中 CosyVoice3/OpenAudio/Fish Speech/F5-TTS/ChatTTS 多为非商业许可，商用前需核对各模型卡。
 
-## 6. Pascal 接口（`clients\pascal\`，副本在 `X:\TTS\`）
+## 6. Pascal 接口（`clients\pascal\`，副本在 `<tts-workspace>\`）
 
 ```pascal
 uses TTS.Types, TTS.Json, TTS.Protocol, TTS.Client, TTS.Service.Manager;
@@ -171,19 +171,19 @@ end;
 
 - `TTTSClient`：`Connect / Sync / Disconnect / WaitForApi / ServicePresent / Ping / Info / ListEngines / ListVoices / Synthesize / Shutdown`；
   进程级 mesh 引用计数 + 临界区串行化，与 CTranslate2.Client / Laya.Client 同款实现。不抛异常，失败填 `ErrorCode/ErrorMessage`。
-- `TTTSServiceManager`：自动定位 `tts_lf_service.py`（exe 目录向上 4 级 → `TTS_LF_ROOT` 环境变量 → `D:\git\TTS-LF`）
-  与 Python（`TTS_LF_PYTHON` 环境变量 → `C:\Python314\python.exe` 等），用 `TShellRunner` 隐藏启动、把 stdout/stderr 写入日志并轮询 `tts.info`；`StopService` 通过 `tts.shutdown` 优雅退出。
+- `TTTSServiceManager`：自动定位 `tts_lf_service.py`（exe 目录向上 4 级 → `TTS_LF_ROOT` 环境变量 → `<repos>\TTS-LF`）
+  与 Python（`TTS_LF_PYTHON` 环境变量 → `<Python>\python.exe` 等），用 `TShellRunner` 隐藏启动、把 stdout/stderr 写入日志并轮询 `tts.info`；`StopService` 通过 `tts.shutdown` 优雅退出。
 - 编译（FPC 3.2.2，控制台程序，已在仓库目录实测 8.5 秒通过）：
   `fpc -Mdelphi -Fu"<repo>\clients\pascal" -Fu"<LingoFuse>\pascal" -FU".\Temp\dcu" -o".\Binary\tts_demo_cli.exe" clients\pascal\demo\tts_demo_cli.lpr`
 - Delphi 编译兼容：RAD Studio 37.0 `dcc32`/`dcc64` 编译 `clients\pascal\demo\TTSDelphiCompileTest.dpr` 均 exit 0（L2 仅编译，不提供 Delphi 运行 demo），证据见 `source-data\delphi_compile\`。完整命令与注意点见 [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) §7.2。
 
-## 7. 实测记录（AIBASE5，Windows 11 x64 + Tesla P40 24 GB，2026-12-21）
+## 7. 实测记录（TestHost-5，Windows 11 x64 + 独立 NVIDIA GPU，2026-12-21）
 
-- **硬件 / 环境**：Tesla P40 24 GB（CUDA 12.6 可用，驱动 551.78）；Python 3.14.7 服务端；envs\sherpa（3.11.18 + sherpa-onnx 2.0.4）；envs\torchbase（3.11.18 + torch 2.6.0+cu124 + transformers 4.27.4）
+- **硬件 / 环境**：独立 NVIDIA GPU（CUDA 12.6 可用）；Python 3.14.7 服务端；envs\sherpa（3.11.18 + sherpa-onnx 2.0.4）；envs\torchbase（3.11.18 + torch 2.6.0+cu124 + transformers 4.27.4）
 - **Kokoro 自检**：12 字中文 → 2.505 s @24 kHz，synth 0.709 s（RTF 0.283），`ok: true`
 - **MeloTTS 自检**：干净上游 2091453 + 通用补丁 + 离线 `bert_map`，19 字中文 → 3.804 s @44.1 kHz，synth 7.226 s（RTF 1.9），`ok: true`
 - **Pascal 自检**：`_1500_TTS_CLI.exe --auto`（23:47 提交后复测）→ 11/11 PASS，exit 0；Kokoro 4.82 s @24 kHz synth 1.62 s RTF 0.34；MeloTTS 5.73 s @44.1 kHz synth 10.15 s RTF 1.77
-- **MeloTTS GPU 对照**：同样文本 P40 上 10.1 s（RTF 3.12）反而比 CPU 慢，因此默认 `device="cpu"`
+- **MeloTTS GPU 对照**：同样文本 NVIDIA GPU 上 10.1 s（RTF 3.12）反而比 CPU 慢，因此默认 `device="cpu"`
 - **Delphi 编译兼容**：Studio 37.0 `dcc32` / `dcc64` 编译 5 个 TTS 单元 exit 0（L2，仅编译）
 - **模型下载/校验**：本地 `download_models.py --check` 11/11 组模型完整；模型已按引擎拆分上传到 8 个自有 ModelScope 仓库 + 7 个扩展 TTS 模型独立仓（另保留旧合集仓 `PassByYou888/tts-lf-models`）；`config/models.json` 已切到独立仓，逐文件远端路径与大小核对 11/11 通过；`melotts-zh` 与 `kokoro` 早先已从自有仓库实拉 + SHA256 复核通过；上游 `upstream` 与 `hf` 源保留为切换开关
 
@@ -191,13 +191,13 @@ end;
 ## 8. 已知限制 / 后续（开源前待办）
 
 1. 其余 6 个引擎的适配器尚未编写，`enabled=false`；模型文件已列入 `config/models.json` 并校验齐全，`tts.list_engines` 会如实给出 `disabled` / 模型与 Python 的检测状态。
-2. 命令行 Demo 为主；**LCL 可视化自检台与截图尚未制作**（参考 `Q:\CTranslate2Pascal_Demo` 的 `_1499_CTranslate2_LCL`）。
+2. 命令行 Demo 为主；**LCL 可视化自检台与截图尚未制作**（参考 `<demos>\CTranslate2Pascal_Demo` 的 `_1499_CTranslate2_LCL`）。
 3. 长文本未分句切分（`max_text_chars=2000` 内整段送入引擎）；参考音频克隆（CosyVoice2 / GPT-SoVITS / IndexTTS-2 的 zero-shot）将在对应适配器加入 `reference_audio/ref_text` 参数。
 4. 模型已按「一引擎一仓」上传到自有 ModelScope 仓库（见 §5.1 与 `docs/MODEL_DEPLOYMENT.md` §5；旧合集仓 `PassByYou888/tts-lf-models` 保留），下载脚本默认从各模型对应的独立仓拉取，可用 `--source upstream` 或 `--source hf` 切回上游。扩展模型（CosyVoice3、OpenAudio S1 Mini、Fish Speech 1.5、F5-TTS、OpenVoice V2、ChatTTS、Fish S2 Pro、MeloTTS/Kokoro/Chatterbox 多语言变体等）已下载并上传到独立模型仓，但尚未接入 `config/models.json` 的运行时清单，也尚未做 GPU 实测。
-5. **GitHub 仓库已公开**：<https://github.com/PassByYou888/TTS-LF>（公开仓库，默认分支 `main`，16 个逻辑分组提交，964 个受控文件，Apache-2.0；2026-12-22 00:03 由 AIBASE1 SSH 推送并复核）。后续更新按 Z-KB《GitHub 更新代码标准流程》推进。
+5. **GitHub 仓库已公开**：<https://github.com/PassByYou888/TTS-LF>（公开仓库，默认分支 `main`，16 个逻辑分组提交，964 个受控文件，Apache-2.0；2026-12-22 00:03 由 TestHost-1 SSH 推送并复核）。后续更新按 Z-KB《GitHub 更新代码标准流程》推进。
 6. 仅 Windows x64 验证；Linux / macOS / 其它编译器未实测，详见 [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md)。
 
 ## 9. 许可与归属
 
-本仓库自有代码采用 Apache-2.0（`LICENSE`）。LingoFuse Python 绑定以 MIT 许可内置于 `vendor\lingofuse`（来自 `X:\LingoFuse\py\lingofuse`，未修改）；LingoFuse 原生 DLL 不随仓库分发。
+本仓库自有代码采用 Apache-2.0（`LICENSE`）。LingoFuse Python 绑定以 MIT 许可内置于 `vendor\lingofuse`（来自 `<lingofuse-root>\py\lingofuse`，未修改）；LingoFuse 原生 DLL 不随仓库分发。
 各 TTS 引擎与模型权重不入库，遵循各自上游许可（Apache-2.0 / MIT / CC-BY-NC-SA-4.0 / bilibili 模型使用许可等），详见 `THIRD_PARTY_NOTICES.md`、`docs\MODEL_DEPLOYMENT.md` 与 `config\models.json`。

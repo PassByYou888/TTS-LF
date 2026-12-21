@@ -4,8 +4,8 @@ TTS-LF 自有代码（`tts_lf_service.py`、`src/ttslf/`、`clients/pascal/` 中
 
 ## 1. 随仓库包含的第三方源码
 
-- **LingoFuse Python 绑定 `lingofuse`（43 个文件，约 857 KB；上游 `Bridge_User_Guide.md` 因宽表格不符合 GitHub 排版规范未入库）** — 位置: `vendor/lingofuse/`；来源: `X:\LingoFuse\py\lingofuse`（LingoFuse 项目）；许可: MIT（Copyright (c) 2026 老张）；说明: 仅 Python 源码，供服务进程调用 LingoFuse 原生 DLL；与上游逐文件 SHA256 一致，未修改
-- **上游 TTS 引擎源码副本（6 个引擎，868 个文件，约 76.27 MB）** — 位置: `engines/<引擎名>/`；来源: zAI_Build（`U:\TTS-LF\repos`）中通过 Python 语法编译检查的 checkouts（去掉 `.git` 与缓存）：`chatterbox`（`ab55923`，MIT）、`CosyVoice`（`06becc8`，Apache-2.0）、`GPT-SoVITS`（`6d51ffc`，MIT）、`MeloTTS`（`2091453` + 本仓库补丁，MIT）、`Spark-TTS`（`2f1ea90`，代码 Apache-2.0）、`VoxCPM`（`300e426`，Apache-2.0）；许可证原文在 `LICENSES/`；说明: 仅作为源码副本与离线构建参考分发，版权归各上游作者，详见 `engines/README.md`
+- **LingoFuse Python 绑定 `lingofuse`（43 个文件，约 857 KB；上游 `Bridge_User_Guide.md` 因宽表格不符合 GitHub 排版规范未入库）** — 位置: `vendor/lingofuse/`；来源: `<lingofuse-root>\py\lingofuse`（LingoFuse 项目）；许可: MIT（Copyright (c) 2026 老张）；说明: 仅 Python 源码，供服务进程调用 LingoFuse 原生 DLL；与上游逐文件 SHA256 一致，未修改
+- **上游 TTS 引擎源码副本（6 个引擎，868 个文件，约 76.27 MB）** — 位置: `engines/<引擎名>/`；来源: 本地构建工作区（`<tts-workspace>\repos`）中通过 Python 语法编译检查的 checkouts（去掉 `.git` 与缓存）：`chatterbox`（`ab55923`，MIT）、`CosyVoice`（`06becc8`，Apache-2.0）、`GPT-SoVITS`（`6d51ffc`，MIT）、`MeloTTS`（`2091453` + 本仓库补丁，MIT）、`Spark-TTS`（`2f1ea90`，代码 Apache-2.0）、`VoxCPM`（`300e426`，Apache-2.0）；许可证原文在 `LICENSES/`；说明: 仅作为源码副本与离线构建参考分发，版权归各上游作者，详见 `engines/README.md`
 - **MeloTTS 兼容补丁** — 位置: `patches/melotts/0001-lazy-language-imports.patch`；来源: 本仓库编写（针对 `myshell-ai/MeloTTS` 提交 `2091453`）；许可: Apache-2.0（同本仓库）；说明: 只改导入逻辑，不包含本机绝对路径；`engines/MeloTTS/` 已应用该补丁
 
 

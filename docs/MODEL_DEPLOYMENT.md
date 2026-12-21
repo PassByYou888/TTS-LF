@@ -4,7 +4,7 @@ TTS-LF 的模型权重**不入 Git 仓库**。仓库只保存 `config\models.jso
 
 ## 1. 目录与配置约定
 
-- 数据根目录 `<TTS_LAB_ROOT>` 默认取 `config\service.json` 的 `data_root`（作者机器为 `D:/TTS_Lab`），可用环境变量 `TTS_LAB_ROOT` 覆盖。
+- 数据根目录 `<TTS_LAB_ROOT>` 默认取 `config\service.json` 的 `data_root`（作者机器为 `<tts-workspace>`），可用环境变量 `TTS_LAB_ROOT` 覆盖。
 - 每个模型放到 `<TTS_LAB_ROOT>/models/<name>`，与 `config\service.json` 中 `${TTS_LAB_ROOT}/models/...` 对应。
 - `config\models.json` 中每个文件记录 `path`、`size`、`sha256`（以作者机器从 ModelScope 上游下载并实测的副本为基准）；`kokoro` 记录解压后全部 377 个文件的路径/大小/SHA256（自有 ModelScope 仓库直接提供解压目录），上游来源仍可用 sherpa-onnx GitHub Release 的 `tar.bz2` 发行包。
 - 来源：默认 `modelscope` = 自有 ModelScope 每引擎独立仓库（revision `master`，公开；仓库 ID 见各模型 `sources.modelscope.repo`）；`upstream` = 各模型原始 ModelScope 上游仓库；`hf` = hf-mirror.com 镜像。`config\models.json` 的 `sources.modelscope.prefix` 记录每个模型在对应仓库中的子目录（根目录为空字符串）。旧合集仓 `PassByYou888/tts-lf-models` 保留作备份。
@@ -27,8 +27,8 @@ TTS-LF 的模型权重**不入 Git 仓库**。仓库只保存 `config\models.jso
 说明：
 
 - “清单内文件”不含 `configuration.json`（ModelScope 平台元数据）、`.gitattributes`、`README.md`、`LICENSE*` 与训练框架冗余权重（TF/Flax/ONNX/CoreML 等），只保留运行需要的权重、配置、分词器与少量辅助文件。
-- 作者本机 `D:\TTS_Lab\models\kokoro-zh-pth`（376 MB，HF `hexgrad/Kokoro-82M-v1.1-zh` 的 PyTorch 参考权重）是调研阶段的参考副本，当前任何引擎适配器都不加载它，因此**不在** `config\models.json` 与下载脚本范围内。
-- 作者机器 `D:\TTS_Lab\models` 的剩余文件（README、LICENSE、`configuration.json`、TF/Flax 权重等）不在清单中，但保留在本地。
+- 作者本机 `<tts-workspace>\models\kokoro-zh-pth`（376 MB，HF `hexgrad/Kokoro-82M-v1.1-zh` 的 PyTorch 参考权重）是调研阶段的参考副本，当前任何引擎适配器都不加载它，因此**不在** `config\models.json` 与下载脚本范围内。
+- 作者机器 `<tts-workspace>\models` 的剩余文件（README、LICENSE、`configuration.json`、TF/Flax 权重等）不在清单中，但保留在本地。
 - **重要许可提示**：`spark-tts` 上游 README 已声明许可证由 Apache-2.0 变更为 **CC-BY-NC-SA-4.0，仅限非商业用途**；`indextts2` 权重适用 bilibili 的单独模型使用许可（月活或年收入超 1 亿需申请商业许可，并限制高风险场景与用于改进其他 AI 模型）。`config\service.json` 与 `THIRD_PARTY_NOTICES.md` 已按此更正。
 
 ## 3. 下载与校验
@@ -49,7 +49,7 @@ python scripts\download_models.py --model kokoro,chatterbox --source upstream
 python scripts\download_models.py --model kokoro --source hf
 
 # 数据根目录不在默认位置时
-set TTS_LAB_ROOT=E:\TTS_Lab
+set TTS_LAB_ROOT=<tts-workspace>
 python scripts\download_models.py --check
 ```
 
@@ -68,7 +68,7 @@ python scripts\download_models.py --check
 
 `config\service.json` 中两个已启用引擎的路径（节选）：
 
-- **`data_root`**：`D:/TTS_Lab`（可用环境变量 `TTS_LAB_ROOT` 覆盖）
+- **`data_root`**：`<tts-workspace>`（可用环境变量 `TTS_LAB_ROOT` 覆盖）
 - **`engines.kokoro.python`**：`${TTS_LAB_ROOT}/envs/sherpa/Scripts/python.exe`
 - **`engines.kokoro.model_dir`**：`${TTS_LAB_ROOT}/models/kokoro/kokoro-multi-lang-v1_1`
 - **`engines.melotts.python`**：`${TTS_LAB_ROOT}/envs/torchbase/Scripts/python.exe`
@@ -106,7 +106,7 @@ MeloTTS worker 的 BERT 重映射规则（`src\ttslf\workers\melotts.py` 的 `_i
 
 ### 5.2 扩展热门 TTS 模型独立仓（2026-12-22 新增，尚未接入运行时清单）
 
-以下模型先从 ModelScope 上游下载到本地 `G:\TTS_Models\extra\<name>`，再原样上传到各自独立的 `PassByYou888` 仓库并配独立模型卡；尚未写入 `config/models.json` 默认清单，也尚未做 TTS-LF 适配器与 GPU 实测：
+以下模型先从 ModelScope 上游下载到本地 `<models>\extra\<name>`，再原样上传到各自独立的 `PassByYou888` 仓库并配独立模型卡；尚未写入 `config/models.json` 默认清单，也尚未做 TTS-LF 适配器与 GPU 实测：
 
 - <https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice3> — 上游模型：`FunAudioLLM/Fun-CosyVoice3-0.5B-2512`；内容/语言：Fun-CosyVoice3-0.5B：llm/flow/hift/campplus/onnx 等；中英粤日韩多语言克隆，约 9.1 GiB；许可：上游 FunAudioLLM 仓库 Apache-2.0（本仓库 README 按上游口径标注）
 - <https://www.modelscope.cn/models/PassByYou888/tts-lf-openaudio-s1-mini> — 上游模型：`fishaudio/openaudio-s1-mini`；内容/语言：OpenAudio S1 Mini：model.pth + codec.pth 等；13 语言，约 3.4 GiB；许可：CC-BY-NC-SA-4.0（非商业）
@@ -119,4 +119,4 @@ MeloTTS worker 的 BERT 重映射规则（`src\ttslf\workers\melotts.py` 的 `_i
 ### 5.3 旧合集仓
 
 - `PassByYou888/tts-lf-models`（公开）：11 组模型的单仓备份（514 个文件、32,814,147,198 B），含根 README 模型卡、`SHA256SUMS.txt`、`manifest.json`；保留但不再是默认下载源。
-- 模型上传与核验记录见知识库 `X:\Z-KB\WorkLog\20261221_TTS-LF_zAI_Build_Pipeline.md` 与 2026-12-22 的分引擎 ModelScope 模型仓 WorkLog。
+- 模型上传与核验记录见知识库 `<docs-kb>\WorkLog\20261221_TTS-LF_Pipeline.md` 与 2026-12-22 的分引擎 ModelScope 模型仓 WorkLog。

@@ -22,9 +22,9 @@
 
 ## 3. 已验证环境
 
-- **Windows x64 — 服务本体（L1）**：Python 3.14.7 直接运行 `tts_lf_service.py`，无第三方服务端依赖；`--info` / `--engines` / `--selftest --engine kokoro` / `--selftest --engine melotts` 均返回 `ok: true`（2026-12-21，AIBASE5：Windows 11 x64 + Tesla P40 24 GB，驱动 551.78）。Python 客户端冒烟 `tests/lf_client_smoke.py ipc:tts kokoro` exit 0。
+- **Windows x64 — 服务本体（L1）**：Python 3.14.7 直接运行 `tts_lf_service.py`，无第三方服务端依赖；`--info` / `--engines` / `--selftest --engine kokoro` / `--selftest --engine melotts` 均返回 `ok: true`（2026-12-21，TestHost-5：Windows 11 x64 + 独立 NVIDIA GPU）。Python 客户端冒烟 `tests/lf_client_smoke.py ipc:tts kokoro` exit 0。
 - **Windows x64 — Kokoro 引擎 worker（L1）**：Python 3.11.18 虚拟环境 + `sherpa-onnx==2.0.4`（`sherpa-onnx-core==2.0.4`、numpy 2.4.6、soundfile 0.14.0）；模型 `kokoro-multi-lang-v1_1`（sherpa-onnx ONNX 发行包）；CPU 推理，24 kHz，103 个说话人（默认 3）；实测 32 字中文 → 4.81 s 音频、synth 1.43 s、RTF 0.30；配置可移植化后复测 12 字 → 2.505 s、synth 0.709 s、RTF 0.283。
-- **Windows x64 — MeloTTS 引擎 worker（L1）**：Python 3.11.18 虚拟环境 + `torch 2.6.0+cu124`、`torchaudio 2.6.0+cu124`、`transformers 4.27.4`、`tokenizers 0.13.3`、`librosa 0.9.1`（完整 97 项见 `requirements/engine-melotts-py311.txt`）；MeloTTS 源码固定在提交 `209145371cff8fc3bd60d7be902ea69cbdb7965a` 并应用仓库补丁 `patches/melotts/0001-lazy-language-imports.patch`；BERT 名称→本地目录由 `workers/melotts.py` 的 `bert_map` 在运行时重映射。实测 32 字中文 → 5.63 s 音频 @44.1 kHz、synth 9.92 s、RTF 1.76（默认 CPU；Tesla P40 上 GPU 实测 RTF 3.12 更慢）；干净上游 + 通用补丁 + `bert_map` 改造后复测 19 字 → 3.804 s、synth 7.226 s、RTF 1.9，`ok: true`。
+- **Windows x64 — MeloTTS 引擎 worker（L1）**：Python 3.11.18 虚拟环境 + `torch 2.6.0+cu124`、`torchaudio 2.6.0+cu124`、`transformers 4.27.4`、`tokenizers 0.13.3`、`librosa 0.9.1`（完整 97 项见 `requirements/engine-melotts-py311.txt`）；MeloTTS 源码固定在提交 `209145371cff8fc3bd60d7be902ea69cbdb7965a` 并应用仓库补丁 `patches/melotts/0001-lazy-language-imports.patch`；BERT 名称→本地目录由 `workers/melotts.py` 的 `bert_map` 在运行时重映射。实测 32 字中文 → 5.63 s 音频 @44.1 kHz、synth 9.92 s、RTF 1.76（默认 CPU；NVIDIA GPU 上 GPU 实测 RTF 3.12 更慢）；干净上游 + 通用补丁 + `bert_map` 改造后复测 19 字 → 3.804 s、synth 7.226 s、RTF 1.9，`ok: true`。
 - **Windows x64 — Pascal 客户端与命令行 Demo（L1）**：Lazarus 4.8 / FPC 3.2.2（`x86_64-win64/fpc.exe`）编译 `clients/pascal/demo/tts_demo_cli.lpr`（仓库目录内实测编译 8.5 秒通过）；`_1500_TTS_CLI.exe --auto` 11/11 PASS、exit 0（22:53 复测，53.1 秒；Kokoro 4.81 s @24 kHz synth 1.33 s RTF 0.28，MeloTTS 5.69 s @44.1 kHz synth 10.35 s RTF 1.82），覆盖服务拉起/附着、客户端连接、`tts.info`、`tts.list_engines`、`tts.list_voices`、Kokoro 合成（校验 RIFF/WAVE）、MeloTTS 合成、未知引擎错误码、空文本错误码、两个 worker `ready`、停止服务。证据见 `source-data/demo/`。
 - **Windows x64 — Delphi 编译兼容（L2，仅编译）**：RAD Studio 37.0（Delphi 13）`dcc32.exe` 与 `dcc64.exe` 编译 `clients/pascal/demo/TTSDelphiCompileTest.dpr`（`System.SysUtils` + 5 个 `TTS.*` 单元）均 exit 0，日志无 Error/Fatal，生成约 4.1 MB 可执行文件。证据见 `source-data/delphi_compile/dcc32.log`、`dcc64.log`。不提供 Delphi 运行 Demo，不宣称 Delphi 运行期验证。
 - **Windows x64 — 模型下载/校验器（L1）**：`scripts/download_models.py`（及根入口 `download_models.py`）仅用 Python 3.14.7 标准库；`--check` 对本地 11/11 组模型通过（缺失 0、异常 0）；在临时目录实测 `melotts-zh` 从 ModelScope 与 hf-mirror.com 两条路径下载 + SHA256 校验 + 离线复核通过；`.part` Range 续传逻辑就绪（单文件实测下载直连完成）。
@@ -66,7 +66,7 @@
 - MeloTTS 上游未打补丁时会导入日语 G2P 依赖，在仅装中文/英文依赖的 Windows 环境直接失败；必须以 `scripts/setup_engines.py` 应用补丁后的工作区为准。
 - `--source hf` 下个别小元数据文件（`tokenizer_config.json`）与 ModelScope 基准哈希不同（内容语义一致，下载器警告并保留）；大文件哈希不一致会报错。
 - 当前 Demo 只有命令行形态，没有 LCL/VCL 图形自检台与截图；作者机器上的 Delphi 编译兼容验证不代替运行验证。
-- 合成耗时受 CPU 型号与线程数影响；MeloTTS 在作者 Tesla P40 上 GPU 反而比 CPU 慢，默认 `device=cpu` 是实测选择，不是限制。
+- 合成耗时受 CPU 型号与线程数影响；MeloTTS 在作者 NVIDIA GPU 上 GPU 反而比 CPU 慢，默认 `device=cpu` 是实测选择，不是限制。
 
 ## 8. 构建与验证入口
 
