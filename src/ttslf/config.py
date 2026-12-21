@@ -60,14 +60,40 @@ def _resolve(path: Optional[str]) -> Optional[str]:
     if not path:
         return path
     if os.path.isabs(path):
-        return path
+        return os.path.normpath(path)
     return os.path.abspath(os.path.join(repo_root(), path))
+
+
+def _expand(value: Any, data_root_path: str) -> Any:
+    """Expand ``${TTS_LAB_ROOT}`` / ``${REPO_ROOT}`` / environment variables."""
+    if isinstance(value, str):
+        value = value.replace("${TTS_LAB_ROOT}", data_root_path)
+        value = value.replace("${REPO_ROOT}", repo_root())
+        return os.path.expandvars(value)
+    if isinstance(value, list):
+        return [_expand(v, data_root_path) for v in value]
+    if isinstance(value, dict):
+        return {k: _expand(v, data_root_path) for k, v in value.items()}
+    return value
 
 
 def load_config(explicit: Optional[str] = None) -> Dict[str, Any]:
     """Load service.json and normalise defaults; relative paths are resolved."""
     path = config_path(explicit)
     cfg = _read_json(path)
+    # Data root (models / engine venvs / repos / outputs).  Precedence:
+    # TTS_LAB_ROOT environment variable > "data_root" in service.json >
+    # <repo>/data.  service.json spells paths as ${TTS_LAB_ROOT}/... so the
+    # same file works on any machine or drive letter.
+    env_root = os.environ.get("TTS_LAB_ROOT")
+    if env_root:
+        data_root = os.path.abspath(env_root)
+    elif cfg.get("data_root"):
+        data_root = os.path.abspath(str(cfg["data_root"]))
+    else:
+        data_root = os.path.join(repo_root(), "data")
+    cfg["data_root"] = data_root
+    cfg = _expand(cfg, data_root)
     cfg.setdefault("app", SERVICE_APP_NAME)
     cfg.setdefault("endpoint", DEFAULT_ENDPOINT)
     cfg.setdefault("out_dir", os.path.join(repo_root(), "out"))
@@ -88,7 +114,7 @@ def load_config(explicit: Optional[str] = None) -> Dict[str, Any]:
         if not isinstance(spec, dict):
             continue
         spec.setdefault("id", name)
-        for key in ("python", "model_dir", "repo_dir"):
+        for key in ("python", "model_dir", "repo_dir", "models_root", "bert_zh_dir", "bert_en_dir", "bert_multilingual_dir"):
             if spec.get(key):
                 spec[key] = _resolve(spec[key])
         aliases = spec.get("aliases") or []

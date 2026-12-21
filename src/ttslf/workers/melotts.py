@@ -16,14 +16,49 @@ import warnings
 _state = {}
 
 
+def _install_offline_bert(spec, model_dir):
+    """Redirect MeloTTS' BERT ``from_pretrained`` ids to local model folders.
+
+    Upstream ``melo/text/*_bert.py`` and ``chinese_mix.py`` load tokenizers and
+    encoders by HuggingFace id (``bert-base-multilingual-uncased``,
+    ``bert-base-uncased``, ``hfl/chinese-roberta-wwm-ext-large``).  On an
+    offline or mirrored machine we resolve those ids to the copies downloaded
+    by ``scripts/download_models.py`` instead of editing upstream source.
+    """
+    models_root = spec.get("models_root") or os.path.dirname(os.path.normpath(model_dir))
+    candidates = {
+        "bert-base-multilingual-uncased": spec.get("bert_multilingual_dir")
+        or os.path.join(models_root, "bert-base-multilingual-uncased"),
+        "bert-base-uncased": spec.get("bert_en_dir") or os.path.join(models_root, "bert-base-uncased"),
+        "hfl/chinese-roberta-wwm-ext-large": spec.get("bert_zh_dir")
+        or os.path.join(models_root, "gpt-sovits", "chinese-roberta-wwm-ext-large"),
+    }
+    mapping = {k: os.path.abspath(v) for k, v in candidates.items() if v and os.path.isdir(v)}
+    if not mapping:
+        return {}
+    from transformers import AutoModelForMaskedLM, AutoTokenizer  # noqa: WPS433
+
+    for owner in (AutoTokenizer, AutoModelForMaskedLM):
+        orig = owner.from_pretrained.__func__
+
+        def patched(cls, name, *args, _orig=orig, **kwargs):
+            if isinstance(name, str) and name in mapping:
+                name = mapping[name]
+            return _orig(cls, name, *args, **kwargs)
+
+        owner.from_pretrained = classmethod(patched)
+    return mapping
+
+
 def init(spec, cfg):
     warnings.filterwarnings("ignore")
     repo_dir = spec.get("repo_dir") or ""
     if repo_dir and repo_dir not in sys.path:
         sys.path.insert(0, repo_dir)
+    model_dir = spec.get("model_dir")
+    bert_map = _install_offline_bert(spec, model_dir)
     from melo.api import TTS  # noqa: WPS433
 
-    model_dir = spec["model_dir"]
     language = str(spec.get("language") or "ZH")
     device = str(spec.get("device") or "cpu")
     t0 = time.time()
@@ -36,6 +71,7 @@ def init(spec, cfg):
     )
     _state["model"] = model
     _state["language"] = language
+    _state["bert_map"] = bert_map
     _state["spk2id"] = dict(model.hps.data.spk2id)
     voices = [{"id": str(k), "name": "%s 说话人 %s" % (language, k)} for k in _state["spk2id"].keys()]
     return {
@@ -45,6 +81,7 @@ def init(spec, cfg):
         "sample_rate": int(getattr(model.hps.data, "sampling_rate", 44100)),
         "device": device,
         "voices": voices,
+        "bert_map": bert_map,
         "load_s": round(time.time() - t0, 2),
     }
 
