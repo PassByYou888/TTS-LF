@@ -15,12 +15,12 @@ TTS-LF 的模型权重**不入 Git 仓库**。仓库只保存 `config\models.jso
 - **`melotts-zh`（`models\melotts-zh`）** — 说明: MeloTTS 中文 checkpoint 与配置；上游（ModelScope / HF 镜像）: `myshell-ai/MeloTTS-Chinese` / `myshell-ai/MeloTTS-Chinese`；清单内文件: 2 个 / 198.1 MB；许可: MIT；使用引擎: `melotts`（enabled）；状态: 已实测
 - **`bert-base-multilingual-uncased`（`models\bert-base-multilingual-uncased`）** — 说明: BERT 多语言底座（MeloTTS 的 ZH_MIX_EN 与英文 BERT 特征）；上游（ModelScope / HF 镜像）: `AI-ModelScope/bert-base-multilingual-uncased` / `google-bert/bert-base-multilingual-uncased`；清单内文件: 6 个 / 1284 MB；许可: Apache-2.0；使用引擎: `melotts` 运行时依赖；状态: 已实测
 - **`bert-base-uncased`（`models\bert-base-uncased`）** — 说明: BERT 英文底座（MeloTTS 英文 BERT 特征）；上游（ModelScope / HF 镜像）: `AI-ModelScope/bert-base-uncased` / `google-bert/bert-base-uncased`；清单内文件: 6 个 / 840 MB；许可: Apache-2.0；使用引擎: `melotts` 运行时依赖；状态: 已实测
-- **`gpt-sovits`（`models\gpt-sovits`）** — 说明: GPT-SoVITS v2 预训练权重（含 `chinese-roberta-wwm-ext-large`，MeloTTS 中文 BERT 也从这里加载）；上游（ModelScope / HF 镜像）: `AI-ModelScope/GPT-SoVITS` / `lj1995/GPT-SoVITS`；清单内文件: 10 个 / 1242 MB；许可: MIT（权重与仓库标注，详见上游卡片）；使用引擎: `melotts` 运行时依赖；`gpt-sovits`（disabled）；状态: 模型已就绪；引擎未接入
-- **`cosyvoice2`（`models\cosyvoice2`）** — 说明: CosyVoice2-0.5B（零样本克隆）；上游（ModelScope / HF 镜像）: `iic/CosyVoice2-0.5B` / `FunAudioLLM/CosyVoice2-0.5B`；清单内文件: 12 个 / 3885 MB；许可: Apache-2.0；使用引擎: `cosyvoice2`（disabled）；状态: 模型已就绪；引擎未接入
-- **`indextts2`（`models\indextts2`）** — 说明: IndexTTS-2（情感/时长可控零样本克隆）；上游（ModelScope / HF 镜像）: `IndexTeam/IndexTTS-2` / `IndexTeam/IndexTTS-2`；清单内文件: 18 个 / 5622 MB；许可: 代码 Apache-2.0；权重适用《bilibili 模型使用许可协议》；使用引擎: `indextts2`（disabled）；状态: 模型已就绪；引擎未接入
-- **`spark-tts`（`models\spark-tts`）** — 说明: Spark-TTS-0.5B（Qwen2.5 骨干）；上游（ModelScope / HF 镜像）: `SparkAudio/Spark-TTS-0.5B` / `SparkAudio/Spark-TTS-0.5B`；清单内文件: 15 个 / 3760 MB；许可: **CC-BY-NC-SA-4.0（仅非商业）**；使用引擎: `spark-tts`（disabled）；状态: 模型已就绪；引擎未接入
-- **`voxcpm2`（`models\voxcpm2`）** — 说明: VoxCPM2（OpenBMB）；上游（ModelScope / HF 镜像）: `OpenBMB/VoxCPM2` / `OpenBMB/VoxCPM2`；清单内文件: 7 个 / 4730 MB；许可: Apache-2.0；使用引擎: `voxcpm2`（disabled）；状态: 模型已就绪；引擎未接入
-- **`chatterbox`（`models\chatterbox`）** — 说明: Chatterbox Multilingual（Resemble AI）；上游（ModelScope / HF 镜像）: `ResembleAI/chatterbox` / `ResembleAI/chatterbox`；清单内文件: 8 个 / 3059 MB；许可: MIT；使用引擎: `chatterbox`（disabled）；状态: 模型已就绪；引擎未接入
+- **`gpt-sovits`（`models\gpt-sovits`）** — 说明: GPT-SoVITS v2 预训练权重（含 `chinese-roberta-wwm-ext-large`，MeloTTS 中文 BERT 也从这里加载）；上游（ModelScope / HF 镜像）: `AI-ModelScope/GPT-SoVITS` / `lj1995/GPT-SoVITS`；清单内文件: 10 个 / 1242 MB；许可: MIT（权重与仓库标注，详见上游卡片）；使用引擎: `melotts` 运行时依赖；`gpt-sovits`（enabled）；状态: 已接入并 GPU 实测
+- **`cosyvoice2`（`models\cosyvoice2`）** — 说明: CosyVoice2-0.5B（零样本克隆）；上游（ModelScope / HF 镜像）: `iic/CosyVoice2-0.5B` / `FunAudioLLM/CosyVoice2-0.5B`；清单内文件: 12 个 / 3885 MB；许可: Apache-2.0；使用引擎: `cosyvoice2`（enabled）；状态: 已接入并 GPU 实测
+- **`indextts2`（`models\indextts2`）** — 说明: IndexTTS-2（情感/时长可控零样本克隆）；上游（ModelScope / HF 镜像）: `IndexTeam/IndexTTS-2` / `IndexTeam/IndexTTS-2`；清单内文件: 18 个 / 5622 MB；许可: 代码 Apache-2.0；权重适用《bilibili 模型使用许可协议》；使用引擎: `indextts2`（disabled）；状态: 缺辅助模型，未启用
+- **`spark-tts`（`models\spark-tts`）** — 说明: Spark-TTS-0.5B（Qwen2.5 骨干）；上游（ModelScope / HF 镜像）: `SparkAudio/Spark-TTS-0.5B` / `SparkAudio/Spark-TTS-0.5B`；清单内文件: 15 个 / 3760 MB；许可: **CC-BY-NC-SA-4.0（仅非商业）**；使用引擎: `spark-tts`（enabled）；状态: 已接入并 GPU 实测
+- **`voxcpm2`（`models\voxcpm2`）** — 说明: VoxCPM2（OpenBMB）；上游（ModelScope / HF 镜像）: `OpenBMB/VoxCPM2` / `OpenBMB/VoxCPM2`；清单内文件: 7 个 / 4730 MB；许可: Apache-2.0；使用引擎: `voxcpm2`（enabled）；状态: 已接入并 GPU 实测
+- **`chatterbox`（`models\chatterbox`）** — 说明: Chatterbox Multilingual（Resemble AI）；上游（ModelScope / HF 镜像）: `ResembleAI/chatterbox` / `ResembleAI/chatterbox`；清单内文件: 8 个 / 3059 MB；许可: MIT；使用引擎: `chatterbox`（enabled）；状态: 已接入并 GPU 实测
 - **`w2v-bert-2.0`（`models\w2v-bert-2.0`）** — 说明: w2v-BERT 2.0 声学编码器（IndexTTS-2 依赖）；上游（ModelScope / HF 镜像）: `AI-ModelScope/w2v-bert-2.0` / `facebook/w2v-bert-2.0`；清单内文件: 3 个 / 2214 MB；许可: MIT；使用引擎: `indextts2` 依赖；状态: 模型已就绪；引擎未接入
 
 
@@ -66,7 +66,7 @@ python scripts\download_models.py --check
 
 ## 4. 与运行时配置的对应关系
 
-`config\service.json` 中两个已启用引擎的路径（节选）：
+`config\service.json` 中已启用引擎的路径（节选，以 kokoro / melotts 为例）：
 
 - **`data_root`**：`D:/TTS_Lab`（可用环境变量 `TTS_LAB_ROOT` 覆盖）
 - **`engines.kokoro.python`**：`${TTS_LAB_ROOT}/envs/sherpa/Scripts/python.exe`
@@ -83,7 +83,7 @@ MeloTTS worker 的 BERT 重映射规则（`src\ttslf\workers\melotts.py` 的 `_i
 - **`hfl/chinese-roberta-wwm-ext-large`**：`<models_root>\gpt-sovits\chinese-roberta-wwm-ext-large`
 
 
-其余 6 个引擎在 `service.json` 中 `enabled=false`，其 `python` 指向尚未创建的虚拟环境（`envs\cosyvoice`、`envs\gptsovits`、`envs\indextts`、`envs\sparktts`、`envs\voxcpm`、`envs\chatterbox`），适配器也尚未实现；`tts.list_engines` 会如实报告 `disabled`。
+当前 `config\service.json` 已启用 7 个引擎：`kokoro`、`melotts`、`chatterbox`、`voxcpm2`、`spark-tts`、`gpt-sovits`、`cosyvoice2`；仅 `indextts2` 为 `enabled=false`（缺辅助模型，见 §5.4）。各引擎的 `python` 指向独立虚拟环境：`envs\sherpa`、`envs\torchbase`、`envs\chatterbox`、`envs\voxcpm`、`envs\sparktts`、`envs\gptsovits`、`envs\cosyvoice`；`tts.list_engines` 会如实报告启用与就绪状态。
 
 ## 5. 自有 ModelScope 模型仓库（一引擎/一模型一卡）
 
@@ -120,3 +120,10 @@ MeloTTS worker 的 BERT 重映射规则（`src\ttslf\workers\melotts.py` 的 `_i
 
 - `PassByYou888/tts-lf-models`（公开）：11 组模型的单仓备份（514 个文件、32,814,147,198 B），含根 README 模型卡、`SHA256SUMS.txt`、`manifest.json`；保留但不再是默认下载源。
 - 模型上传与核验记录见知识库 `X:\Z-KB\WorkLog\20261221_TTS-LF_zAI_Build_Pipeline.md` 与 2026-12-22 的分引擎 ModelScope 模型仓 WorkLog。
+
+### 5.4 运行时启用状态（2026-12-22，U 盘 `U:\TTS-LF` 实测）
+
+- 已实测启用 7 个引擎：`kokoro`、`melotts`、`chatterbox`、`voxcpm2`、`spark-tts`、`gpt-sovits`、`cosyvoice2`。本地模型全部来自 `U:\TTS-LF\models`（由 `config\models.json` 对应自有 ModelScope 仓库落盘副本），7 个引擎均通过 `tts_lf_service.py --selftest --engine <id>` 与 Python LingoFuse 客户端接入测试。
+- `indextts2` 仍为 `enabled=false`：除主模型与 `w2v-bert-2.0` 外，其 `ensure_models_available()` 还需要 `hf_cache/semantic_codec_model.safetensors`、`hf_cache/campplus_cn_common.bin`、`hf_cache/bigvgan/config.json`、`hf_cache/bigvgan/bigvgan_generator.pt`；这些文件不在本地，也不在 `PassByYou888/tts-lf-indextts2` 或旧合集仓 `PassByYou888/tts-lf-models` 的文件清单中，因此按「缺失模型只从自有仓库下载」的红线暂不启用、不外源补下载。
+- `gpt-sovits` 的中文 G2PW 拼音资源位于上游源码副本 `engines\GPT-SoVITS\GPT_SoVITS\text\G2PWModel` 对应运行目录 `U:\TTS-LF\repos\GPT-SoVITS\GPT_SoVITS\text\G2PWModel`（8 个文件、约 608 MB，含 `g2pW.onnx`），属于文本前端辅助资源而非主 TTS 权重，未入 Git、也尚未纳入 `config\models.json`；当前 U 盘运行副本是上游代码首次运行时从 ModelScope 第三方仓 `kamiorinn/g2pw` 自动拉取的 `G2PWModel_1.1.zip` 解压产物，后续可补传自有 `PassByYou888/tts-lf-gpt-sovits` 仓库并从自有源准备。
+- Python LingoFuse 客户端逐引擎冒烟的实测日志已归档在 `source-data\lingofuse_smoke\`（7/7 PASS，`SMOKE_SUMMARY.txt` 汇总）。

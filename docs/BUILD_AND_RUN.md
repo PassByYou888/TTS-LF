@@ -1,18 +1,18 @@
 # TTS-LF 编译与运行指南
 
-本文档面向第一次在本机落地 TTS-LF 的开发者，覆盖：运行环境、LingoFuse 运行时获取、两个已启用 Python 引擎的虚拟环境与依赖、模型下载、服务自检、Pascal（FPC / Delphi 兼容）编译与 Demo 运行。文中实测版本均来自 2026-12-21 作者机器（Windows 11 x64，AIBASE5）。
+本文档面向第一次在本机落地 TTS-LF 的开发者，覆盖：运行环境、LingoFuse 运行时获取、七个已实测 Python 引擎的虚拟环境与依赖、模型下载、服务自检、Pascal（FPC / Delphi 兼容）编译与 Demo 运行。文中实测版本均来自 2026-12-21 / 2026-12-22 作者机器（Windows 11 x64，AIBASE5 + Tesla P40 24 GB，U 盘运行根目录 `U:\TTS-LF`）。
 
 ## 1. 前置条件
 
 - 操作系统：Windows x64（Windows 10 / 11 或 Windows Server 同架构；仅在 Windows 11 x64 实测）。
 - Git（克隆仓库、拉取 MeloTTS 源码）。
 - Python 3.10+：运行 LingoFuse 服务本体 `tts_lf_service.py`（只依赖标准库，实测 3.14.7）与模型下载器 `download_models.py`。
-- Python 3.11（64 位）：为两个已启用引擎创建独立虚拟环境（实测 3.11.18）。
+- Python 3.11（64 位）：为 7 个已启用引擎各创建独立虚拟环境（实测 3.11.18）。
 - LingoFuse 运行时（4 个原生 DLL：`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`）。仓库已内置 Python 绑定 `vendor/lingofuse`（MIT，纯 Python 文件），原生 DLL 不入库，需要从 LingoFuse 发行包或本地构建产物复制。
 - Pascal 编译器（二选一或都装）：
   - Lazarus 4.8 / FPC 3.2.2（Windows x64 交叉/原生编译器 `fpc.exe`），用于编译并运行命令行 Demo。
   - RAD Studio 37.0（Delphi 13）`dcc32.exe` / `dcc64.exe`，仅用于 Pascal 接口单元的编译兼容验证（不提供 Delphi 运行版 Demo）。
-- 磁盘空间：模型清单合计约 27 GB（清单文件字节数合计约 26.6 GiB，另需解压与运行缓冲），外加两个 Python 虚拟环境约 5–8 GB。
+- 磁盘空间：模型清单合计约 27 GB（清单文件字节数合计约 26.6 GiB，另需解压与运行缓冲），七个已实测引擎的独立 Python 3.11 虚拟环境合计约 25–35 GB；建议预留至少 70 GB 可用空间。
 
 ## 2. 目录约定
 
@@ -29,9 +29,9 @@ TTS-LF 把源码与数据分开存放。数据根目录代号 `<TTS_LAB_ROOT>`�
 ├─ vendor\lingofuse\                 LingoFuse Python 绑定（已入库，MIT）
 ├─ deploy\                           LingoFuse 原生 DLL（不入库，见第 3 步）
 ├─ patches\melotts\                  MeloTTS 通用补丁
-├─ requirements\                     两个引擎虚拟环境的 pip freeze 依赖
+├─ requirements\                     各引擎虚拟环境的 pip freeze 依赖（含 5 个 GPU 引擎独立清单）
 ├─ scripts\                          启动、自检、模型下载、引擎源码准备、运行时复制
-└─ source-data\                      实测证据（Delphi 编译日志、Demo 结果/日志）
+└─ source-data\                      实测证据（Delphi 编译日志、Demo 结果/日志、LingoFuse 冒烟日志）
 ```
 
 服务配置里的每个路径都写成 `${TTS_LAB_ROOT}/...`，相对路径（如 `logs`）按仓库根目录解析。配置加载顺序为：`TTS_LAB_ROOT` 环境变量 > `config/service.json` 的 `data_root` > `<repo>/data`。
@@ -127,6 +127,43 @@ C:\Python314\python.exe -X utf8 scripts\setup_engines.py
    - `melo/text/english.py`：用本文件内的 `distribute_phone` 替代 `from .japanese import distribute_phone`，去掉对日文 G2P 包的硬依赖。
 
 补丁**不包含任何本机绝对路径**。MeloTTS 上游代码里 BERT 模型名是 HuggingFace id（`bert-base-multilingual-uncased`、`bert-base-uncased`、`hfl/chinese-roberta-wwm-ext-large`），由 `src\ttslf\workers\melotts.py` 的 `_install_offline_bert()` 在 `from melo.api import TTS` 之前对 `AutoTokenizer.from_pretrained` 与 `AutoModelForMaskedLM.from_pretrained` 做名称到本地模型目录的重映射（`bert_map`），完全离线加载，不改上游文件。
+
+### 4.4 其余五个已实测引擎（统一做法）
+
+TTS-LF 当前共有 7 个已实测引擎：`kokoro`、`melotts`、`chatterbox`、`voxcpm2`、`spark-tts`、`gpt-sovits`、`cosyvoice2`。其中 5 个需要 GPU 的 PyTorch 引擎各自使用独立 Python 3.11 虚拟环境，目录约定为 `<TTS_LAB_ROOT>\envs\<engine>\Scripts\python.exe`，上游源码目录约定为 `<TTS_LAB_ROOT>\repos\<repo>`。仓库 `engines\` 目录已随仓保存 6 个上游源码快照（`chatterbox`、`CosyVoice`、`GPT-SoVITS`、`MeloTTS`、`Spark-TTS`、`VoxCPM`），首次部署时复制到数据目录即可：
+
+```powershell
+$root = 'U:\TTS-LF'   # 按本机数据目录修改；服务支持 TTS_LAB_ROOT 覆盖
+New-Item -ItemType Directory -Force "$root\repos","$root\envs","$root\models","$root\out","$root\logs" | Out-Null
+Copy-Item -Recurse -Force .\engines\* "$root\repos\"
+```
+
+五个 GPU 引擎都按 `Python 3.11 + torch 2.6.0+cu124 / torchaudio 2.6.0+cu124` 实测；创建环境先用 PyTorch cu124 索引安装基础包，再按各自 `requirements\engine-<engine>-py311.txt` 安装其余依赖（full freeze 中包含 `torch==2.6.0+cu124` 行，若平台不是 Windows/CUDA 12.4 可先删掉这两行再装 CPU 版本）：
+
+```powershell
+# 以 chatterbox 为例；voxcpm2 / spark-tts / gpt-sovits / cosyvoice2 同理替换名称
+py -3.11 -m venv "$root\envs\chatterbox"
+& "$root\envs\chatterbox\Scripts\python.exe" -m pip install --upgrade pip
+& "$root\envs\chatterbox\Scripts\python.exe" -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+& "$root\envs\chatterbox\Scripts\python.exe" -m pip install -r requirements\engine-chatterbox-py311.txt
+```
+
+各引擎关键依赖与适配器要点：
+
+- `chatterbox`：环境 `envs\chatterbox`，依赖清单 `requirements\engine-chatterbox-py311.txt`（`transformers==5.2.0`、`diffusers==0.29.0`、`librosa==0.11.0`、`conformer==0.3.2`、`s3tokenizer`、`resemble-perth` 等）；适配器 `workers\chatterbox.py` 从 `repo_dir\src` 导入 `chatterbox`，直接读取模型目录 V3 权重 `ve.safetensors / t3_mtl23ls_v3.safetensors / s3gen_v3.safetensors / conds.pt / Cangjie5_TC.json / grapheme_mtl_merged_expanded_v1.json`，不触发 HuggingFace 联网。
+- `voxcpm2`：环境 `envs\voxcpm`，依赖清单 `requirements\engine-voxcpm2-py311.txt`（`transformers==4.51.3`、`tokenizers==0.21.4`、`einops`、`librosa`、`numpy==1.26.4` 等）；适配器 `workers\voxcpm.py` 从 `repo_dir\src` 导入 `voxcpm`，加载 `models\voxcpm2`，输出 48 kHz。
+- `spark-tts`：环境 `envs\sparktts`，依赖清单 `requirements\engine-spark-tts-py311.txt`（`transformers==4.46.2`、`tokenizers==0.20.3`、`numpy==2.2.3`、`einops`、`omegaconf`、`soxr` 等）；适配器 `workers\sparktts.py` 从 `repo_dir` 导入 `SparkTTS`，加载 `models\spark-tts`（LLM + BiCodec + wav2vec2），输出 16 kHz。
+- `gpt-sovits`：环境 `envs\gptsovits`，依赖清单 `requirements\engine-gpt-sovits-py311.txt`（`transformers==4.51.3`、`tokenizers==0.21.4`、`librosa==0.10.2`、`funasr`、`pyopenjtalk`、`g2p_en`、`jieba_fast`、`split-lang`、`fast_langdetect`、`x_transformers`、`onnxruntime` 等）；适配器 `workers\gptsovits.py` 使用上游 `TTS_Config/TTS`，读取 `models\gpt-sovits\gsv-v2final-pretrained`、`chinese-hubert-base`、`chinese-roberta-wwm-ext-large`，并默认用 `repos\CosyVoice\asset\zero_shot_prompt.wav` 作为参考音频。中文 G2PW 拼音模型目录 `GPT_SoVITS\text\G2PWModel` 需位于上游 repo 内（随模型资源准备，不随 Git 提交）。
+- `cosyvoice2`：环境 `envs\cosyvoice`，依赖清单 `requirements\engine-cosyvoice2-py311.txt`（`transformers==4.51.3`、`tokenizers==0.21.4`、`diffusers==0.29.0`、`conformer`、`HyperPyYAML`、`hydra-core`、`lightning==2.2.4`、`onnxruntime==1.18.0`、`onnx==1.16.0`、`librosa==0.10.2`、`wetext==0.0.4`、`pyworld`、`matplotlib`、`pyarrow==18.1.0` 等）；适配器 `workers\cosyvoice2.py` 同时把 `repo_dir\third_party\Matcha-TTS` 与 `repo_dir` 加入 `sys.path`，调用 `cosyvoice.cli.cosyvoice.AutoModel` 加载 `models\cosyvoice2`，中文走零样本克隆，其他语言走跨语种克隆。
+
+快速验证五个 GPU 引擎（先确保 `deploy\` 有 LingoFuse DLL，模型已按第 5 节准备好）：
+
+```powershell
+$env:TTS_LAB_ROOT = 'U:\TTS-LF'
+foreach ($e in 'chatterbox','voxcpm2','spark-tts','gpt-sovits','cosyvoice2') {
+  C:\Python314\python.exe -X utf8 tts_lf_service.py --selftest --engine $e --text "你好，这是 TTS-LF 多引擎自检。"
+}
+```
 
 ## 5. 下载模型
 
@@ -248,12 +285,17 @@ dcc64.exe -B -Q -NS"System;System.Win;Winapi;Vcl;Data;Xml;Web" ^
 - **MeloTTS 在 GPU 上反而更慢**：作者在 Tesla P40 上实测 RTF 3.12（CPU 为 1.76），因此 `config/service.json` 默认 `device: cpu`。如需 GPU 可自行改为 `cuda` 并实测。
 
 
-## 10. 已实测基线（2026-12-21，AIBASE5：Windows 11 x64 + Tesla P40 24 GB）
+## 10. 已实测基线（2026-12-21 / 2026-12-22，AIBASE5：Windows 11 x64 + Tesla P40 24 GB）
 
-- **服务端 Python**：3.14.7，`tts_lf_service.py --selftest` Kokoro / MeloTTS 均 `ok: true`
-- **Kokoro**：12 字中文 → 2.505 s @24 kHz，synth 0.709 s，RTF 0.283（config 改动后复测）
-- **MeloTTS**：19 字中文 → 3.804 s @44.1 kHz，synth 7.226 s，RTF 1.9（干净上游 + 通用补丁 + `bert_map` 复测）
-- **Python 客户端冒烟**：`tests\lf_client_smoke.py ipc:tts kokoro` exit 0（约 16 秒）
-- **Pascal 自检**：`_1500_TTS_CLI.exe --auto` 11/11 PASS，exit 0（23:47 提交后复测；Kokoro 4.82 s @24 kHz synth 1.62 s RTF 0.34；MeloTTS 5.73 s @44.1 kHz synth 10.15 s RTF 1.77）
+- **服务端 Python**：3.14.7，`tts_lf_service.py --selftest` 的 7 个已启用引擎全部 `ok: true`
+- **Kokoro**：12 字中文 → 2.505 s @24 kHz，synth 0.709 s，RTF 0.283（U 盘配置复测：3.775 s @24 kHz，synth 1.118 s，RTF 0.296）
+- **MeloTTS**：19 字中文 → 3.804 s @44.1 kHz，synth 7.226 s，RTF 1.9（干净上游 + 通用补丁 + `bert_map`）；U 盘配置复测 3.707 s @44.1 kHz，synth 17.626 s，RTF 4.755
+- **Chatterbox**：GPU CUDA 实测 `ok: true`，24 kHz，3.12 s，synth 27.87 s，RTF 8.933
+- **VoxCPM2**：GPU CUDA 实测 `ok: true`，48 kHz，5.44 s，synth 38.505 s，RTF 7.078
+- **Spark-TTS**：GPU CUDA 实测 `ok: true`，16 kHz，5.68 s，synth 19.6 s，RTF 3.451
+- **GPT-SoVITS v2**：GPU CUDA 实测 `ok: true`，32 kHz，5.14 s，synth 21.166 s，RTF 4.118（含冷启动 wall 95.1 s）
+- **CosyVoice2**：GPU CUDA 实测 `ok: true`，24 kHz，3.24 s，synth 7.904 s，RTF 2.440（含冷启动 wall 85.3 s）
+- **Python 客户端冒烟**：`tests\lf_client_smoke.py ipc:tts <engine>` 逐个引擎对 U 盘常驻服务测试 7/7 PASS；证据归档在 `source-data\lingofuse_smoke\`（含 `SMOKE_SUMMARY.txt` 与 `lf_smoke_<engine>.log`）
+- **Pascal 自检**：`_1500_TTS_CLI.exe --auto` 对 U 盘常驻服务附着测试 11/11 PASS，exit 0（Kokoro 与 MeloTTS 合成输出到 `U:\TTS-LF\out\`）
 - **Delphi 兼容**：Studio 37.0 `dcc32` / `dcc64` 编译 5 个 TTS 单元 exit 0（L2，仅编译）
 - **模型校验**：`download_models.py --check` 11/11 组模型完整；自有 ModelScope 旧合集仓 `PassByYou888/tts-lf-models`（514 文件、32,814,147,198 B）上传并核验 510/510 SHA256 一致；2026-12-22 拆分为 8 个每引擎独立仓 + 7 个扩展模型仓，公开 API 逐文件核对 11/11 通过；自有仓库实拉 `melotts-zh` 与 `kokoro` 通过

@@ -1,12 +1,12 @@
 # TTS-LF — 多引擎文本转语音 × LingoFuse 服务（接入 Pascal）
 
-> **状态（2026-12-22，v0.1.0，已开源并推送到 Gitee：<https://gitee.com/passbyyou888/TTS-LF>）**：
+> **状态（2026-12-22，v0.2.0，已开源并推送到 Gitee：<https://gitee.com/passbyyou888/TTS-LF>）**：
 > 服务骨架 + 8 个现代高人气 TTS 引擎注册表已落地；
-> **Kokoro-82M v1.1（sherpa-onnx，C++ ONNX 运行时）与 MeloTTS 中文 两个引擎已实测跑通**
-> （Python LingoFuse 客户端 + Pascal 客户端 + Q 盘命令行自检 Demo 11/11 PASS，2026-12-22 00:03 推送前复测）。
-> 其余 6 个引擎（CosyVoice2 / GPT-SoVITS v2 / IndexTTS-2 / Spark-TTS / VoxCPM2 / Chatterbox）
-> 模型权重已下载在校验清单中，适配器与环境待补齐（`enabled=false`）。
-> Python 服务源码、`vendor/lingofuse` 绑定、模型清单/下载脚本、依赖清单、构建运行指南、平台兼容性规范均已入库；模型权重与 LingoFuse 原生 DLL 不入库。
+> **7 个引擎已实测跑通：Kokoro-82M v1.1、MeloTTS 中文、Chatterbox（GPU）、VoxCPM2（GPU）、Spark-TTS（GPU）、GPT-SoVITS v2（GPU）、CosyVoice2（GPU）**。
+> 全部 Python TTS 项目与运行环境按 zAI_Build 流水线统一落地在 Author 的 U 盘 `U:\TTS-LF`（服务源码 `U:\TTS-LF\app`、独立 Python 环境 `U:\TTS-LF\envs`、模型 `U:\TTS-LF\models`、上游仓库 `U:\TTS-LF\repos`）；
+> 7 个启用引擎均通过服务 `--selftest`、Python LingoFuse 客户端多引擎接入测试，以及 Pascal 客户端 `_1500_TTS_CLI.exe --auto` 11/11 PASS。
+> 唯一未启用项为 `indextts2`（缺 `semantic_codec_model.safetensors`、`campplus_cn_common.bin`、`bigvgan` 辅助模型，本地与自有 ModelScope 仓库均无这些文件，按「缺失模型只从自有仓库下载」红线暂不启用）。
+> Python 服务源码、7 个引擎适配器、`vendor/lingofuse` 绑定、模型清单/下载脚本、7 个引擎的固定版本依赖清单、构建运行指南、平台兼容性规范均已入库；模型权重与 LingoFuse 原生 DLL 不入库。
 
 TTS-LF 把多个开源 TTS 引擎统一成一个 **LingoFuse 服务节点**（App `TTS`，默认端点 `ipc:tts`）：
 调用方只发「文本 + 引擎 + 音色 + 速度」，拿到「WAV 路径 + 采样率 + 时长 + 耗时」。任意语言的 LingoFuse 绑定
@@ -23,8 +23,12 @@ flowchart TD
   SVC --> REG["EngineRegistry：每个引擎一个常驻子进程，独立 Python 环境，JSON 行协议"]
   REG --> K["worker kokoro · envs/sherpa → sherpa-onnx OfflineTts（C++ ONNX，CPU）"]
   REG --> M["worker melotts · envs/torchbase → melo.api.TTS（PyTorch，CPU）"]
-  REG --> W["worker … 其余引擎：8 个引擎注册在同一份 config/service.json"]
-```
+  REG --> C["worker chatterbox · envs/chatterbox → Chatterbox V3（PyTorch，CUDA）"]
+  REG --> V["worker voxcpm2 · envs/voxcpm → VoxCPM2（PyTorch，CUDA）"]
+  REG --> SP["worker spark-tts · envs/sparktts → Spark-TTS 0.5B（PyTorch，CUDA）"]
+  REG --> G["worker gpt-sovits · envs/gptsovits → GPT-SoVITS v2（PyTorch，CUDA）"]
+  REG --> CV["worker cosyvoice2 · envs/cosyvoice → CosyVoice2-0.5B（PyTorch，CUDA）"]
+  REG --> X["worker indextts2（disabled）：缺辅助模型，见 §8"]
 ```
 
 设计要点：
@@ -39,27 +43,26 @@ flowchart TD
 
 - `tts_lf_service.py` — 服务入口（--info / --engines / --selftest / 常驻服务）
 - `download_models.py` — 模型下载/校验根入口（转发 `scripts/download_models.py`）
-- `config/service.json` — 服务配置：端点、data_root、8 引擎注册表（`${TTS_LAB_ROOT}` 占位路径）
+- `config/service.json` — 服务配置：端点、data_root、8 引擎注册表（7 个已启用 + `indextts2` 未启用；`${TTS_LAB_ROOT}` 占位路径）
 - `config/models.json` — 模型清单：11 组模型的上游仓库、每个文件字节数与 SHA256
 - `src/ttslf/` — 服务核心：`config.py` / `proto.py` / `engine.py` / `lfbridge.py`
-- `src/ttslf/workers/` — `worker_main.py` + `kokoro_sherpa.py` + `melotts.py`（含离线 BERT 重映射）
-- `engines/` — 6 个上游 TTS 引擎源码副本（chatterbox / CosyVoice / GPT-SoVITS / MeloTTS / Spark-TTS / VoxCPM；固定提交，来自 zAI_Build 验证副本）
+- `src/ttslf/workers/` — `worker_main.py` + 7 个适配器：`kokoro_sherpa.py`、`melotts.py`（含离线 BERT 重映射）、`chatterbox.py`、`voxcpm.py`、`sparktts.py`、`gptsovits.py`、`cosyvoice2.py`
+- `engines/` — 6 个上游 TTS 引擎源码副本（chatterbox / CosyVoice / GPT-SoVITS / MeloTTS / Spark-TTS / VoxCPM；来自 zAI_Build 验证副本）
 - `vendor/lingofuse/` — LingoFuse Python 绑定（已入库，MIT；原生 DLL 不入库）
 - `deploy/` — LingoFuse64.dll / z_ipc_64.dll / mimalloc*.dll（不入库，用脚本复制）
 - `patches/melotts/0001-lazy-language-imports.patch` — MeloTTS 懒加载补丁（无本机路径）
-- `requirements/` — engine-kokoro-py311.txt / engine-melotts-py311.txt（pip freeze 固定版本）
+- `requirements/` — 各引擎独立 `pip freeze` 固定版本：engine-kokoro / engine-melotts / engine-chatterbox / engine-voxcpm2 / engine-spark-tts / engine-gpt-sovits / engine-cosyvoice2（均为 `-py311.txt`）
 - `clients/pascal/` — Pascal 接口 5 单元 + lingofuse_import/helper + demo
 - `clients/pascal/TTS.*.pas` — TTS.Types.pas、TTS.Json.pas、TTS.Protocol.pas、TTS.Client.pas、TTS.Service.Manager.pas
 - `clients/pascal/demo/` — tts_demo_cli.lpr + TTSDelphiCompileTest.dpr
 - `scripts/` — start_service.ps1 / run_selftest.ps1 / download_models.py / setup_engines.py / fetch_runtime.ps1
 - `tests/lf_client_smoke.py` — 纯 Python LingoFuse 客户端冒烟脚本
 - `docs/` — BUILD_AND_RUN.md / MODEL_DEPLOYMENT.md / API.md / TTS开源项目调研与选型.md
-- `source-data/` — 实测证据：demo 结果与日志、Delphi 编译日志
+- `source-data/` — 实测证据：demo 结果与日志、Delphi 编译日志、`lingofuse_smoke/` 7 引擎冒烟日志与 `SMOKE_SUMMARY.txt`
 - `LICENSES/` — 第三方源码许可证原文（引擎各自 LICENSE）
 - `PLATFORM_COMPATIBILITY.md` — 平台、编译器与兼容性统一规范（L1–L4）
 - `THIRD_PARTY_NOTICES.md` — 第三方许可与归属
 - `LICENSE` — Apache-2.0
-```
 
 ## 3. 快速开始
 
@@ -73,16 +76,22 @@ powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <含 
 python download_models.py --check
 python download_models.py
 
-# 3) 准备 MeloTTS 源码（固定提交 2091453 + 仓库补丁）并安装 requirements\ 下两个引擎依赖
-python scripts\setup_engines.py --check
+# 3) 准备引擎源码与依赖：把 engines\* 复制到 <TTS_LAB_ROOT>\repos，按 docs\BUILD_AND_RUN.md §4
+#    为 7 个引擎分别建独立 Python 3.11 环境并安装 requirements\engine-*-py311.txt
+#    （MeloTTS 另有固定提交 + 补丁脚本 scripts\setup_engines.py）
 
 # 4) 查看服务与引擎注册表（不需要启动常驻服务）
 python tts_lf_service.py --info
 python tts_lf_service.py --engines
 
-# 5) 进程内自检合成（会拉起对应 worker 子进程）
+# 5) 进程内自检合成（会拉起对应 worker 子进程；7 个启用引擎均可执行）
 python tts_lf_service.py --selftest --engine kokoro --text "你好，世界"
 python tts_lf_service.py --selftest --engine melotts --text "你好，世界"
+python tts_lf_service.py --selftest --engine chatterbox --text "你好，世界"
+python tts_lf_service.py --selftest --engine voxcpm2 --text "你好，世界"
+python tts_lf_service.py --selftest --engine spark-tts --text "你好，世界"
+python tts_lf_service.py --selftest --engine gpt-sovits --text "你好，世界"
+python tts_lf_service.py --selftest --engine cosyvoice2 --text "你好，世界"
 
 # 6) 启动常驻服务（App TTS，ipc:tts）并做 Python 客户端冒烟
 powershell -File scripts\start_service.ps1
@@ -116,14 +125,14 @@ MeloTTS 合成 → 未知引擎错误码 → 空文本错误码 → 两个 worke
 
 ## 5. 引擎注册表（`config\service.json`）
 
-- **`kokoro`** — 上游: hexgrad/kokoro × k2-fsa/sherpa-onnx；许可证: Apache-2.0；stars: 10.9k / 16.8k；模型目录（`<TTS_LAB_ROOT>/models`）: `kokoro\kokoro-multi-lang-v1_1`（发行包 0.36 GB，解压约 0.75 GB）；状态: **已接入**，CPU RTF≈0.28–0.30，24 kHz，103 说话人（id 0..102，默认 3）
-- **`melotts`** — 上游: myshell-ai/MeloTTS；许可证: MIT；stars: 7.7k；模型目录（`<TTS_LAB_ROOT>/models`）: `melotts-zh`（0.20 GB）+ BERT 底座 `bert-base-multilingual-uncased`（1.25 GB）、`bert-base-uncased`（0.82 GB）、`gpt-sovits\chinese-roberta-wwm-ext-large`；状态: **已接入**，CPU RTF≈1.8，44.1 kHz，中文女声 ZH
-- **`cosyvoice2`** — 上游: FunAudioLLM/CosyVoice；许可证: Apache-2.0；stars: 24.8k；模型目录（`<TTS_LAB_ROOT>/models`）: `cosyvoice2`（3.8 GB）；状态: 模型齐全，适配器/环境待建
-- **`gpt-sovits`** — 上游: bilibili/GPT-SoVITS；许可证: MIT；stars: 65.1k；模型目录（`<TTS_LAB_ROOT>/models`）: `gpt-sovits`（1.2 GB）；状态: 模型齐全，适配器/环境待建
-- **`indextts2`** — 上游: index-tts/index-tts；许可证: 代码 Apache-2.0；权重 bilibili 模型许可；stars: 25.6k；模型目录（`<TTS_LAB_ROOT>/models`）: `indextts2`（5.5 GB）+ `w2v-bert-2.0`（2.2 GB）；状态: 模型齐全，适配器/环境待建
-- **`spark-tts`** — 上游: SparkAudio/Spark-TTS；许可证: **CC-BY-NC-SA-4.0（仅非商业）**；stars: 11.0k；模型目录（`<TTS_LAB_ROOT>/models`）: `spark-tts`（3.7 GB）；状态: 模型齐全，适配器/环境待建
-- **`voxcpm2`** — 上游: OpenBMB/VoxCPM；许可证: Apache-2.0；stars: 44.4k；模型目录（`<TTS_LAB_ROOT>/models`）: `voxcpm2`（4.6 GB）；状态: 模型齐全，适配器/环境待建
-- **`chatterbox`** — 上游: resemble-ai/chatterbox；许可证: MIT；stars: 29.1k；模型目录（`<TTS_LAB_ROOT>/models`）: `chatterbox`（3.0 GB）；状态: 模型齐全，适配器/环境待建
+- **`kokoro`** — 上游: hexgrad/kokoro × k2-fsa/sherpa-onnx；许可证: Apache-2.0；stars: 10.9k / 16.8k；模型目录（`<TTS_LAB_ROOT>/models`）: `kokoro\kokoro-multi-lang-v1_1`（发行包 0.36 GB，解压约 0.75 GB）；状态: **已接入并实测**，CPU RTF≈0.28–0.30，24 kHz，103 说话人（id 0..102，默认 3）
+- **`melotts`** — 上游: myshell-ai/MeloTTS；许可证: MIT；stars: 7.7k；模型目录（`<TTS_LAB_ROOT>/models`）: `melotts-zh`（0.20 GB）+ BERT 底座 `bert-base-multilingual-uncased`（1.25 GB）、`bert-base-uncased`（0.82 GB）、`gpt-sovits\chinese-roberta-wwm-ext-large`；状态: **已接入并实测**，CPU RTF≈1.8–2.6，44.1 kHz，中文女声 ZH
+- **`cosyvoice2`** — 上游: FunAudioLLM/CosyVoice；许可证: Apache-2.0；stars: 24.8k；模型目录（`<TTS_LAB_ROOT>/models`）: `cosyvoice2`（3.8 GB）；状态: **已接入并 GPU 实测**，24 kHz，中文 21 字 → 3.24 s，synth 7.904 s，RTF 2.44（含冷启动 wall 85.3 s），支持 zh/en/yue/ja/ko
+- **`gpt-sovits`** — 上游: RVC-Boss/GPT-SoVITS；许可证: MIT；stars: 65.1k；模型目录（`<TTS_LAB_ROOT>/models`）: `gpt-sovits`（1.2 GB）；状态: **已接入并 GPU 实测**，32 kHz，中文 15 字 → 5.14 s，synth 21.166 s，RTF 4.12（含冷启动 wall 95.1 s），支持参考音频克隆
+- **`indextts2`** — 上游: index-tts/index-tts；许可证: 代码 Apache-2.0；权重 bilibili 模型许可；stars: 25.6k；模型目录（`<TTS_LAB_ROOT>/models`）: `indextts2`（5.5 GB）+ `w2v-bert-2.0`（2.2 GB）；状态: **未启用**，缺 `semantic_codec_model.safetensors`、`campplus_cn_common.bin`、`bigvgan/{config.json,bigvgan_generator.pt}`（本地与自有 ModelScope 均无，遵守只从自有仓库补模型的红线）
+- **`spark-tts`** — 上游: SparkAudio/Spark-TTS；许可证: **CC-BY-NC-SA-4.0（仅非商业）**；stars: 11.0k；模型目录（`<TTS_LAB_ROOT>/models`）: `spark-tts`（3.7 GB）；状态: **已接入并 GPU 实测**，16 kHz，5.68 s，synth 19.6 s，RTF 3.45，支持 female/male 音色
+- **`voxcpm2`** — 上游: OpenBMB/VoxCPM；许可证: Apache-2.0；stars: 44.4k；模型目录（`<TTS_LAB_ROOT>/models`）: `voxcpm2`（4.6 GB）；状态: **已接入并 GPU 实测**，48 kHz，5.44 s，synth 38.505 s，RTF 7.08
+- **`chatterbox`** — 上游: resemble-ai/chatterbox；许可证: MIT；stars: 29.1k；模型目录（`<TTS_LAB_ROOT>/models`）: `chatterbox`（3.0 GB）；状态: **已接入并 GPU 实测**，24 kHz，3.12 s，synth 27.87 s，RTF 8.93，使用 V3 safetensors 权重
 
 
 调研依据（stars/许可证/最近提交/取舍理由）见 [`docs/TTS开源项目调研与选型.md`](docs/TTS开源项目调研与选型.md)；
@@ -177,24 +186,27 @@ end;
   `fpc -Mdelphi -Fu"<repo>\clients\pascal" -Fu"<LingoFuse>\pascal" -FU".\Temp\dcu" -o".\Binary\tts_demo_cli.exe" clients\pascal\demo\tts_demo_cli.lpr`
 - Delphi 编译兼容：RAD Studio 37.0 `dcc32`/`dcc64` 编译 `clients\pascal\demo\TTSDelphiCompileTest.dpr` 均 exit 0（L2 仅编译，不提供 Delphi 运行 demo），证据见 `source-data\delphi_compile\`。完整命令与注意点见 [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) §7.2。
 
-## 7. 实测记录（AIBASE5，Windows 11 x64 + Tesla P40 24 GB，2026-12-21）
+## 7. 实测记录（AIBASE5，Windows 11 x64 + Tesla P40 24 GB，2026-12-21 / 2026-12-22）
 
 - **硬件 / 环境**：Tesla P40 24 GB（CUDA 12.6 可用，驱动 551.78）；Python 3.14.7 服务端；envs\sherpa（3.11.18 + sherpa-onnx 2.0.4）；envs\torchbase（3.11.18 + torch 2.6.0+cu124 + transformers 4.27.4）
 - **Kokoro 自检**：12 字中文 → 2.505 s @24 kHz，synth 0.709 s（RTF 0.283），`ok: true`
 - **MeloTTS 自检**：干净上游 2091453 + 通用补丁 + 离线 `bert_map`，19 字中文 → 3.804 s @44.1 kHz，synth 7.226 s（RTF 1.9），`ok: true`
 - **Pascal 自检**：`_1500_TTS_CLI.exe --auto`（23:47 提交后复测）→ 11/11 PASS，exit 0；Kokoro 4.82 s @24 kHz synth 1.62 s RTF 0.34；MeloTTS 5.73 s @44.1 kHz synth 10.15 s RTF 1.77
 - **MeloTTS GPU 对照**：同样文本 P40 上 10.1 s（RTF 3.12）反而比 CPU 慢，因此默认 `device="cpu"`
+- **Chatterbox / VoxCPM2 / Spark-TTS / GPT-SoVITS v2 / CosyVoice2（2026-12-22 U 盘实测）**：全部在 `U:\TTS-LF\app` + 各自 `U:\TTS-LF\envs\<engine>` + `U:\TTS-LF\models\*` 配置下 GPU CUDA 自检 `ok: true`；耗时分别为 RTF 8.93 / 7.08 / 3.45 / 4.12 / 2.44，输出 WAV 均位于 `U:\TTS-LF\out\`
+- **Python LingoFuse 多引擎接入**：`tests\lf_client_smoke.py ipc:tts <engine>` 对 U 盘常驻服务逐个测试 7 个启用引擎，7/7 PASS；证据归档在 `source-data\lingofuse_smoke\`（含 7 份 `lf_smoke_<engine>.log` 与 `SMOKE_SUMMARY.txt`）
+- **Pascal 接入（U 盘服务）**：`_1500_TTS_CLI.exe --auto` 附着手动启动的 `U:\TTS-LF\app\tts_lf_service.py` 服务，11/11 PASS，exit 0；Kokoro / MeloTTS 合成输出写入 `U:\TTS-LF\out\pascal_kokoro_demo.wav`、`U:\TTS-LF\out\pascal_melotts_demo.wav`
 - **Delphi 编译兼容**：Studio 37.0 `dcc32` / `dcc64` 编译 5 个 TTS 单元 exit 0（L2，仅编译）
 - **模型下载/校验**：本地 `download_models.py --check` 11/11 组模型完整；模型已按引擎拆分上传到 8 个自有 ModelScope 仓库 + 7 个扩展 TTS 模型独立仓（另保留旧合集仓 `PassByYou888/tts-lf-models`）；`config/models.json` 已切到独立仓，逐文件远端路径与大小核对 11/11 通过；`melotts-zh` 与 `kokoro` 早先已从自有仓库实拉 + SHA256 复核通过；上游 `upstream` 与 `hf` 源保留为切换开关
 
 
 ## 8. 已知限制 / 后续（开源前待办）
 
-1. 其余 6 个引擎的适配器尚未编写，`enabled=false`；模型文件已列入 `config/models.json` 并校验齐全，`tts.list_engines` 会如实给出 `disabled` / 模型与 Python 的检测状态。
+1. `indextts2` 暂未启用：缺少 `semantic_codec_model.safetensors`、`campplus_cn_common.bin`、`bigvgan/{config.json,bigvgan_generator.pt}` 辅助模型，本地与自有 ModelScope 仓库均不存在，按「缺失模型只从自有仓库下载」约束不擅自外源下载；其余 7 个引擎均已编写适配器、建独立环境并 GPU 实测通过。
 2. 命令行 Demo 为主；**LCL 可视化自检台与截图尚未制作**（参考 `Q:\CTranslate2Pascal_Demo` 的 `_1499_CTranslate2_LCL`）。
-3. 长文本未分句切分（`max_text_chars=2000` 内整段送入引擎）；参考音频克隆（CosyVoice2 / GPT-SoVITS / IndexTTS-2 的 zero-shot）将在对应适配器加入 `reference_audio/ref_text` 参数。
+3. 长文本未分句切分（`max_text_chars=2000` 内整段送入引擎）；GPT-SoVITS 与 CosyVoice2 适配器已支持通过 voice 传入本地参考 WAV 路径（或配置 `prompt_wav_path` / `prompt_text`）做零样本克隆，IndexTTS-2 的对应参数待其辅助模型补齐后接入。
 4. 模型已按「一引擎一仓」上传到自有 ModelScope 仓库（见 §5.1 与 `docs/MODEL_DEPLOYMENT.md` §5；旧合集仓 `PassByYou888/tts-lf-models` 保留），下载脚本默认从各模型对应的独立仓拉取，可用 `--source upstream` 或 `--source hf` 切回上游。扩展模型（CosyVoice3、OpenAudio S1 Mini、Fish Speech 1.5、F5-TTS、OpenVoice V2、ChatTTS、Fish S2 Pro、MeloTTS/Kokoro/Chatterbox 多语言变体等）已下载并上传到独立模型仓，但尚未接入 `config/models.json` 的运行时清单，也尚未做 GPU 实测。
-5. **Gitee 仓库已公开**：<https://gitee.com/passbyyou888/TTS-LF>（公开仓库，默认分支 `main`，16 个逻辑分组提交，964 个受控文件，Apache-2.0；2026-12-22 00:03 由 AIBASE1 SSH 推送并复核）。后续更新按 Z-KB《Gitee 更新代码标准流程》推进。
+5. **Gitee 仓库已公开**：<https://gitee.com/passbyyou888/TTS-LF>（公开仓库，默认分支 `main`，Apache-2.0）。2026-12-22 U 盘多引擎适配与实测结果已按 Z-KB《Gitee 更新代码标准流程》同步更新到主仓库与 Gitee。
 6. 仅 Windows x64 验证；Linux / macOS / 其它编译器未实测，详见 [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md)。
 
 ## 9. 许可与归属
