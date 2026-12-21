@@ -14,18 +14,17 @@ TTS-LF 把多个开源 TTS 引擎统一成一个 **LingoFuse 服务节点**（Ap
 
 ## 1. 架构
 
-```text
-  Pascal 客户端 (TTS.Client.pas)          Python / 其它语言 LingoFuse 客户端
-            │  ipc:tts  (LingoFuse v5.05)           │
-            └──────────────┬─────────────────────────┘
-                           ▼
-              tts_lf_service.py  (App "TTS", 仅标准库 + vendor\lingofuse)
-              ├─ tts.info / tts.health / tts.list_engines / tts.list_voices
-              ├─ tts.synthesize / tts.ping / tts.bye / tts.shutdown
-              └─ EngineRegistry（每个引擎一个常驻子进程，独立 Python 环境，JSON 行协议）
-                   ├─ worker: kokoro     (envs\sherpa)    → sherpa-onnx OfflineTts (C++ ONNX, CPU)
-                   ├─ worker: melotts    (envs\torchbase) → melo.api.TTS (PyTorch, CPU)
-                   └─ worker: …          8 个引擎注册在同一份 config\service.json
+```mermaid
+flowchart TD
+  P["Pascal 客户端：TTS.Client.pas"] -->|ipc:tts · LingoFuse v5.05| SVC
+  O["Python / 其它语言 LingoFuse 客户端"] -->|ipc:tts| SVC
+  SVC["tts_lf_service.py：App TTS，仅标准库 + vendor/lingofuse"]
+  SVC --> API["tts.info / tts.health / tts.list_engines / tts.list_voices / tts.synthesize / tts.ping / tts.bye / tts.shutdown"]
+  SVC --> REG["EngineRegistry：每个引擎一个常驻子进程，独立 Python 环境，JSON 行协议"]
+  REG --> K["worker kokoro · envs/sherpa → sherpa-onnx OfflineTts（C++ ONNX，CPU）"]
+  REG --> M["worker melotts · envs/torchbase → melo.api.TTS（PyTorch，CPU）"]
+  REG --> W["worker … 其余引擎：8 个引擎注册在同一份 config/service.json"]
+```
 ```
 
 设计要点：
@@ -38,33 +37,28 @@ TTS-LF 把多个开源 TTS 引擎统一成一个 **LingoFuse 服务节点**（Ap
 
 ## 2. 目录结构
 
-```text
-TTS-LF\
-├─ tts_lf_service.py            服务入口（--info / --engines / --selftest / 常驻服务）
-├─ download_models.py           模型下载/校验根入口（转发 scripts\download_models.py）
-├─ config\service.json          服务配置：端点、data_root、8 引擎注册表（${TTS_LAB_ROOT} 占位路径）
-├─ config\models.json           模型清单：11 组模型的上游仓库、每个文件字节数与 SHA256
-├─ src\ttslf\
-│  ├─ config.py / proto.py / engine.py / lfbridge.py
-│  └─ workers\worker_main.py + kokoro_sherpa.py + melotts.py（含离线 BERT 重映射）
-├─ engines\                     6 个上游 TTS 引擎源码副本（chatterbox / CosyVoice / GPT-SoVITS /
-│                               MeloTTS / Spark-TTS / VoxCPM；固定提交，来自 zAI_Build 验证副本）
-├─ vendor\lingofuse\            LingoFuse Python 绑定（已入库，MIT；原生 DLL 不入库）
-├─ deploy\                      LingoFuse64.dll / z_ipc_64.dll / mimalloc*.dll（不入库，用脚本复制）
-├─ patches\melotts\0001-lazy-language-imports.patch   MeloTTS 懒加载补丁（无本机路径）
-├─ requirements\                engine-kokoro-py311.txt / engine-melotts-py311.txt（pip freeze 固定版本）
-├─ clients\pascal\              Pascal 接口 5 单元 + lingofuse_import/helper + demo
-│  ├─ TTS.Types.pas  TTS.Json.pas  TTS.Protocol.pas  TTS.Client.pas  TTS.Service.Manager.pas
-│  └─ demo\tts_demo_cli.lpr + TTSDelphiCompileTest.dpr
-├─ scripts\                     start_service.ps1 / run_selftest.ps1 / download_models.py
-│                               setup_engines.py / fetch_runtime.ps1
-├─ tests\lf_client_smoke.py     纯 Python LingoFuse 客户端冒烟脚本
-├─ docs\                        BUILD_AND_RUN.md / MODEL_DEPLOYMENT.md / API.md / TTS开源项目调研与选型.md
-├─ source-data\                 实测证据：demo 结果与日志、Delphi 编译日志
-├─ LICENSES\                    第三方源码许可证原文（引擎各自 LICENSE）
-├─ PLATFORM_COMPATIBILITY.md    平台、编译器与兼容性统一规范（L1–L4）
-├─ THIRD_PARTY_NOTICES.md       第三方许可与归属
-└─ LICENSE                      Apache-2.0
+- `tts_lf_service.py` — 服务入口（--info / --engines / --selftest / 常驻服务）
+- `download_models.py` — 模型下载/校验根入口（转发 `scripts/download_models.py`）
+- `config/service.json` — 服务配置：端点、data_root、8 引擎注册表（`${TTS_LAB_ROOT}` 占位路径）
+- `config/models.json` — 模型清单：11 组模型的上游仓库、每个文件字节数与 SHA256
+- `src/ttslf/` — 服务核心：`config.py` / `proto.py` / `engine.py` / `lfbridge.py`
+- `src/ttslf/workers/` — `worker_main.py` + `kokoro_sherpa.py` + `melotts.py`（含离线 BERT 重映射）
+- `engines/` — 6 个上游 TTS 引擎源码副本（chatterbox / CosyVoice / GPT-SoVITS / MeloTTS / Spark-TTS / VoxCPM；固定提交，来自 zAI_Build 验证副本）
+- `vendor/lingofuse/` — LingoFuse Python 绑定（已入库，MIT；原生 DLL 不入库）
+- `deploy/` — LingoFuse64.dll / z_ipc_64.dll / mimalloc*.dll（不入库，用脚本复制）
+- `patches/melotts/0001-lazy-language-imports.patch` — MeloTTS 懒加载补丁（无本机路径）
+- `requirements/` — engine-kokoro-py311.txt / engine-melotts-py311.txt（pip freeze 固定版本）
+- `clients/pascal/` — Pascal 接口 5 单元 + lingofuse_import/helper + demo
+- `clients/pascal/TTS.*.pas` — TTS.Types.pas、TTS.Json.pas、TTS.Protocol.pas、TTS.Client.pas、TTS.Service.Manager.pas
+- `clients/pascal/demo/` — tts_demo_cli.lpr + TTSDelphiCompileTest.dpr
+- `scripts/` — start_service.ps1 / run_selftest.ps1 / download_models.py / setup_engines.py / fetch_runtime.ps1
+- `tests/lf_client_smoke.py` — 纯 Python LingoFuse 客户端冒烟脚本
+- `docs/` — BUILD_AND_RUN.md / MODEL_DEPLOYMENT.md / API.md / TTS开源项目调研与选型.md
+- `source-data/` — 实测证据：demo 结果与日志、Delphi 编译日志
+- `LICENSES/` — 第三方源码许可证原文（引擎各自 LICENSE）
+- `PLATFORM_COMPATIBILITY.md` — 平台、编译器与兼容性统一规范（L1–L4）
+- `THIRD_PARTY_NOTICES.md` — 第三方许可与归属
+- `LICENSE` — Apache-2.0
 ```
 
 ## 3. 快速开始
