@@ -1,0 +1,19 @@
+[INFO] Successfully loaded from system PATH: LingoFuse64.dll
+LF_PrepareClient: KeepAlive("ipc:tts",0,"LingoFuse@Tag=1")
+Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+Connection ipc:tts:0 Succeeded
+ipc:tts:0 Disconnected
+Connection ipc:tts:0 Succeeded
+Ready Network: "ipc:tts"
+info ok=True engine_ready=[] 2.45s
+engines: [('chatterbox', 'stopped'), ('cosyvoice2', 'stopped'), ('gpt-sovits', 'stopped'), ('kokoro', 'stopped'), ('melotts', 'stopped'), ('spark-tts', 'stopped'), ('voxcpm2', 'stopped'), ('indextts2', 'disabled')]
+voices(kokoro): count=3 default=3
+{"ok": true, "v": 1, "api": "tts.synthesize", "data": {"sample_rate": 24000, "duration_s": 3.112, "channels": 1, "synth_s": 0.894, "rtf": 0.287, "speaker_id": 3, "audio_path": "U:\\TTS-LF\\out\\tts_kokoro_20261222_025956_001.wav", "file_bytes": 149440, "engine": "kokoro", "voice": "3", "speed": 1.0, "text_chars": 31, "wall_ms": 6970.0}, "meta": {"elapsed_ms": 6986.144, "uid": "58af47741ca475035d6f62b3fa1516d2fd4f9f3aa5d817eeda48e49a4887308e", "ts": 1797879603, "api": "tts.synthesize"}}
+SMOKE PASS
+[C4] Performing full cleanup: stopping loop and shutting down library
+ipc:tts:0 Disconnected
+hint: Data handle pool "4" handles automatically freed.
+hint: automatically free handles api "tts.bye" parameter.
+hint: automatically free handles result for app:TTS api:tts.bye
+LingoFuse Main Thread Exit
+[C4] Full cleanup complete

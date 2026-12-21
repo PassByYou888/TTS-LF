@@ -41,5 +41,6 @@ tts_service_std*.log
 !source-data/demo/*.log
 !source-data/demo/*_result.json
 !source-data/delphi_compile/*.log
+!source-data/lingofuse_smoke/*.log
 # ---- vendor upstream doc with wide markdown tables; excluded so repo docs pass Z layout check (Python code tracked) ----
 vendor/lingofuse/Bridge_User_Guide.md

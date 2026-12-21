@@ -1,0 +1,13 @@
+TTS-LF Python LingoFuse multi-engine smoke summary (AIBASE5, U:\TTS-LF service)
+date: 2026-12-22
+client: U:\TTS-LF\app\tests\lf_client_smoke.py ipc:tts <engine>
+
+kokoro	PASS	duration_s=3.112	synth_s=0.894	rtf=0.287
+melotts	PASS	duration_s=4.137	synth_s=13.224	rtf=3.197
+chatterbox	PASS	duration_s=3.44	synth_s=9.572	rtf=2.783
+voxcpm2	PASS	duration_s=5.28	synth_s=41.384	rtf=7.838
+spark-tts	PASS	duration_s=4.02	synth_s=16.499	rtf=4.104
+gpt-sovits	PASS	duration_s=4.82	synth_s=19.109	rtf=3.965
+cosyvoice2	PASS	duration_s=4.96	synth_s=10.664	rtf=2.15
+
+result: 7/7 PASS

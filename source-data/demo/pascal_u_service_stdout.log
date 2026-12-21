@@ -1,0 +1,90 @@
+[INFO] Successfully loaded from system PATH: LingoFuse64.dll
+[tts.service] lingofuse U:\TTS-LF\app\vendor\lingofuse
+[tts.service] exposed tts.info
+[tts.service] exposed tts.health
+[tts.service] exposed tts.list_engines
+[tts.service] exposed tts.list_voices
+[tts.service] exposed tts.synthesize
+[tts.service] exposed tts.ping
+[tts.service] exposed tts.bye
+[tts.service] exposed tts.shutdown
+LF_PrepareService: Service("ipc:tts","ipc:tts",0,"LingoFuse@Tag=1")
+LF_PrepareClient: KeepAlive("ipc:tts",0,"LingoFuse@Tag=2")
+Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
+[IPC] Checking if queue "tts0" is already occupied...
+[IPC] Queue "tts0" does not exist – ready to create a new service
+[IPC] Creating new IPC service queue "tts0" ...
+[IPC] Server successfully started on queue "tts0"
+LingoFuse Service Listening: "ipc:tts" OK, Host: "ipc:tts"
+Connection ipc:tts:0 Succeeded
+ipc:tts:0 Disconnected
+Connection ipc:tts:0 Succeeded
+Ready Network: "ipc:tts"
+LingoFuse Service Link Succeeded IO "resp_14404_1_1198a338c21c-Virtual(1:1:1:1:1:1:1:1)"
+APP TTS "TTS-LF multi-engine text-to-speech service" Ready OK, Connection "ipc:tts"
+  (call) (tts.info) ""
+  (call) (tts.health) ""
+  (call) (tts.list_engines) ""
+  (call) (tts.list_voices) ""
+  (call) (tts.synthesize) ""
+  (call) (tts.ping) ""
+  (call) (tts.bye) ""
+  (call) (tts.shutdown) ""
+[OK] Server 'TTS' started on ipc:tts
+[tts.service] listening on ipc:tts (app=TTS)
+LingoFuse Service Link Succeeded IO "resp_17304_1_119a658aad34-Virtual(1:1:1:1:1:1:1:1)"
+[tts.info] uid=58af4774 ok in 177 ms
+[tts.list_engines] uid=58af4774 ok in 141 ms
+[tts.list_voices] uid=58af4774 ok in 0 ms
+[tts.synthesize] uid=58af4774 ok in 6977 ms
+[tts.service] bye from uid=58af4774 (smoke), 0 caller(s) left
+[tts.bye] uid=58af4774 ok in 10 ms
+LingoFuse Service User-out IO "resp_17304_1_119a658aad34-Virtual(1:1:1:1:1:1:1:1)"
+LingoFuse Service Link Succeeded IO "resp_8748_1_119d7096354c-Virtual(1:1:1:1:1:1:1:1)"
+[tts.info] uid=74a47f92 ok in 204 ms
+[tts.list_engines] uid=74a47f92 ok in 141 ms
+[tts.list_voices] uid=74a47f92 ok in 0 ms
+[tts.synthesize] uid=74a47f92 ok in 58386 ms
+[tts.service] bye from uid=74a47f92 (smoke), 0 caller(s) left
+[tts.bye] uid=74a47f92 ok in 9 ms
+LingoFuse Service User-out IO "resp_8748_1_119d7096354c-Virtual(1:1:1:1:1:1:1:1)"
+LingoFuse Service Link Succeeded IO "resp_692_1_11ac814e935c-Virtual(1:1:1:1:1:1:1:1)"
+[tts.info] uid=7df9a43e ok in 134 ms
+[tts.list_engines] uid=7df9a43e ok in 100 ms
+[tts.list_voices] uid=7df9a43e ok in 0 ms
+[tts.synthesize] uid=7df9a43e ok in 99871 ms
+[tts.service] bye from uid=7df9a43e (smoke), 0 caller(s) left
+[tts.bye] uid=7df9a43e ok in 9 ms
+LingoFuse Service User-out IO "resp_692_1_11ac814e935c-Virtual(1:1:1:1:1:1:1:1)"
+LingoFuse Service Link Succeeded IO "resp_16564_1_11c52449212c-Virtual(1:1:1:1:1:1:1:1)"
+[tts.info] uid=cefbe225 ok in 167 ms
+[tts.list_engines] uid=cefbe225 ok in 126 ms
+[tts.list_voices] uid=cefbe225 ok in 0 ms
+[tts.synthesize] uid=cefbe225 ok in 112197 ms
+[tts.service] bye from uid=cefbe225 (smoke), 0 caller(s) left
+[tts.bye] uid=cefbe225 ok in 10 ms
+LingoFuse Service User-out IO "resp_16564_1_11c52449212c-Virtual(1:1:1:1:1:1:1:1)"
+LingoFuse Service Link Succeeded IO "resp_8428_1_11e0ad3aaecc-Virtual(1:1:1:1:1:1:1:1)"
+[tts.info] uid=1fe20b0d ok in 151 ms
+[tts.list_engines] uid=1fe20b0d ok in 156 ms
+[tts.list_voices] uid=1fe20b0d ok in 0 ms
+[tts.synthesize] uid=1fe20b0d ok in 71516 ms
+[tts.service] bye from uid=1fe20b0d (smoke), 0 caller(s) left
+[tts.bye] uid=1fe20b0d ok in 9 ms
+LingoFuse Service User-out IO "resp_8428_1_11e0ad3aaecc-Virtual(1:1:1:1:1:1:1:1)"
+LingoFuse Service Link Succeeded IO "resp_16212_1_11f2c0615a48-Virtual(1:1:1:1:1:1:1:1)"
+[tts.info] uid=47f5fcbb ok in 163 ms
+[tts.list_engines] uid=47f5fcbb ok in 100 ms
+[tts.list_voices] uid=47f5fcbb ok in 0 ms
+LingoFuse Service Link Succeeded IO "resp_12752_1_1201abafb8c4-Virtual(1:1:1:1:1:1:1:1)"
+[tts.info] uid=02545d2b ok in 138 ms
+[tts.info] uid=02545d2b ok in 136 ms
+[tts.list_engines] uid=02545d2b ok in 117 ms
+LingoFuse Service Link Succeeded IO "resp_16928_2_12023e9b2754-Virtual(1:1:1:1:1:1:1:1)"
+[tts.synthesize] uid=47f5fcbb ok in 95303 ms
+[tts.service] bye from uid=47f5fcbb (smoke), 1 caller(s) left
+[tts.bye] uid=47f5fcbb ok in 8 ms
+LingoFuse Service User-out IO "resp_16212_1_11f2c0615a48-Virtual(1:1:1:1:1:1:1:1)"
+LingoFuse Service Link Succeeded IO "resp_17832_1_120a47b50e24-Virtual(1:1:1:1:1:1:1:1)"
+[tts.info] uid=65dd75bf ok in 140 ms
+[tts.list_engines] uid=65dd75bf ok in 128 ms
