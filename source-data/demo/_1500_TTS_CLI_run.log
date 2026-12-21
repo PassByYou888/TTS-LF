@@ -6,8 +6,8 @@ service search: script found at development tree: D:\git\TTS-LF\tts_lf_service.p
 [PASS] info - TTS-LF 0.1.0  app=TTS  default=kokoro  engines=8  ready=0  synth=0  fail=0
 [PASS] list_engines - count=8 default=kokoro kokoro=stopped melotts=stopped
 [PASS] list_voices_kokoro - count=3 default=3
-[PASS] synth_kokoro - [kokoro voice=3] D:\TTS_Lab\out\pascal_kokoro_demo.wav  4.81s @24000Hz  synth=1.33s rtf=0.28  file=230998B
-[PASS] synth_melotts - [melotts voice=ZH] D:\TTS_Lab\out\pascal_melotts_demo.wav  5.69s @44100Hz  synth=10.35s rtf=1.82  file=502118B
+[PASS] synth_kokoro - [kokoro voice=3] D:\TTS_Lab\out\pascal_kokoro_demo.wav  4.82s @24000Hz  synth=1.62s rtf=0.34  file=231256B
+[PASS] synth_melotts - [melotts voice=ZH] D:\TTS_Lab\out\pascal_melotts_demo.wav  5.73s @44100Hz  synth=10.15s rtf=1.77  file=505190B
 [PASS] error_unknown_engine - code=UNKNOWN_ENGINE msg=unknown engine 'no_such_engine' (known: chatterbox, cosyvoice2, gpt-sovits, indextts2, kokoro, melotts, spark-tts, voxcpm2)
 [PASS] error_empty_text - code=TEXT_EMPTY msg=params.text must be a non-empty string
 [PASS] workers_ready - kokoro=ready melotts=ready ready_total=2

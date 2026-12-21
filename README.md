@@ -98,7 +98,7 @@ python tests\lf_client_smoke.py ipc:tts kokoro
 Pascal 自检 Demo（`clients\pascal\demo\tts_demo_cli.lpr`，作者机器工程在 `Q:\TTSPascal_Demo`）共 11 项检查：
 服务拉起/附着 → 客户端连接 → `tts.info` → `tts.list_engines` → `tts.list_voices` → Kokoro 合成（校验 RIFF/WAVE 头与大小）→
 MeloTTS 合成 → 未知引擎错误码 → 空文本错误码 → 两个 worker 状态 `ready` → 停止服务。
-最新结果：2026-12-21 22:53，`_1500_TTS_CLI.exe --auto` → **11/11 PASS**，exit 0，53.1 s；
+最新结果：2026-12-21 23:47（提交后复测），`_1500_TTS_CLI.exe --auto` → **11/11 PASS**，exit 0；
 证据见 `source-data\demo\_1500_TTS_CLI_result.json` 与 `_1500_TTS_CLI_run.log`。
 当前 Demo 是命令行程序，**尚无图形自检台与截图**（见 §8）。
 

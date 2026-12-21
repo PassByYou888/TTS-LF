@@ -254,6 +254,6 @@ dcc64.exe -B -Q -NS"System;System.Win;Winapi;Vcl;Data;Xml;Web" ^
 - **Kokoro**：12 字中文 → 2.505 s @24 kHz，synth 0.709 s，RTF 0.283（config 改动后复测）
 - **MeloTTS**：19 字中文 → 3.804 s @44.1 kHz，synth 7.226 s，RTF 1.9（干净上游 + 通用补丁 + `bert_map` 复测）
 - **Python 客户端冒烟**：`tests\lf_client_smoke.py ipc:tts kokoro` exit 0（约 16 秒）
-- **Pascal 自检**：`_1500_TTS_CLI.exe --auto` 11/11 PASS，exit 0（22:53 复测，53.1 s；Kokoro 4.81 s @24 kHz synth 1.33 s RTF 0.28；MeloTTS 5.69 s @44.1 kHz synth 10.35 s RTF 1.82）
+- **Pascal 自检**：`_1500_TTS_CLI.exe --auto` 11/11 PASS，exit 0（23:47 提交后复测；Kokoro 4.82 s @24 kHz synth 1.62 s RTF 0.34；MeloTTS 5.73 s @44.1 kHz synth 10.15 s RTF 1.77）
 - **Delphi 兼容**：Studio 37.0 `dcc32` / `dcc64` 编译 5 个 TTS 单元 exit 0（L2，仅编译）
 - **模型校验**：`download_models.py --check` 11/11 组模型完整；自有 ModelScope `PassByYou888/tts-lf-models`（514 文件、32,814,147,198 B）上传并核验 510/510 SHA256 一致；自有仓库实拉 `melotts-zh` 与 `kokoro` 通过
