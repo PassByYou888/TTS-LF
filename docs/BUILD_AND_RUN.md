@@ -1,6 +1,6 @@
 # TTS-LF 编译与运行指南
 
-本文档面向第一次在本机落地 TTS-LF 的开发者，覆盖：运行环境、LingoFuse 运行时获取、七个已实测 Python 引擎的虚拟环境与依赖、模型下载、服务自检、Pascal（FPC / Delphi 兼容）编译与 Demo 运行。文中实测版本均来自 2026-12-21 / 2026-12-22 作者机器（Windows 11 x64，AIBASE5 + Tesla P40 24 GB，U 盘运行根目录 `U:\TTS-LF`）。
+本文档面向第一次在本机落地 TTS-LF 的开发者，覆盖：运行环境、LingoFuse 运行时获取、七个已实测 Python 引擎的虚拟环境与依赖、模型下载、服务自检、Pascal（FPC / Delphi 兼容）编译与 Demo 运行。文中实测版本均来自 2026-12-21 / 2026-12-22 作者机器（Windows 11 x64，TestHost-5 + 独立 NVIDIA GPU，本地运行根目录 `<tts-workspace>`）。
 
 ## 1. 前置条件
 
@@ -16,10 +16,10 @@
 
 ## 2. 目录约定
 
-TTS-LF 把源码与数据分开存放。数据根目录代号 `<TTS_LAB_ROOT>`，默认值写在 `config/service.json` 的 `data_root` 字段（作者机器为 `D:/TTS_Lab`）；也可以用同名环境变量 `TTS_LAB_ROOT` 覆盖，优先级最高。
+TTS-LF 把源码与数据分开存放。数据根目录代号 `<TTS_LAB_ROOT>`，默认值写在 `config/service.json` 的 `data_root` 字段（作者机器为 `<tts-workspace>`）；也可以用同名环境变量 `TTS_LAB_ROOT` 覆盖，优先级最高。
 
 ```text
-<repo>\                              仓库目录（任意路径，例如 D:\git\TTS-LF）
+<repo>\                              仓库目录（任意路径，例如 <repos>\TTS-LF）
 ├─ tts_lf_service.py                 服务入口
 ├─ download_models.py                模型下载器根入口（转发 scripts\download_models.py）
 ├─ config\service.json               服务配置（路径用 ${TTS_LAB_ROOT} 占位）
@@ -48,8 +48,8 @@ TTS-LF 把源码与数据分开存放。数据根目录代号 `<TTS_LAB_ROOT>`�
 ## 3. 获取代码与 LingoFuse 运行时
 
 ```powershell
-git clone <TTS-LF 仓库地址> D:\git\TTS-LF
-cd D:\git\TTS-LF
+git clone <TTS-LF 仓库地址> <repos>\TTS-LF
+cd <repos>\TTS-LF
 
 # 复制 4 个 LingoFuse 运行时 DLL 到 .\deploy
 powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <含 4 个 DLL 的目录>
@@ -60,14 +60,14 @@ powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <含 
 
 ## 4. 准备 Python 引擎环境
 
-服务本体不需要创建虚拟环境，任意 Python 3.10+ 都可以直接运行 `tts_lf_service.py`。下面两个虚拟环境只给 worker 子进程使用。以下命令假设把 Python 3.11 的启动命令记为 `py -3.11`（也可替换为 `C:\Python311\python.exe` 等实际路径）。
+服务本体不需要创建虚拟环境，任意 Python 3.10+ 都可以直接运行 `tts_lf_service.py`。下面两个虚拟环境只给 worker 子进程使用。以下命令假设把 Python 3.11 的启动命令记为 `py -3.11`（也可替换为 `<Python>\python.exe` 等实际路径）。
 
 ### 4.1 Kokoro 引擎环境（sherpa-onnx ONNX，C++ 运行时）
 
 ```powershell
-py -3.11 -m venv D:\TTS_Lab\envs\sherpa
-D:\TTS_Lab\envs\sherpa\Scripts\python.exe -m pip install --upgrade pip
-D:\TTS_Lab\envs\sherpa\Scripts\python.exe -m pip install -r requirements\engine-kokoro-py311.txt
+py -3.11 -m venv <tts-workspace>\envs\sherpa
+<tts-workspace>\envs\sherpa\Scripts\python.exe -m pip install --upgrade pip
+<tts-workspace>\envs\sherpa\Scripts\python.exe -m pip install -r requirements\engine-kokoro-py311.txt
 ```
 
 主要依赖（完整 19 项固定版本见 `requirements\engine-kokoro-py311.txt`）：
@@ -79,7 +79,7 @@ D:\TTS_Lab\envs\sherpa\Scripts\python.exe -m pip install -r requirements\engine-
 验证：
 
 ```powershell
-D:\TTS_Lab\envs\sherpa\Scripts\python.exe -c "import sherpa_onnx, numpy, soundfile; print('sherpa-onnx', sherpa_onnx.__version__)"
+<tts-workspace>\envs\sherpa\Scripts\python.exe -c "import sherpa_onnx, numpy, soundfile; print('sherpa-onnx', sherpa_onnx.__version__)"
 ```
 
 ### 4.2 MeloTTS 引擎环境（PyTorch，CPU 推理）
@@ -87,17 +87,17 @@ D:\TTS_Lab\envs\sherpa\Scripts\python.exe -c "import sherpa_onnx, numpy, soundfi
 先安装 PyTorch 2.6.0（有 CUDA 12.4 显卡与纯 CPU 两种来源，按机器选择）：
 
 ```powershell
-py -3.11 -m venv D:\TTS_Lab\envs\torchbase
-D:\TTS_Lab\envs\torchbase\Scripts\python.exe -m pip install --upgrade pip
+py -3.11 -m venv <tts-workspace>\envs\torchbase
+<tts-workspace>\envs\torchbase\Scripts\python.exe -m pip install --upgrade pip
 
 # 二选一：
-# CUDA 12.4 版本（作者机器实测：torch 2.6.0+cu124，Tesla P40）
-D:\TTS_Lab\envs\torchbase\Scripts\python.exe -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+# CUDA 12.4 版本（作者机器实测：torch 2.6.0+cu124，NVIDIA GPU）
+<tts-workspace>\envs\torchbase\Scripts\python.exe -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 # 纯 CPU 版本
-# D:\TTS_Lab\envs\torchbase\Scripts\python.exe -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+# <tts-workspace>\envs\torchbase\Scripts\python.exe -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 
 # 再安装其余 97 个依赖（transformers 4.27.4、tokenizers 0.13.3、librosa 0.9.1 等）
-D:\TTS_Lab\envs\torchbase\Scripts\python.exe -m pip install -r requirements\engine-melotts-py311.txt
+<tts-workspace>\envs\torchbase\Scripts\python.exe -m pip install -r requirements\engine-melotts-py311.txt
 ```
 
 说明：
@@ -108,14 +108,14 @@ D:\TTS_Lab\envs\torchbase\Scripts\python.exe -m pip install -r requirements\engi
 验证：
 
 ```powershell
-D:\TTS_Lab\envs\torchbase\Scripts\python.exe -c "import torch, transformers, librosa; print(torch.__version__, transformers.__version__, librosa.__version__)"
+<tts-workspace>\envs\torchbase\Scripts\python.exe -c "import torch, transformers, librosa; print(torch.__version__, transformers.__version__, librosa.__version__)"
 ```
 
 ### 4.3 准备 MeloTTS 源码（固定提交 + 仓库补丁）
 
 ```powershell
-C:\Python314\python.exe -X utf8 scripts\setup_engines.py --check
-C:\Python314\python.exe -X utf8 scripts\setup_engines.py
+<Python>\python.exe -X utf8 scripts\setup_engines.py --check
+<Python>\python.exe -X utf8 scripts\setup_engines.py
 ```
 
 脚本会：
@@ -133,7 +133,7 @@ C:\Python314\python.exe -X utf8 scripts\setup_engines.py
 TTS-LF 当前共有 7 个已实测引擎：`kokoro`、`melotts`、`chatterbox`、`voxcpm2`、`spark-tts`、`gpt-sovits`、`cosyvoice2`。其中 5 个需要 GPU 的 PyTorch 引擎各自使用独立 Python 3.11 虚拟环境，目录约定为 `<TTS_LAB_ROOT>\envs\<engine>\Scripts\python.exe`，上游源码目录约定为 `<TTS_LAB_ROOT>\repos\<repo>`。仓库 `engines\` 目录已随仓保存 6 个上游源码快照（`chatterbox`、`CosyVoice`、`GPT-SoVITS`、`MeloTTS`、`Spark-TTS`、`VoxCPM`），首次部署时复制到数据目录即可：
 
 ```powershell
-$root = 'U:\TTS-LF'   # 按本机数据目录修改；服务支持 TTS_LAB_ROOT 覆盖
+$root = '<tts-workspace>'   # 按本机数据目录修改；服务支持 TTS_LAB_ROOT 覆盖
 New-Item -ItemType Directory -Force "$root\repos","$root\envs","$root\models","$root\out","$root\logs" | Out-Null
 Copy-Item -Recurse -Force .\engines\* "$root\repos\"
 ```
@@ -159,9 +159,9 @@ py -3.11 -m venv "$root\envs\chatterbox"
 快速验证五个 GPU 引擎（先确保 `deploy\` 有 LingoFuse DLL，模型已按第 5 节准备好）：
 
 ```powershell
-$env:TTS_LAB_ROOT = 'U:\TTS-LF'
+$env:TTS_LAB_ROOT = '<tts-workspace>'
 foreach ($e in 'chatterbox','voxcpm2','spark-tts','gpt-sovits','cosyvoice2') {
-  C:\Python314\python.exe -X utf8 tts_lf_service.py --selftest --engine $e --text "你好，这是 TTS-LF 多引擎自检。"
+  <Python>\python.exe -X utf8 tts_lf_service.py --selftest --engine $e --text "你好，这是 TTS-LF 多引擎自检。"
 }
 ```
 
@@ -171,16 +171,16 @@ foreach ($e in 'chatterbox','voxcpm2','spark-tts','gpt-sovits','cosyvoice2') {
 
 ```powershell
 # 1) 先看本地是否齐全（不下载）
-C:\Python314\python.exe -X utf8 download_models.py --check
+<Python>\python.exe -X utf8 download_models.py --check
 
 # 2) 只检查已启用引擎必需的模型（kokoro、melotts-zh、两个 BERT、gpt-sovits 里的 chinese-roberta）
-C:\Python314\python.exe -X utf8 download_models.py --check --hash --model kokoro,melotts-zh,bert-base-multilingual-uncased,bert-base-uncased,gpt-sovits
+<Python>\python.exe -X utf8 download_models.py --check --hash --model kokoro,melotts-zh,bert-base-multilingual-uncased,bert-base-uncased,gpt-sovits
 
 # 3) 下载全部缺失文件（默认走自有 ModelScope 每引擎独立仓库，见 config/models.json；支持 .part 断点续传）
-C:\Python314\python.exe -X utf8 download_models.py
-C:\Python314\python.exe -X utf8 download_models.py --model kokoro --source upstream
-C:\Python314\python.exe -X utf8 download_models.py --model kokoro --source hf
-C:\Python314\python.exe -X utf8 download_models.py --dest E:\TTS_Lab_Data --check
+<Python>\python.exe -X utf8 download_models.py
+<Python>\python.exe -X utf8 download_models.py --model kokoro --source upstream
+<Python>\python.exe -X utf8 download_models.py --model kokoro --source hf
+<Python>\python.exe -X utf8 download_models.py --dest <tts-workspace> --check
 ```
 
 参数：`--check` 只校验；`--hash` 额外核对 SHA256（全量约 3–4 分钟）；`--model` 可重复或用逗号分隔；`--source modelscope|upstream|hf` 选择来源（默认 `modelscope` = 各模型对应的自有独立仓库，如 `tts-lf-kokoro`、`tts-lf-melotts`；`upstream` = 各模型原始 ModelScope 上游仓库；`hf` 走 `hf-mirror.com`，小元数据文件如 `tokenizer_config.json` 排版不同会给出警告并保留，大权重文件哈希不符会删除并报错；也可用环境变量 `TTS_MODEL_SOURCE` 指定）；`--dest` 指定数据根目录；`--force` 强制重下；`--retries` 重试次数。
@@ -191,18 +191,18 @@ C:\Python314\python.exe -X utf8 download_models.py --dest E:\TTS_Lab_Data --chec
 
 ```powershell
 # 查看配置解析结果（含 data_root、引擎表）
-C:\Python314\python.exe -X utf8 tts_lf_service.py --info
-C:\Python314\python.exe -X utf8 tts_lf_service.py --engines
+<Python>\python.exe -X utf8 tts_lf_service.py --info
+<Python>\python.exe -X utf8 tts_lf_service.py --engines
 
 # 进程内自检（会拉起对应 worker 子进程，不需要先启动常驻服务）
-C:\Python314\python.exe -X utf8 tts_lf_service.py --selftest --engine kokoro --text "你好，世界"
-C:\Python314\python.exe -X utf8 tts_lf_service.py --selftest --engine melotts --text "你好，世界"
+<Python>\python.exe -X utf8 tts_lf_service.py --selftest --engine kokoro --text "你好，世界"
+<Python>\python.exe -X utf8 tts_lf_service.py --selftest --engine melotts --text "你好，世界"
 
 # 后台启动常驻服务（App "TTS"，端点 ipc:tts），日志写入 logs\service_stdout.log / service_stderr.log
 powershell -ExecutionPolicy Bypass -File scripts\start_service.ps1
 
 # Python LingoFuse 客户端冒烟（info / list_engines / list_voices / synthesize / bye）
-C:\Python314\python.exe -X utf8 tests\lf_client_smoke.py ipc:tts kokoro
+<Python>\python.exe -X utf8 tests\lf_client_smoke.py ipc:tts kokoro
 ```
 
 预期：自检输出 JSON 中 `"ok": true`，`audio_path` 指向 `<TTS_LAB_ROOT>\out\tts_<engine>_<时间>_001.wav`；Kokoro 首次冷启动约 5 秒（RTF≈0.30），MeloTTS 首次冷启动约 13–20 秒（CPU RTF≈1.8）。停止常驻服务可用 `tts.shutdown`（`tests\lf_client_smoke.py` 默认只调用 `tts.bye`，不会关闭服务）。
@@ -211,27 +211,27 @@ C:\Python314\python.exe -X utf8 tests\lf_client_smoke.py ipc:tts kokoro
 
 ### 7.1 FPC 3.2.2（已运行验证，L1）
 
-被测工程位于作者机器 `Q:\TTSPascal_Demo`，其 `Common` 目录是 `clients\pascal\` 8 个 Pascal 单元（6 个 TTS 接口单元 + lingofuse_import/helper）的副本，`_1500_TTS_CLI\tts_demo_cli.lpr` 与仓库 `clients\pascal\demo\tts_demo_cli.lpr` 相同。在仓库内直接编译的做法：
+被测工程位于作者机器 `<demos>\TTSPascal_Demo`，其 `Common` 目录是 `clients\pascal\` 8 个 Pascal 单元（6 个 TTS 接口单元 + lingofuse_import/helper）的副本，`_1500_TTS_CLI\tts_demo_cli.lpr` 与仓库 `clients\pascal\demo\tts_demo_cli.lpr` 相同。在仓库内直接编译的做法：
 
 ```powershell
 # 准备输出目录与 DCU 临时目录
 New-Item -ItemType Directory -Force -Path .\Temp\dcu, .\Binary | Out-Null
 
-# -Fu 依次：clients\pascal、LingoFuse 的 Pascal 绑定目录（即 X:\LingoFuse\pascal 的挂载点，例如 C:\zc\rootlink\LingoFuse\pascal）
-& 'C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi `
-  -Fu"D:\git\TTS-LF\clients\pascal" `
-  -Fu'C:\zc\rootlink' `
-  -Fu'C:\zc\rootlink\LingoFuse\pascal' `
-  -FU"D:\git\TTS-LF\Temp\dcu" `
-  -o"D:\git\TTS-LF\Binary\tts_demo_cli.exe" `
+# -Fu 依次：clients\pascal、LingoFuse 的 Pascal 绑定目录（即 <lingofuse-root>\pascal 的挂载点，例如 <workspace>\rootlink\LingoFuse\pascal）
+& '<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi `
+  -Fu"<repos>\TTS-LF\clients\pascal" `
+  -Fu'<workspace>\rootlink' `
+  -Fu'<workspace>\rootlink\LingoFuse\pascal' `
+  -FU"<repos>\TTS-LF\Temp\dcu" `
+  -o"<repos>\TTS-LF\Binary\tts_demo_cli.exe" `
   clients\pascal\demo\tts_demo_cli.lpr
 ```
 
-- 作者机器实测命令（Q 盘工程）：
-  `cd Q:\TTSPascal_Demo\_1500_TTS_CLI; & 'C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi -Fu'Q:\TTSPascal_Demo\Common' -Fu'C:\zc\rootlink' -Fu'C:\zc\rootlink\LingoFuse\pascal' -FU'Q:\TTSPascal_Demo\Temp\dcu\_1500_TTS_CLI' -o'Q:\TTSPascal_Demo\Binary\_1500_TTS_CLI.exe' tts_demo_cli.lpr`
+- 作者机器实测命令（图形 Demo 工程）：
+  `cd <demos>\TTSPascal_Demo\_1500_TTS_CLI; & '<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi -Fu'<demos>\TTSPascal_Demo\Common' -Fu'<workspace>\rootlink' -Fu'<workspace>\rootlink\LingoFuse\pascal' -FU'<demos>\TTSPascal_Demo\Temp\dcu\_1500_TTS_CLI' -o'<demos>\TTSPascal_Demo\Binary\_1500_TTS_CLI.exe' tts_demo_cli.lpr`
 - 运行前把 `deploy\` 下 4 个 DLL 复制到 exe 同级目录，并设置环境变量：
-  - `TTS_LF_ROOT`：TTS-LF 服务脚本目录（**优先级最高**：`TTS_LF_ROOT` → exe 向上 4 级 → 开发树 `D:\git\TTS-LF`；实测指向 `U:\TTS-LF\app` 时自动拉起 U 盘服务并输出到 `U:\TTS-LF\out\`）。
-  - `TTS_LF_PYTHON`：服务端 Python（默认 `C:\Python314\python.exe`）。
+  - `TTS_LF_ROOT`：TTS-LF 服务脚本目录（**优先级最高**：`TTS_LF_ROOT` → exe 向上 4 级 → 开发树 `<repos>\TTS-LF`；实测指向 `<tts-workspace>\app` 时自动拉起 本地服务并输出到 `<tts-workspace>\out\`）。
+  - `TTS_LF_PYTHON`：服务端 Python（默认 `<Python>\python.exe`）。
 - 运行全量自检（自动拉起服务 → 11 项检查 → 停止服务）：
 
 ```powershell
@@ -247,18 +247,18 @@ New-Item -ItemType Directory -Force -Path .\Temp\dcu, .\Binary | Out-Null
 仓库提供最小冒烟工程 `clients\pascal\demo\TTSDelphiCompileTest.dpr`（`uses System.SysUtils, TTS.Types, TTS.Json, TTS.Protocol, TTS.Client, TTS.Service.Manager, TTS.Facade`）。在 RAD Studio 37.0 命令行环境（`rsvars.bat`）下执行：
 
 ```bat
-call "C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\rsvars.bat"
-set "BDSLIB=C:\Program Files (x86)\Embarcadero\Studio\37.0\lib"
+call "<ProgramFiles>\Embarcadero\Studio\37.0\bin\rsvars.bat"
+set "BDSLIB=<ProgramFiles>\Embarcadero\Studio\37.0\lib"
 cd /d <工作目录>\delphi_compile
 
 dcc32.exe -B -Q -NSSystem ^
-  -U"%BDSLIB%\win32\release;%BDSLIB%\win32\debug;D:\git\TTS-LF\clients\pascal;C:\zc\rootlink;C:\zc\rootlink\LingoFuse\pascal" ^
-  -I"D:\git\TTS-LF\clients\pascal;C:\zc\rootlink;C:\zc\rootlink\LingoFuse\pascal" ^
+  -U"%BDSLIB%\win32\release;%BDSLIB%\win32\debug;<repos>\TTS-LF\clients\pascal;<workspace>\rootlink;<workspace>\rootlink\LingoFuse\pascal" ^
+  -I"<repos>\TTS-LF\clients\pascal;<workspace>\rootlink;<workspace>\rootlink\LingoFuse\pascal" ^
   -NU".\dcu32" -E"." TTSDelphiCompileTest.dpr > dcc32.log 2>&1
 
 dcc64.exe -B -Q -NSSystem ^
-  -U"%BDSLIB%\win64\release;%BDSLIB%\win64\debug;D:\git\TTS-LF\clients\pascal;C:\zc\rootlink;C:\zc\rootlink\LingoFuse\pascal" ^
-  -I"D:\git\TTS-LF\clients\pascal;C:\zc\rootlink;C:\zc\rootlink\LingoFuse\pascal" ^
+  -U"%BDSLIB%\win64\release;%BDSLIB%\win64\debug;<repos>\TTS-LF\clients\pascal;<workspace>\rootlink;<workspace>\rootlink\LingoFuse\pascal" ^
+  -I"<repos>\TTS-LF\clients\pascal;<workspace>\rootlink;<workspace>\rootlink\LingoFuse\pascal" ^
   -NU".\dcu64" -E"." TTSDelphiCompileTest.dpr > dcc64.log 2>&1
 ```
 
@@ -275,21 +275,21 @@ dcc64.exe -B -Q -NSSystem ^
 
 **公共依赖与编译：**
 
-- 需要 Lazarus 4.8 / FPC 3.2.2（`C:\lazarus\lazbuild.exe`），并把 4 个 LingoFuse DLL 复制到 exe 同级目录；模型、引擎 venv 与 `TTS_LAB_ROOT` 按本文 §4–§5 准备。
-- LPI 的搜索路径已写入 `..\..\..\clients\pascal;..\Common;C:\zc\rootlink;C:\zc\rootlink\LingoFuse\pascal`，输出目录为 `..\Binary\`（作者机器对应 `Q:\TTSPascal_Demo\Binary\`）。
-- 作者机器实测编译（工程副本在 `Q:\TTSPascal_Demo`）：
+- 需要 Lazarus 4.8 / FPC 3.2.2（`<Lazarus>\lazbuild.exe`），并把 4 个 LingoFuse DLL 复制到 exe 同级目录；模型、引擎 venv 与 `TTS_LAB_ROOT` 按本文 §4–§5 准备。
+- LPI 的搜索路径已写入 `..\..\..\clients\pascal;..\Common;<workspace>\rootlink;<workspace>\rootlink\LingoFuse\pascal`，输出目录为 `..\Binary\`（作者机器对应 `<demos>\TTSPascal_Demo\Binary\`）。
+- 作者机器实测编译（工程副本在 `<demos>\TTSPascal_Demo`）：
 
 ```powershell
-& 'C:\lazarus\lazbuild.exe' 'Q:\TTSPascal_Demo\_1501_TTS_LF_Studio\_1501_TTS_LF_Studio.lpi'
-& 'C:\lazarus\lazbuild.exe' 'Q:\TTSPascal_Demo\_1502_TTS_LF_Dubbing\_1502_TTS_LF_Dubbing.lpi'
+& '<Lazarus>\lazbuild.exe' '<demos>\TTSPascal_Demo\_1501_TTS_LF_Studio\_1501_TTS_LF_Studio.lpi'
+& '<Lazarus>\lazbuild.exe' '<demos>\TTSPascal_Demo\_1502_TTS_LF_Dubbing\_1502_TTS_LF_Dubbing.lpi'
 ```
 
 **运行与自动截图：**
 
 ```powershell
-# 推荐先把 TTS_LF_ROOT 指向服务目录（U 盘部署时为 U:\TTS-LF\app），并确保 4 个 DLL 在 exe 同级
-$env:TTS_LF_ROOT = 'U:\TTS-LF\app'
-$env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
+# 推荐先把 TTS_LF_ROOT 指向服务目录（本地部署时为 <tts-workspace>\app），并确保 4 个 DLL 在 exe 同级
+$env:TTS_LF_ROOT = '<tts-workspace>\app'
+$env:TTS_LF_PYTHON = '<Python>\python.exe'
 
 # 交互模式：直接双击 exe；自动模式：真实合成、截屏、写结果 JSON/日志并以 exit code 0 退出
 .\Binary\_1501_TTS_LF_Studio.exe --auto --endpoint=ipc:tts_lf --shot=.\Binary\1501_studio.png
@@ -298,7 +298,7 @@ $env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
 
 - 两个 Demo 都内置 `TTTSServiceManager`/`TTTSClient`：可附着已启动的 LingoFuse 服务，也可在 `TTS_LF_ROOT` 指向正确目录时由 Demo 自动拉起服务；`1501` 的自动模式结束时会请求关闭由它连接的服务，便于无人值守测试。
 - 自动模式在 exe 同目录生成 `_1501_TTS_LF_Studio_result.json` / `_1501_TTS_LF_Studio_run.log` 与 `_1502_TTS_LF_Dubbing_result.json` / `_1502_TTS_LF_Dubbing_run.log`；截图由 `PrintWindow(PW_RENDERFULLCONTENT)` 抓取，1280×840，不含鼠标指针，统一转 JPG（质量 50）入库。
-- 2026-12-22 实测（真实 U 盘服务 `U:\TTS-LF\app` + 端点 `ipc:tts_lf`）：`_1501_TTS_LF_Studio.exe` exit 0，Kokoro 中文默认音色 #3，4.21 s @24 kHz，synth 1.365 s，RTF 0.324，真实波形 62 根包络；`_1502_TTS_LF_Dubbing.exe` exit 0，3/3 角色分段成功（Kokoro ×2 + MeloTTS），总时长 11.35 s，平均 RTF 1.515。证据归档在 `source-data\demo\`。
+- 2026-12-22 实测（真实本地服务 `<tts-workspace>\app` + 端点 `ipc:tts_lf`）：`_1501_TTS_LF_Studio.exe` exit 0，Kokoro 中文默认音色 #3，4.21 s @24 kHz，synth 1.365 s，RTF 0.324，真实波形 62 根包络；`_1502_TTS_LF_Dubbing.exe` exit 0，3/3 角色分段成功（Kokoro ×2 + MeloTTS），总时长 11.35 s，平均 RTF 1.515。证据归档在 `source-data\demo\`。
 
 ## 8. 其它脚本与行为说明
 
@@ -318,21 +318,21 @@ $env:TTS_LF_PYTHON = 'C:\Python314\python.exe'
 - **`download_models.py --check` 报 SHA256 不一致**：删除对应文件后重新运行下载（脚本会自动重下）。不要手工修改权重文件。
 - **Pascal Demo 报连不上 `ipc:tts`**：先确认 `logs\service_stderr.log` 无报错；检查 `TTS_LF_ROOT`、`TTS_LF_PYTHON` 是否指向本机路径；确认 `Binary` 目录下有 4 个 LingoFuse DLL。
 - **服务退出后进程残留**：使用 `tests\lf_client_smoke.py` 或 Pascal 客户端的 `Shutdown`；Python 端正常路径会 `os._exit`。必要时用任务管理器结束残留 `python.exe`。
-- **MeloTTS 在 GPU 上反而更慢**：作者在 Tesla P40 上实测 RTF 3.12（CPU 为 1.76），因此 `config/service.json` 默认 `device: cpu`。如需 GPU 可自行改为 `cuda` 并实测。
+- **MeloTTS 在 GPU 上反而更慢**：作者在 NVIDIA GPU 上实测 RTF 3.12（CPU 为 1.76），因此 `config/service.json` 默认 `device: cpu`。如需 GPU 可自行改为 `cuda` 并实测。
 
 
-## 10. 已实测基线（2026-12-21 / 2026-12-22，AIBASE5：Windows 11 x64 + Tesla P40 24 GB）
+## 10. 已实测基线（2026-12-21 / 2026-12-22，TestHost-5：Windows 11 x64 + 独立 NVIDIA GPU）
 
 - **服务端 Python**：3.14.7，`tts_lf_service.py --selftest` 的 7 个已启用引擎全部 `ok: true`
-- **Kokoro**：12 字中文 → 2.505 s @24 kHz，synth 0.709 s，RTF 0.283（U 盘配置复测：3.775 s @24 kHz，synth 1.118 s，RTF 0.296）
-- **MeloTTS**：19 字中文 → 3.804 s @44.1 kHz，synth 7.226 s，RTF 1.9（干净上游 + 通用补丁 + `bert_map`）；U 盘配置复测 3.707 s @44.1 kHz，synth 17.626 s，RTF 4.755
+- **Kokoro**：12 字中文 → 2.505 s @24 kHz，synth 0.709 s，RTF 0.283（本地部署配置复测：3.775 s @24 kHz，synth 1.118 s，RTF 0.296）
+- **MeloTTS**：19 字中文 → 3.804 s @44.1 kHz，synth 7.226 s，RTF 1.9（干净上游 + 通用补丁 + `bert_map`）；本地部署配置复测 3.707 s @44.1 kHz，synth 17.626 s，RTF 4.755
 - **Chatterbox**：GPU CUDA 实测 `ok: true`，24 kHz，3.12 s，synth 27.87 s，RTF 8.933
 - **VoxCPM2**：GPU CUDA 实测 `ok: true`，48 kHz，5.44 s，synth 38.505 s，RTF 7.078
 - **Spark-TTS**：GPU CUDA 实测 `ok: true`，16 kHz，5.68 s，synth 19.6 s，RTF 3.451
 - **GPT-SoVITS v2**：GPU CUDA 实测 `ok: true`，32 kHz，5.14 s，synth 21.166 s，RTF 4.118（含冷启动 wall 95.1 s）
 - **CosyVoice2**：GPU CUDA 实测 `ok: true`，24 kHz，3.24 s，synth 7.904 s，RTF 2.440（含冷启动 wall 85.3 s）
-- **Python 客户端冒烟**：`tests\lf_client_smoke.py ipc:tts <engine>` 逐个引擎对 U 盘常驻服务测试 7/7 PASS；证据归档在 `source-data\lingofuse_smoke\`（含 `SMOKE_SUMMARY.txt` 与 `lf_smoke_<engine>.log`）
-- **Pascal 自检**：`_1500_TTS_CLI.exe --auto` 通过 `TTS_LF_ROOT=U:\TTS-LF\app` 自动拉起 U 盘服务，11/11 PASS，exit 0（Kokoro 与 MeloTTS 合成输出到 `U:\TTS-LF\out\`）
+- **Python 客户端冒烟**：`tests\lf_client_smoke.py ipc:tts <engine>` 逐个引擎对 本地目录常驻服务测试 7/7 PASS；证据归档在 `source-data\lingofuse_smoke\`（含 `SMOKE_SUMMARY.txt` 与 `lf_smoke_<engine>.log`）
+- **Pascal 自检**：`_1500_TTS_CLI.exe --auto` 通过 `TTS_LF_ROOT=<tts-workspace>\app` 自动拉起 本地服务，11/11 PASS，exit 0（Kokoro 与 MeloTTS 合成输出到 `<tts-workspace>\out\`）
 - **Pascal LCL 图形 Demo**：`_1501_TTS_LF_Studio` exit 0（Kokoro 4.21 s @24 kHz，RTF 0.324，真实波形 62 根包络）；`_1502_TTS_LF_Dubbing` exit 0（3/3 段成功，总时长 11.35 s，平均 RTF 1.515）；均以 1280×840 自动截图，证据在 `source-data\demo\`，截图在 `demos\screenshots\`
 - **Delphi 兼容**：Studio 37.0 `dcc32` / `dcc64` 编译 6 个 TTS 接口单元（含 `TTS.Facade`）exit 0（L2，仅编译）
 - **模型校验**：`download_models.py --check` 11/11 组模型完整；自有 ModelScope 旧合集仓 `PassByYou888/tts-lf-models`（514 文件、32,814,147,198 B）上传并核验 510/510 SHA256 一致；2026-12-22 拆分为 8 个每引擎独立仓 + 7 个扩展模型仓，公开 API 逐文件核对 11/11 通过；自有仓库实拉 `melotts-zh` 与 `kokoro` 通过

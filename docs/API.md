@@ -16,7 +16,7 @@ Python 侧 `server.expose(api, with_input=True)`，入参为 `dict`（或 JSON �
 
 ```json
 {"ok":true,"v":1,"api":"tts.synthesize",
- "data":{"audio_path":"D:\\TTS_Lab\\out\\pascal_kokoro_demo.wav","engine":"kokoro","voice":"3",
+ "data":{"audio_path":"<tts-workspace>\out\pascal_kokoro_demo.wav","engine":"kokoro","voice":"3",
          "sample_rate":24000,"duration_s":4.813,"synth_s":1.434,"rtf":0.298,
          "file_bytes":231078,"wall_ms":5942.1,"speed":1.0,"text_chars":32,"num_written":231032},
  "meta":{"elapsed_ms":5947.2,"uid":"a1b2c3d4…","ts":1797861692,"api":"tts.synthesize"}}
@@ -59,7 +59,7 @@ Python 侧 `server.expose(api, with_input=True)`，入参为 `dict`（或 JSON �
 - **`engines_ready`** — 类型: str[]；含义: 当前 worker 已加载的引擎 id（没调用过合成前为空，状态为 `stopped`）
 - **`uptime_s`** — 类型: float；含义: 服务启动秒数
 - **`synth_count` / `fail_count`** — 类型: int；含义: 成功/失败合成次数
-- **`out_dir`** — 类型: str；含义: `D:\TTS_Lab\out`
+- **`out_dir`** — 类型: str；含义: `<tts-workspace>\out`
 - **`python`** — 类型: str；含义: 服务端解释器版本（如 `3.14.7`）
 - **`clients`** — 类型: int；含义: 当前跟踪到的调用方数量（由 `lfbridge` 附加）
 - **`endpoint`** — 类型: str；含义: `ipc:tts`（由 `lfbridge` 附加）
@@ -125,7 +125,7 @@ MeloTTS：`{"engine":"melotts","default":"ZH","count":1,"voices":[{"id":"ZH","na
 - **`wall_ms`** — 来源: 服务；含义: 端到端墙钟耗时，**含**首次冷启动 worker 加载模型的时间
 
 
-实测（2026-12-21，AIBASE5 Tesla P40）：
+实测（2026-12-21，TestHost-5 NVIDIA GPU）：
 
 ```text
 kokoro  voice=3  → pascal_kokoro_demo.wav   4.813 s @24000 Hz  synth 1.434 s  rtf 0.298  wall 5942 ms   231078 B
@@ -167,7 +167,7 @@ worker 启动时把 fd 1 `dup` 成协议流、把 fd 1 重定向到 `logs\worker
 stdin/stdout 每行一个 JSON：
 
 - **worker→服务（就绪）**：`{"ready":true,"engine":"kokoro","device":"cpu","sample_rate":24000,"voices":[…],"default_voice":"3"}`
-- **服务→worker**：`{"cmd":"synth","text":"…","voice":"3","speed":1.0,"out":"D:\\…\\x.wav"}`
+- **服务→worker**：`{"cmd":"synth","text":"…","voice":"3","speed":1.0,"out":"<workspace>\x.wav"}`
 - **worker→服务（成功）**：`{"ok":true,"audio_path":"…","sample_rate":24000,"duration_s":4.813,"synth_s":1.434,"rtf":0.298,"num_written":115512}`
 - **worker→服务（失败）**：`{"ok":false,"code":"INFERENCE_FAILED","message":"…"}`
 - **服务→worker**：`{"cmd":"shutdown"}` → worker 回 `{"ok":true}` 并退出
@@ -218,10 +218,10 @@ end;
   `Connect` 先 `LF_PrepareDone`（每进程仅一次），再建 mesh 连接；`Disconnect` 发 `tts.bye`。同名事件回调里**禁止**再调 `LF_Call`。
 - 所有方法不抛异常：失败时返回 `Ok=False` 并填 `ErrorCode` / `ErrorMessage`（代码即 §3 错误码，或客户端侧 `CLIENT_NOT_CONNECTED` / `TIMEOUT` / `BAD_RESPONSE`）。
 - `TTTSServiceManager.Create` 需要传入 `TTTSServiceConfig`，通常由 `TTSDefaultServiceConfig(BaseDir, Endpoint, LogFile)` 生成。
-- `TTTSServiceManager.EnsureService`（别名 `EnsureRunning`）找服务脚本顺序：**环境变量 `TTS_LF_ROOT` 优先** → exe 目录向上 4 级 → 开发树 `D:\git\TTS-LF`；
-  Python 顺序：`TTS_LF_PYTHON` → `C:\Python314\python.exe` → PATH。日志写 `<exe目录>\tts_service_stdout.log` 与 `tts_service_stderr.log`。
+- `TTTSServiceManager.EnsureService`（别名 `EnsureRunning`）找服务脚本顺序：**环境变量 `TTS_LF_ROOT` 优先** → exe 目录向上 4 级 → 开发树 `<repos>\TTS-LF`；
+  Python 顺序：`TTS_LF_PYTHON` → `<Python>\python.exe` → PATH。日志写 `<exe目录>\tts_service_stdout.log` 与 `tts_service_stderr.log`。
 - `StopService`（别名 `ShutdownService`）发 `tts.shutdown` 并等端口释放；若已有其他客户端附着仍会执行（命令行 demo 独占场景）。
-- 环境变量 `TTS_LF_ROOT` 已在 FPC 3.2.2 实测验证：指向 `U:\TTS-LF\app` 时，`_1500_TTS_CLI.exe --auto` 自动拉起 U 盘服务并通过 11/11 自检（输出写入 `U:\TTS-LF\out\`）。
+- 环境变量 `TTS_LF_ROOT` 已在 FPC 3.2.2 实测验证：指向 `<tts-workspace>\app` 时，`_1500_TTS_CLI.exe --auto` 自动拉起 本地服务并通过 11/11 自检（输出写入 `<tts-workspace>\out\`）。
 
 ### 5.1 高层封装 `TTTSFacade`（推荐应用层直接使用）
 
@@ -265,7 +265,7 @@ end;
 ## 6. Python 客户端（`tests\lf_client_smoke.py`）
 
 ```powershell
-C:\Python314\python.exe D:\git\TTS-LF\tests\lf_client_smoke.py ipc:tts kokoro "你好，我是 LingoFuse 的 Python 客户端。"
+<Python>\python.exe <repos>\TTS-LF\tests\lf_client_smoke.py ipc:tts kokoro "你好，我是 LingoFuse 的 Python 客户端。"
 ```
 
 脚本用 `vendor\lingofuse` 的 `C4` 连接 `ipc:tts`，依次调用 `tts.info` / `tts.list_engines` / `tts.list_voices` / `tts.synthesize`，校验返回后 `tts.bye`，再 `C4.full_cleanup()` 停事件循环并 `os._exit(code)` 退出；实测 exit=0、约 16 s（含服务启动 3 s 与 Kokoro worker 冷启动）。
@@ -277,5 +277,5 @@ C:\Python314\python.exe D:\git\TTS-LF\tests\lf_client_smoke.py ipc:tts kokoro "�
 - **`app` / `endpoint` / `default_engine`**：`"TTS"` / `"ipc:tts"` / `"kokoro"`
 - **`out_dir` / `log_dir`**：默认输出与日志目录（相对路径按仓库根解析）
 - **`max_text_chars` / `worker_ready_timeout_s` / `worker_call_timeout_s`**：文本上限、worker 就绪等待（默认 180 s）、单次调用超时（默认 300 s）
-- **`lingofuse_dir`**：可选：显式指定 LingoFuse Python 包目录；省略时依次找 `vendor\lingofuse`、`X:\LingoFuse\py`
+- **`lingofuse_dir`**：可选：显式指定 LingoFuse Python 包目录；省略时依次找 `vendor\lingofuse`、`<lingofuse-root>\py`
 - **`engines.<id>`**：`title, upstream, license, languages, enabled, python, model_dir, repo_dir, required_files[], device, voices[{id,name}], default_voice, notes, call_timeout_s?, env?`
