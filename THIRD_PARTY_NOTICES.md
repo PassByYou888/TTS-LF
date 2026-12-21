@@ -1,37 +1,43 @@
 # Third-Party Notices
 
-TTS-LF 自有代码（`tts_lf_service.py`、`src/ttslf/`、`clients/pascal/` 中的 `TTS.*.pas`、脚本与文档）以 Apache-2.0 发布（见 `LICENSE`）。
-以下第三方组件/模型仅通过接口或子进程被引用，**不随本仓库再分发**，其版权与许可归各自作者所有。
-本仓库只把实际使用/已登记引擎的上游列出；每个引擎的精确版本以对应上游仓库当前默认分支为准。
+TTS-LF 自有代码（`tts_lf_service.py`、`src/ttslf/`、`clients/pascal/` 中的 `TTS.*.pas` 与 demo、`scripts/`、`patches/`、文档）以 Apache-2.0 发布（见 `LICENSE`）。
 
-## 1. 运行时与桥接
+## 1. 随仓库包含的第三方源码
 
-| 组件 | 来源 | 许可 | 说明 |
-|---|---|---|---|
-| LingoFuse（`LingoFuse64.dll`、`z_ipc_64.dll`、Python 包 `lingofuse`） | `X:\LingoFuse`（本地运行时，未入库） | MIT | 进程间 RPC；`vendored` 副本仅用于本地运行，随 LingoFuse 自身发布 |
-| mimalloc（`mimalloc64.dll`、`mimalloc-redirect.dll`） | https://github.com/microsoft/mimalloc | MIT | LingoFuse 内存分配器依赖 |
+- **LingoFuse Python 绑定 `lingofuse`（43 个文件，约 857 KB；上游 `Bridge_User_Guide.md` 因宽表格不符合 Gitee 排版规范未入库）** — 位置: `vendor/lingofuse/`；来源: `X:\LingoFuse\py\lingofuse`（LingoFuse 项目）；许可: MIT（Copyright (c) 2026 老张）；说明: 仅 Python 源码，供服务进程调用 LingoFuse 原生 DLL；与上游逐文件 SHA256 一致，未修改
+- **MeloTTS 兼容补丁** — 位置: `patches/melotts/0001-lazy-language-imports.patch`；来源: 本仓库编写（针对 `myshell-ai/MeloTTS` 提交 `2091453`）；许可: Apache-2.0（同本仓库）；说明: 只改导入逻辑，不复制 MeloTTS 源码，不包含本机绝对路径
 
-## 2. 已接入引擎（`enabled=true`）
 
-| 引擎 | 上游 | 代码许可 | 权重/数据 | 备注 |
-|---|---|---|---|---|
-| Kokoro-82M v1.1 多语言（sherpa-onnx ONNX 导出） | https://github.com/hexgrad/kokoro ；https://github.com/k2-fsa/sherpa-onnx ；ONNX 包 https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models | Apache-2.0（Kokoro）；Apache-2.0（sherpa-onnx） | `kokoro-multi-lang-v1_1`（sherpa-onnx 发布的 ONNX 模型） | 音素化使用 espeak-ng 数据（GPL-3.0 数据/程序，经 sherpa-onnx wheel 内置，仅进程内调用） |
-| MeloTTS（中文） | https://github.com/myshell-ai/MeloTTS | MIT | MeloTTS 中文 checkpoint（ModelScope `myshell-ai/MeloTTS-Chinese`） | 依赖 PyTorch（BSD-3-Clause）、librosa、transformers 等，见上游 requirements |
+## 2. 不随仓库分发的二进制与模型
 
-## 3. 已登记、待启用引擎（`enabled=false`，权重已在本机 `D:\TTS_Lab\models`）
+- LingoFuse 原生运行时：`LingoFuse64.dll`、`z_ipc_64.dll`、`mimalloc64.dll`、`mimalloc-redirect.dll`（`deploy/` 被 `.gitignore` 忽略，由 `scripts/fetch_runtime.ps1` 从 LingoFuse 发行包或本地构建复制）。LingoFuse 为 MIT；mimalloc 为 MIT（https://github.com/microsoft/mimalloc）。
+- 模型权重与分词器：全部不入 Git 仓库，由 `scripts/download_models.py` 按 `config/models.json` 从上游下载；`config/models.json` 记录了每个文件的大小与 SHA256。
+- MeloTTS 源码 checkout：由 `scripts/setup_engines.py` 从 https://github.com/myshell-ai/MeloTTS 克隆到 `<TTS_LAB_ROOT>/repos/MeloTTS`（MIT）并应用本仓库补丁。
 
-| 引擎 | 上游 | 代码许可 | 权重来源（拟用于 ModelScope `PassByYou888/*`） |
-|---|---|---|---|
-| CosyVoice2-0.5B | https://github.com/FunAudioLLM/CosyVoice | Apache-2.0 | ModelScope `iic/CosyVoice2-0.5B` |
-| GPT-SoVITS v2 | https://github.com/bilibili/GPT-SoVITS | MIT | HuggingFace `lj1995/GPT-SoVITS`（`gsv-v2final-pretrained`） |
-| IndexTTS-2 | https://github.com/index-tts/index-tts | Apache-2.0（README 声明；GitHub API 显示 NOASSERTION，待以原文复核） | HuggingFace `IndexTeam/IndexTTS-2` + `facebook/w2v-bert-2.0`（MIT） |
-| Spark-TTS-0.5B | https://github.com/SparkAudio/Spark-TTS | Apache-2.0 | ModelScope/HuggingFace `SparkAudio/Spark-TTS-0.5B` |
-| VoxCPM2 | https://github.com/OpenBMB/VoxCPM | Apache-2.0 | HuggingFace/ModelScope `openbmb/VoxCPM2` |
-| Chatterbox Multilingual | https://github.com/resemble-ai/chatterbox | MIT | HuggingFace `ResembleAI/chatterbox` |
+## 3. 已接入引擎（`enabled=true`）
 
-模型权重再分发前请逐一核对上游模型卡中的附加条款（尤其 GPT-SoVITS 训练数据声明、VoxCPM2 模型卡使用限制）。
+- **Kokoro-82M v1.1 多语言（sherpa-onnx ONNX）** — 上游: https://github.com/hexgrad/kokoro ；https://github.com/k2-fsa/sherpa-onnx ；ONNX 发行包 https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models；代码许可: Apache-2.0（Kokoro）；Apache-2.0（sherpa-onnx）；权重/数据与来源: `kokoro-multi-lang-v1_1.tar.bz2`（sherpa-onnx 发行包，Apache-2.0）；备注: 音素化使用 espeak-ng 数据（GPL-3.0，经 sherpa-onnx wheel 内置，仅进程内调用，不随本仓库分发）
+- **MeloTTS 中文** — 上游: https://github.com/myshell-ai/MeloTTS；代码许可: MIT；权重/数据与来源: ModelScope `myshell-ai/MeloTTS-Chinese`（MIT）；备注: 运行时 BERT 底座：`bert-base-multilingual-uncased`、`bert-base-uncased`（Apache-2.0）与 `gpt-sovits` 仓库中的 `chinese-roberta-wwm-ext-large`（MIT，随 GPT-SoVITS 仓库发布）；Python 依赖见 `requirements/engine-melotts-py311.txt`（PyTorch BSD-3-Clause、transformers Apache-2.0、librosa ISC 等）
 
-## 4. 调研中出现但未纳入的候选（仅记录，不引入）
+
+## 4. 已登记、待启用引擎（`enabled=false`，适配器与环境未建；模型清单已登记）
+
+- **CosyVoice2-0.5B** — 上游代码: https://github.com/FunAudioLLM/CosyVoice；代码许可: Apache-2.0；模型权重来源（`config/models.json`）: ModelScope `iic/CosyVoice2-0.5B`（HF：`FunAudioLLM/CosyVoice2-0.5B`）；权重许可: Apache-2.0
+- **GPT-SoVITS v2** — 上游代码: https://github.com/bilibili/GPT-SoVITS；代码许可: MIT；模型权重来源（`config/models.json`）: ModelScope `AI-ModelScope/GPT-SoVITS`（HF：`lj1995/GPT-SoVITS`）；权重许可: MIT（以上游模型卡为准）
+- **IndexTTS-2** — 上游代码: https://github.com/index-tts/index-tts；代码许可: Apache-2.0；模型权重来源（`config/models.json`）: ModelScope `IndexTeam/IndexTTS-2`；声学编码器 `AI-ModelScope/w2v-bert-2.0`（HF：`facebook/w2v-bert-2.0`）；权重许可: **权重适用《bilibili 模型使用许可协议》**（见模型目录 `LICENSE_ZH.txt`：月活跃用户数超 1 亿或上一自然年收入超 1 亿人民币需申请商业许可；禁止高风险场景；限制用于改进其他 AI 模型）；w2v-BERT 2.0 为 MIT
+- **Spark-TTS-0.5B** — 上游代码: https://github.com/SparkAudio/Spark-TTS；代码许可: Apache-2.0；模型权重来源（`config/models.json`）: ModelScope/HF `SparkAudio/Spark-TTS-0.5B`（ModelScope 镜像 `AI-ModelScope/Spark-TTS-0.5B`）；权重许可: **CC-BY-NC-SA-4.0（仅限非商业用途）**；上游 README 已声明由 Apache-2.0 变更而来
+- **VoxCPM2** — 上游代码: https://github.com/OpenBMB/VoxCPM；代码许可: Apache-2.0；模型权重来源（`config/models.json`）: ModelScope/HF `OpenBMB/VoxCPM2`；权重许可: Apache-2.0
+- **Chatterbox Multilingual** — 上游代码: https://github.com/resemble-ai/chatterbox；代码许可: MIT；模型权重来源（`config/models.json`）: ModelScope/HF `ResembleAI/chatterbox`；权重许可: MIT
+
+
+附加模型（MeloTTS 的 BERT 依赖，已列入 `config/models.json`）：
+
+- `bert-base-multilingual-uncased`：ModelScope `AI-ModelScope/bert-base-multilingual-uncased` / HF `google-bert/bert-base-multilingual-uncased`，Apache-2.0。
+- `bert-base-uncased`：ModelScope `AI-ModelScope/bert-base-uncased` / HF `google-bert/bert-base-uncased`，Apache-2.0。
+
+模型权重再分发前请逐一核对上游模型卡中的附加条款（尤其 GPT-SoVITS 训练数据声明、VoxCPM2 模型卡使用限制与 bilibili 模型许可）。本仓库不随 Git 分发任何模型权重。
+
+## 5. 调研中出现但未纳入的候选（仅记录，不引入）
 
 coqui-ai/TTS（MPL-2.0，已停更）、2noise/ChatTTS（AGPL-3.0）、suno-ai/bark（MIT，停更）、myshell-ai/OpenVoice（MIT，克隆转换）、
 fishaudio/fish-speech（NOASSERTION）、nari-labs/dia（英文对话向）、PaddlePaddle/PaddleSpeech、kyutai-labs/moshi、

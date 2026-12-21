@@ -8,39 +8,38 @@
 
 ## 1. 候选总表（按 stars 降序）
 
-| 项目 | Stars | Forks | 主语言 | 许可证 | 最近提交 | 状态 | 结论 |
-|---|---:|---:|---|---|---|---|---|
-| coqui-ai/TTS (XTTS v2) | 46,357 | 6,171 | Python | MPL-2.0 | 2024-08-16 | 停止维护 | 排除（"古代"：公司停摆、两年未更新） |
-| **OpenBMB/VoxCPM (VoxCPM2)** | **44,381** | 5,069 | Python | Apache-2.0 | 2026-11-09 | 活跃 | **收录**（模型 4.96 GB 全量） |
-| 2noise/ChatTTS | 40,076 | 4,244 | Python | AGPL-3.0 | 2026-04-10 | 活跃 | 排除（AGPL-3.0 传染性许可，不适合再分发集成） |
-| suno-ai/bark | 39,419 | 4,655 | Jupyter/Python | MIT | 2024-08-19 | 停更 | 排除（2023 年一代模型，已过时） |
-| myshell-ai/OpenVoice | 38,461 | 4,320 | Python | MIT | 2025-04-19 | 半停更 | 排除（音色克隆/转换而非通用 TTS） |
-| fishaudio/fish-speech | 34,261 | 2,996 | Python | NOASSERTION | 2026-12-07 | 活跃 | 排除（许可证非标准且限制商用，风险高） |
-| **resemble-ai/chatterbox** | **29,067** | 3,924 | Python | MIT | 2026-11-04 | 活跃 | **收录**（多语言 V3，模型 3.21 GB） |
-| **index-tts/index-tts (IndexTTS-2)** | **25,624** | 2,978 | Python | Apache-2.0* | 2026-09-29 | 活跃 | **收录**（模型 5.90 GB + w2v-bert 2.32 GB） |
-| **FunAudioLLM/CosyVoice (CosyVoice2-0.5B)** | **24,830** | 2,864 | Python | Apache-2.0 | 2026-12-11 | 活跃 | **收录**（模型 4.07 GB） |
-| nari-labs/dia | 19,450 | 1,697 | Python | Apache-2.0 | 2025-11-19 | 较旧 | 排除（以英语对话为主，中文支持弱） |
-| KittenML/KittenTTS | 17,315 | 1,098 | Python | Apache-2.0 | 2026-12-14 | 活跃 | 备选（超轻量 8B 级，中文能力有限，未下载） |
-| **k2-fsa/sherpa-onnx** | **16,753** | 2,042 | **C++** | Apache-2.0 | 2026-12-20 | 活跃 | **收录（C++ 推理运行时）**：Kokoro/Piper/Matcha/VITS 等 ONNX 部署事实标准 |
-| SWivid/F5-TTS | 15,790 | 2,322 | Python | MIT | 2026-12-18 | 活跃 | 备选（未下载；流匹配零样本克隆，与已收 8 个功能重叠） |
-| PaddlePaddle/PaddleSpeech | 12,703 | 1,950 | Python | Apache-2.0 | 2026-08-12 | 维护中 | 排除（全家桶训练框架，体量大、依赖重） |
-| kyutai-labs/moshi | 11,731 | 1,089 | Python | Apache-2.0 | 2026-09-09 | 活跃 | 排除（全双工语音对话，不是纯 TTS） |
-| rhasspy/piper | 11,349 | 1,140 | **C++** | MIT | 2025-08-26 | **已归档** | 不选（上游已归档；继任 OHF-Voice/piper1-gpl ★6,701 GPL-3.0） |
-| **SparkAudio/Spark-TTS** | **10,970** | 1,149 | Python | Apache-2.0 | 2025-04-09 | 稳定 | **收录**（Spark-TTS-0.5B，模型 3.95 GB） |
-| **hexgrad/kokoro** | **10,947** | 1,265 | Python/JS | Apache-2.0 | 2025-08-06 | 稳定 | **收录**（Kokoro-82M v1.1，经 sherpa-onnx C++ 运行时，包 0.79 GB） |
-| boson-ai/higgs-audio | 8,425 | 636 | Python | Apache-2.0 | 2026-12-11 | 活跃 | 备选（未下载） |
-| myshell-ai/MeloTTS | 7,749 | 1,081 | Python | MIT | 2024-12-24 | 稳定 | **收录**（中文 checkpoint 208 MB，CPU 即可跑） |
-| OHF-Voice/piper1-gpl | 6,701 | 711 | **C++** | GPL-3.0 | 2026-12-20 | 活跃 | 排除（GPL-3.0，不适合闭源/宽松分发） |
-| canopyai/Orpheus-TTS | 6,438 | 540 | Python | Apache-2.0 | 2025-12-05 | 稳定 | 备选（英语为主，未下载） |
-| neuphonic/neutts | 6,351 | 657 | Python | NOASSERTION | 2026-07-30 | 活跃 | 排除（许可非标准） |
-| **bilibili/GPT-SoVITS (v2)** | **65,133** | 6,909 | Python | MIT | 2026-11-11 | 活跃 | **收录**（少样本克隆事实标准，模型 1.30 GB） |
-| **SesameAILabs/csm** | 14,764 | 1,472 | Python | Apache-2.0 | 2025-05-27 | 稳定 | 备选（未下载） |
-| open-mmlab/Amphion | 10,365 | 859 | Python | MIT | 2026-03-25 | 活跃 | 备选（套件型，未下载） |
-| PABannier/bark.cpp | 871 | 78 | C++ | MIT | 2024-11-16 | 停更 | 排除（人气低、停更） |
-| mmwillet/TTS.cpp | 253 | 34 | C++ | MIT | 2025-10-05 | 低人气 | 排除（仅作 ggml 路线参考） |
-| mudler/magpie-tts.cpp | 18 | 5 | C++ | MIT | 2026-07-24 | 实验 | 排除（星星太少，无实际用户） |
-| mudler/moss-tts.cpp | 18 | 9 | C++ | 未标注 | 2026-07-16 | 实验 | 排除（同上） |
-| eSpeak-NG/espeak-ng | 7,126 | 1,384 | C | GPL-3.0 | 2026-12-20 | 活跃 | 非神经 TTS（音素化器），仅作 sherpa-onnx 内部 G2P 依赖出现 |
+- **coqui-ai/TTS (XTTS v2)** — Stars: 46,357；Forks: 6,171；主语言: Python；许可证: MPL-2.0；最近提交: 2024-08-16；状态: 停止维护；结论: 排除（"古代"：公司停摆、两年未更新）
+- ****OpenBMB/VoxCPM (VoxCPM2)**** — Stars: **44,381**；Forks: 5,069；主语言: Python；许可证: Apache-2.0；最近提交: 2026-11-09；状态: 活跃；结论: **收录**（模型 4.96 GB 全量）
+- **2noise/ChatTTS** — Stars: 40,076；Forks: 4,244；主语言: Python；许可证: AGPL-3.0；最近提交: 2026-04-10；状态: 活跃；结论: 排除（AGPL-3.0 传染性许可，不适合再分发集成）
+- **suno-ai/bark** — Stars: 39,419；Forks: 4,655；主语言: Jupyter/Python；许可证: MIT；最近提交: 2024-08-19；状态: 停更；结论: 排除（2023 年一代模型，已过时）
+- **myshell-ai/OpenVoice** — Stars: 38,461；Forks: 4,320；主语言: Python；许可证: MIT；最近提交: 2025-04-19；状态: 半停更；结论: 排除（音色克隆/转换而非通用 TTS）
+- **fishaudio/fish-speech** — Stars: 34,261；Forks: 2,996；主语言: Python；许可证: NOASSERTION；最近提交: 2026-12-07；状态: 活跃；结论: 排除（许可证非标准且限制商用，风险高）
+- ****resemble-ai/chatterbox**** — Stars: **29,067**；Forks: 3,924；主语言: Python；许可证: MIT；最近提交: 2026-11-04；状态: 活跃；结论: **收录**（多语言 V3，模型 3.21 GB）
+- ****index-tts/index-tts (IndexTTS-2)**** — Stars: **25,624**；Forks: 2,978；主语言: Python；许可证: Apache-2.0*；最近提交: 2026-09-29；状态: 活跃；结论: **收录**（模型 5.90 GB + w2v-bert 2.32 GB）
+- ****FunAudioLLM/CosyVoice (CosyVoice2-0.5B)**** — Stars: **24,830**；Forks: 2,864；主语言: Python；许可证: Apache-2.0；最近提交: 2026-12-11；状态: 活跃；结论: **收录**（模型 4.07 GB）
+- **nari-labs/dia** — Stars: 19,450；Forks: 1,697；主语言: Python；许可证: Apache-2.0；最近提交: 2025-11-19；状态: 较旧；结论: 排除（以英语对话为主，中文支持弱）
+- **KittenML/KittenTTS** — Stars: 17,315；Forks: 1,098；主语言: Python；许可证: Apache-2.0；最近提交: 2026-12-14；状态: 活跃；结论: 备选（超轻量 8B 级，中文能力有限，未下载）
+- ****k2-fsa/sherpa-onnx**** — Stars: **16,753**；Forks: 2,042；主语言: **C++**；许可证: Apache-2.0；最近提交: 2026-12-20；状态: 活跃；结论: **收录（C++ 推理运行时）**：Kokoro/Piper/Matcha/VITS 等 ONNX 部署事实标准
+- **SWivid/F5-TTS** — Stars: 15,790；Forks: 2,322；主语言: Python；许可证: MIT；最近提交: 2026-12-18；状态: 活跃；结论: 备选（未下载；流匹配零样本克隆，与已收 8 个功能重叠）
+- **PaddlePaddle/PaddleSpeech** — Stars: 12,703；Forks: 1,950；主语言: Python；许可证: Apache-2.0；最近提交: 2026-08-12；状态: 维护中；结论: 排除（全家桶训练框架，体量大、依赖重）
+- **kyutai-labs/moshi** — Stars: 11,731；Forks: 1,089；主语言: Python；许可证: Apache-2.0；最近提交: 2026-09-09；状态: 活跃；结论: 排除（全双工语音对话，不是纯 TTS）
+- **rhasspy/piper** — Stars: 11,349；Forks: 1,140；主语言: **C++**；许可证: MIT；最近提交: 2025-08-26；状态: **已归档**；结论: 不选（上游已归档；继任 OHF-Voice/piper1-gpl ★6,701 GPL-3.0）
+- ****SparkAudio/Spark-TTS**** — Stars: **10,970**；Forks: 1,149；主语言: Python；许可证: Apache-2.0；最近提交: 2025-04-09；状态: 稳定；结论: **收录**（Spark-TTS-0.5B，模型 3.95 GB）
+- ****hexgrad/kokoro**** — Stars: **10,947**；Forks: 1,265；主语言: Python/JS；许可证: Apache-2.0；最近提交: 2025-08-06；状态: 稳定；结论: **收录**（Kokoro-82M v1.1，经 sherpa-onnx C++ 运行时，包 0.79 GB）
+- **boson-ai/higgs-audio** — Stars: 8,425；Forks: 636；主语言: Python；许可证: Apache-2.0；最近提交: 2026-12-11；状态: 活跃；结论: 备选（未下载）
+- **myshell-ai/MeloTTS** — Stars: 7,749；Forks: 1,081；主语言: Python；许可证: MIT；最近提交: 2024-12-24；状态: 稳定；结论: **收录**（中文 checkpoint 208 MB，CPU 即可跑）
+- **OHF-Voice/piper1-gpl** — Stars: 6,701；Forks: 711；主语言: **C++**；许可证: GPL-3.0；最近提交: 2026-12-20；状态: 活跃；结论: 排除（GPL-3.0，不适合闭源/宽松分发）
+- **canopyai/Orpheus-TTS** — Stars: 6,438；Forks: 540；主语言: Python；许可证: Apache-2.0；最近提交: 2025-12-05；状态: 稳定；结论: 备选（英语为主，未下载）
+- **neuphonic/neutts** — Stars: 6,351；Forks: 657；主语言: Python；许可证: NOASSERTION；最近提交: 2026-07-30；状态: 活跃；结论: 排除（许可非标准）
+- ****bilibili/GPT-SoVITS (v2)**** — Stars: **65,133**；Forks: 6,909；主语言: Python；许可证: MIT；最近提交: 2026-11-11；状态: 活跃；结论: **收录**（少样本克隆事实标准，模型 1.30 GB）
+- ****SesameAILabs/csm**** — Stars: 14,764；Forks: 1,472；主语言: Python；许可证: Apache-2.0；最近提交: 2025-05-27；状态: 稳定；结论: 备选（未下载）
+- **open-mmlab/Amphion** — Stars: 10,365；Forks: 859；主语言: Python；许可证: MIT；最近提交: 2026-03-25；状态: 活跃；结论: 备选（套件型，未下载）
+- **PABannier/bark.cpp** — Stars: 871；Forks: 78；主语言: C++；许可证: MIT；最近提交: 2024-11-16；状态: 停更；结论: 排除（人气低、停更）
+- **mmwillet/TTS.cpp** — Stars: 253；Forks: 34；主语言: C++；许可证: MIT；最近提交: 2025-10-05；状态: 低人气；结论: 排除（仅作 ggml 路线参考）
+- **mudler/magpie-tts.cpp** — Stars: 18；Forks: 5；主语言: C++；许可证: MIT；最近提交: 2026-07-24；状态: 实验；结论: 排除（星星太少，无实际用户）
+- **mudler/moss-tts.cpp** — Stars: 18；Forks: 9；主语言: C++；许可证: 未标注；最近提交: 2026-07-16；状态: 实验；结论: 排除（同上）
+- **eSpeak-NG/espeak-ng** — Stars: 7,126；Forks: 1,384；主语言: C；许可证: GPL-3.0；最近提交: 2026-12-20；状态: 活跃；结论: 非神经 TTS（音素化器），仅作 sherpa-onnx 内部 G2P 依赖出现
+
 
 \* IndexTTS-2 的 GitHub 许可字段为 NOASSERTION，README 声明 Apache-2.0；引入前需以 README/LICENSE 原文复核。
 
@@ -50,16 +49,15 @@ Piper 原仓已归档、继任为 GPL-3.0；bark.cpp / TTS.cpp / moss-tts.cpp �
 
 ## 2. 最终收录的 8 个现代 TTS 引擎（本地已下载）
 
-| # | 引擎（适配器名） | 上游 | Stars | 许可证 | 本地模型目录 | 体积 | 当前接入状态 |
-|---|---|---|---:|---|---|---|---|---|
-| 1 | **Kokoro-82M v1.1** (`kokoro`) | hexgrad/kokoro × k2-fsa/sherpa-onnx（C++ ONNX） | 10.9k / 16.8k | Apache-2.0 | `models\kokoro\kokoro-multi-lang-v1_1` | 0.79 GB | **已接入**：LingoFuse→Pascal 实测通过，CPU RTF 0.30，24 kHz，103 说话人 |
-| 2 | **MeloTTS 中文** (`melotts`) | myshell-ai/MeloTTS | 7.7k | MIT | `models\melotts-zh` | 0.21 GB | **已接入**：实测通过，CPU RTF 1.76，44.1 kHz |
-| 3 | **CosyVoice2-0.5B** (`cosyvoice2`) | FunAudioLLM/CosyVoice | 24.8k | Apache-2.0 | `models\cosyvoice2` | 4.07 GB | 模型齐全，Python 依赖环境待建 |
-| 4 | **GPT-SoVITS v2** (`gpt-sovits`) | bilibili/GPT-SoVITS | 65.1k | MIT | `models\gpt-sovits` | 1.30 GB | 模型齐全，依赖环境待建 |
-| 5 | **IndexTTS-2** (`indextts2`) | index-tts/index-tts | 25.6k | Apache-2.0* | `models\indextts2` + `w2v-bert-2.0` | 5.90 + 2.32 GB | 模型齐全，仓库重新克隆中，依赖环境待建 |
-| 6 | **Spark-TTS-0.5B** (`spark-tts`) | SparkAudio/Spark-TTS | 11.0k | Apache-2.0 | `models\spark-tts` | 3.95 GB | 模型齐全（tokenizer_config 已补齐），依赖环境待建 |
-| 7 | **VoxCPM2** (`voxcpm2`) | OpenBMB/VoxCPM | 44.4k | Apache-2.0 | `models\voxcpm2` | 4.96 GB | 模型断点续传完成，依赖环境待建 |
-| 8 | **Chatterbox Multilingual** (`chatterbox`) | resemble-ai/chatterbox | 29.1k | MIT | `models\chatterbox` | 3.21 GB | 模型齐全，`pip install chatterbox-tts` 环境待建 |
+- **1** — 引擎（适配器名）: **Kokoro-82M v1.1** (`kokoro`)；上游: hexgrad/kokoro × k2-fsa/sherpa-onnx（C++ ONNX）；Stars: 10.9k / 16.8k；许可证: Apache-2.0；本地模型目录: `models\kokoro\kokoro-multi-lang-v1_1`；体积: 0.79 GB；当前接入状态: **已接入**：LingoFuse→Pascal 实测通过，CPU RTF 0.30，24 kHz，103 说话人
+- **2** — 引擎（适配器名）: **MeloTTS 中文** (`melotts`)；上游: myshell-ai/MeloTTS；Stars: 7.7k；许可证: MIT；本地模型目录: `models\melotts-zh`；体积: 0.21 GB；当前接入状态: **已接入**：实测通过，CPU RTF 1.76，44.1 kHz
+- **3** — 引擎（适配器名）: **CosyVoice2-0.5B** (`cosyvoice2`)；上游: FunAudioLLM/CosyVoice；Stars: 24.8k；许可证: Apache-2.0；本地模型目录: `models\cosyvoice2`；体积: 4.07 GB；当前接入状态: 模型齐全，Python 依赖环境待建
+- **4** — 引擎（适配器名）: **GPT-SoVITS v2** (`gpt-sovits`)；上游: bilibili/GPT-SoVITS；Stars: 65.1k；许可证: MIT；本地模型目录: `models\gpt-sovits`；体积: 1.30 GB；当前接入状态: 模型齐全，依赖环境待建
+- **5** — 引擎（适配器名）: **IndexTTS-2** (`indextts2`)；上游: index-tts/index-tts；Stars: 25.6k；许可证: Apache-2.0*；本地模型目录: `models\indextts2` + `w2v-bert-2.0`；体积: 5.90 + 2.32 GB；当前接入状态: 模型齐全，仓库重新克隆中，依赖环境待建
+- **6** — 引擎（适配器名）: **Spark-TTS-0.5B** (`spark-tts`)；上游: SparkAudio/Spark-TTS；Stars: 11.0k；许可证: Apache-2.0；本地模型目录: `models\spark-tts`；体积: 3.95 GB；当前接入状态: 模型齐全（tokenizer_config 已补齐），依赖环境待建
+- **7** — 引擎（适配器名）: **VoxCPM2** (`voxcpm2`)；上游: OpenBMB/VoxCPM；Stars: 44.4k；许可证: Apache-2.0；本地模型目录: `models\voxcpm2`；体积: 4.96 GB；当前接入状态: 模型断点续传完成，依赖环境待建
+- **8** — 引擎（适配器名）: **Chatterbox Multilingual** (`chatterbox`)；上游: resemble-ai/chatterbox；Stars: 29.1k；许可证: MIT；本地模型目录: `models\chatterbox`；体积: 3.21 GB；当前接入状态: 模型齐全，`pip install chatterbox-tts` 环境待建
+
 
 附加公共文本编码器目录（不是 TTS 本体）：`bert-base-uncased`、`bert-base-multilingual-uncased`（MeloTTS 英文用）、
 `kokoro-zh-pth`（Kokoro v1.1-zh PyTorch 版备选）、`w2v-bert-2.0`（IndexTTS-2 声纹/语义编码器）。
