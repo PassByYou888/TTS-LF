@@ -47,6 +47,8 @@ TTS-LF\
 ├─ src\ttslf\
 │  ├─ config.py / proto.py / engine.py / lfbridge.py
 │  └─ workers\worker_main.py + kokoro_sherpa.py + melotts.py（含离线 BERT 重映射）
+├─ engines\                     6 个上游 TTS 引擎源码副本（chatterbox / CosyVoice / GPT-SoVITS /
+│                               MeloTTS / Spark-TTS / VoxCPM；固定提交，来自 zAI_Build 验证副本）
 ├─ vendor\lingofuse\            LingoFuse Python 绑定（已入库，MIT；原生 DLL 不入库）
 ├─ deploy\                      LingoFuse64.dll / z_ipc_64.dll / mimalloc*.dll（不入库，用脚本复制）
 ├─ patches\melotts\0001-lazy-language-imports.patch   MeloTTS 懒加载补丁（无本机路径）
@@ -59,6 +61,7 @@ TTS-LF\
 ├─ tests\lf_client_smoke.py     纯 Python LingoFuse 客户端冒烟脚本
 ├─ docs\                        BUILD_AND_RUN.md / MODEL_DEPLOYMENT.md / API.md / TTS开源项目调研与选型.md
 ├─ source-data\                 实测证据：demo 结果与日志、Delphi 编译日志
+├─ LICENSES\                    第三方源码许可证原文（引擎各自 LICENSE）
 ├─ PLATFORM_COMPATIBILITY.md    平台、编译器与兼容性统一规范（L1–L4）
 ├─ THIRD_PARTY_NOTICES.md       第三方许可与归属
 └─ LICENSE                      Apache-2.0
@@ -72,7 +75,7 @@ TTS-LF\
 # 1) 取 LingoFuse 运行时 DLL（或从 LingoFuse 发行包/本地构建复制到 deploy\）
 powershell -ExecutionPolicy Bypass -File scripts\fetch_runtime.ps1 -Source <含 4 个 DLL 的目录>
 
-# 2) 准备模型（先校验，再补缺；默认走 ModelScope 上游，支持 .part 断点续传与 SHA256）
+# 2) 准备模型（先校验，再补缺；默认走自有 ModelScope 仓库 PassByYou888/tts-lf-models，支持 .part 断点续传与 SHA256）
 python download_models.py --check
 python download_models.py
 
@@ -165,7 +168,7 @@ end;
 - **Pascal 自检**：`_1500_TTS_CLI.exe --auto`（22:53）→ 11/11 PASS，exit 0，53.1 s；Kokoro 4.81 s @24 kHz synth 1.33 s RTF 0.28；MeloTTS 5.69 s @44.1 kHz synth 10.35 s RTF 1.82
 - **MeloTTS GPU 对照**：同样文本 P40 上 10.1 s（RTF 3.12）反而比 CPU 慢，因此默认 `device="cpu"`
 - **Delphi 编译兼容**：Studio 37.0 `dcc32` / `dcc64` 编译 5 个 TTS 单元 exit 0（L2，仅编译）
-- **模型下载/校验**：本地 `download_models.py --check` 11/11 组模型完整；`melotts-zh` 在 ModelScope 与 hf-mirror 两条来源下载 + SHA256 复核通过
+- **模型下载/校验**：本地 `download_models.py --check` 11/11 组模型完整；模型已上传自有 ModelScope 仓库 `PassByYou888/tts-lf-models`（514 个文件、32,814,147,198 B），`melotts-zh` 与 `kokoro` 从自有仓库实拉 + SHA256 复核通过；上游 `upstream` 与 `hf` 源保留为切换开关
 
 
 ## 8. 已知限制 / 后续（开源前待办）
@@ -173,7 +176,7 @@ end;
 1. 其余 6 个引擎的适配器尚未编写，`enabled=false`；模型文件已列入 `config/models.json` 并校验齐全，`tts.list_engines` 会如实给出 `disabled` / 模型与 Python 的检测状态。
 2. 命令行 Demo 为主；**LCL 可视化自检台与截图尚未制作**（参考 `Q:\CTranslate2Pascal_Demo` 的 `_1499_CTranslate2_LCL`）。
 3. 长文本未分句切分（`max_text_chars=2000` 内整段送入引擎）；参考音频克隆（CosyVoice2 / GPT-SoVITS / IndexTTS-2 的 zero-shot）将在对应适配器加入 `reference_audio/ref_text` 参数。
-4. 模型权重只在本地（`D:\TTS_Lab\models`），**尚未上传到 ModelScope `PassByYou888/*`**；下载脚本当前直接从 ModelScope / HF 上游拉取（已验证）。
+4. 模型已上传到自有 ModelScope 仓库 `PassByYou888/tts-lf-models`（revision `master`，公开；510 个模型文件 + 模型卡/清单/校验文件），下载脚本默认从该仓库拉取，可用 `--source upstream` 或 `--source hf` 切回上游。
 5. **远端仓库尚未创建/推送**（本地分支 `main` 已有提交；按 Z-KB Gitee 流程在 AIBASE1 建仓并推送，尚未执行）。提交目标按知识库流程为 Gitee `passbyyou888/TTS-LF`，最终以用户确认为准。
 6. 仅 Windows x64 验证；Linux / macOS / 其它编译器未实测，详见 [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md)。
 

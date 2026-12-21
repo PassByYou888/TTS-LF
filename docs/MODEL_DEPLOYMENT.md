@@ -6,7 +6,8 @@ TTS-LF 的模型权重**不入 Git 仓库**。仓库只保存 `config\models.jso
 
 - 数据根目录 `<TTS_LAB_ROOT>` 默认取 `config\service.json` 的 `data_root`（作者机器为 `D:/TTS_Lab`），可用环境变量 `TTS_LAB_ROOT` 覆盖。
 - 每个模型放到 `<TTS_LAB_ROOT>/models/<name>`，与 `config\service.json` 中 `${TTS_LAB_ROOT}/models/...` 对应。
-- `config\models.json` 中每个文件记录 `path`、`size`、`sha256`（以作者机器从 ModelScope 上游下载并实测的副本为基准）；`kokoro` 是 sherpa-onnx GitHub Release 的 `tar.bz2` 发行包，记录整包 SHA256 与解压后关键文件/目录。
+- `config\models.json` 中每个文件记录 `path`、`size`、`sha256`（以作者机器从 ModelScope 上游下载并实测的副本为基准）；`kokoro` 记录解压后全部 377 个文件的路径/大小/SHA256（自有 ModelScope 仓库直接提供解压目录），上游来源仍可用 sherpa-onnx GitHub Release 的 `tar.bz2` 发行包。
+- 来源：默认 `modelscope` = 自有 ModelScope 仓库 `PassByYou888/tts-lf-models`（revision `master`，公开）；`upstream` = 各模型原始 ModelScope 上游仓库；`hf` = hf-mirror.com 镜像。`config\models.json` 的 `sources.modelscope.prefix` 记录每个模型在该自有仓库中的子目录。
 
 ## 2. 模型清单（11 组，约 26.6 GiB）
 
@@ -39,12 +40,13 @@ python scripts\download_models.py --check
 # 离线检查 + SHA256
 python scripts\download_models.py --check --hash
 
-# 下载全部缺失/损坏文件（默认 ModelScope 上游，.part 断点续传，逐文件 SHA256）
+# 下载全部缺失/损坏文件（默认自有 ModelScope 仓库 PassByYou888/tts-lf-models，.part 断点续传，逐文件 SHA256）
 python scripts\download_models.py
 
 # 只处理指定模型
 python scripts\download_models.py --model melotts-zh
-python scripts\download_models.py --model kokoro,chatterbox --source hf
+python scripts\download_models.py --model kokoro,chatterbox --source upstream
+python scripts\download_models.py --model kokoro --source hf
 
 # 数据根目录不在默认位置时
 set TTS_LAB_ROOT=E:\TTS_Lab
@@ -53,13 +55,14 @@ python scripts\download_models.py --check
 
 - 根目录包装脚本 `download_models.py` 与 `scripts\download_models.py` 等价。
 - 下载器仅依赖 Python 标准库（实测 Python 3.14.7），支持 HTTP Range 续传 `.part` 文件、失败重试、下载后 SHA256 校验。
-- `--source hf` 走 `hf-mirror.com`。个别小元数据文件（如 `tokenizer_config.json`）在 HF 与 ModelScope 的排版不同（内容语义一致），下载器对其哈希不一致只警告并保留；权重等大文件哈希不一致会删除并报错。
+- `--source` 默认 `modelscope`（自有仓库 `PassByYou888/tts-lf-models`）；`--source upstream` 走各模型原始 ModelScope 上游仓库；`--source hf` 走 `hf-mirror.com`（也可用环境变量 `TTS_MODEL_SOURCE` 设置）。个别小元数据文件（如 `tokenizer_config.json`）在 HF 与 ModelScope 的排版不同（内容语义一致），下载器对其哈希不一致只警告并保留；权重等大文件哈希不一致会删除并报错。
 - 首次下载后建议执行一次 `--check --hash` 并保存结果作为本机校验基线。
 
 作者机器实测记录（2026-12-21）：
 
 - 本地全量 `--check`：11/11 组模型完整，缺失 0，异常 0；清单内每个文件的 SHA256 均已由构建脚本计算并写入 `config\models.json`。
-- 临时目录实测 `melotts-zh`：ModelScope 下载 198.1 MB（约 24 MB/s）+ SHA256 通过；hf-mirror 下载路径同样通过；随后 `--check --hash` 通过。
+- 临时目录实测：自有仓库 `PassByYou888/tts-lf-models` 下载 `melotts-zh`（198.1 MB，约 23 MB/s）+ SHA256 通过；`kokoro`（377 个文件，406.8 MB，214.3 s）+ `--check` 通过；上游 ModelScope 与 hf-mirror 路径同样通过；本地全量 `--check` 11/11 通过。
+- ModelScope 仓库核验（API）：远端 514 个文件（510 个模型文件 + `README.md`、`SHA256SUMS.txt`、`manifest.json`、`.gitattributes`），共 32,814,147,198 B；与本地清单比对缺失 0、多余 0、大小异常 0，510 个文件 SHA256 全部一致。
 
 ## 4. 与运行时配置的对应关系
 
@@ -82,6 +85,11 @@ MeloTTS worker 的 BERT 重映射规则（`src\ttslf\workers\melotts.py` 的 `_i
 
 其余 6 个引擎在 `service.json` 中 `enabled=false`，其 `python` 指向尚未创建的虚拟环境（`envs\cosyvoice`、`envs\gptsovits`、`envs\indextts`、`envs\sparktts`、`envs\voxcpm`、`envs\chatterbox`），适配器也尚未实现；`tts.list_engines` 会如实报告 `disabled`。
 
-## 5. 关于 ModelScope 自建镜像（后续）
+## 5. 自有 ModelScope 模型仓库
 
-截至本文件整理时，模型仅保存在作者机器 `D:\TTS_Lab\models`，**尚未上传**到 ModelScope `PassByYou888/*`。当前下载脚本直接从各上游仓库拉取（已验证可用）。如果后续要在 ModelScope 建立自有镜像仓库，只需在 `config\models.json` 中为相应模型补充 `sources.own`（或调整 `sources.modelscope.repo` 指向自有仓库）并更新文件哈希；下载脚本与配置结构无需改动。
+- 仓库：`PassByYou888/tts-lf-models`（公开，revision `master`，模型类型；中文展示名「TTS-LF 多引擎文本转语音模型合集」）。
+- 地址：<https://www.modelscope.cn/models/PassByYou888/tts-lf-models>
+- 内容：11 组模型的完整目录（510 个模型文件，约 30.56 GiB）+ 根 `README.md` 模型卡、`SHA256SUMS.txt`、`manifest.json`、`.gitattributes`；`kokoro` 位于 `kokoro/kokoro-multi-lang-v1_1/`，其余模型位于与本地 `models\<name>` 同名的目录。
+- 许可：各模型权重遵循原始发布方许可；`spark-tts` 仅非商业（CC-BY-NC-SA-4.0），`indextts2` 权重为《bilibili 模型使用许可协议》，详见模型卡与 `THIRD_PARTY_NOTICES.md`。
+- 下载：`download_models.py` 默认 `--source modelscope` 即从该仓库按 `config\models.json` 拉取并逐文件校验 SHA256；也可直接 `modelscope download --model PassByYou888/tts-lf-models --local_dir ./models`。
+- 模型上传与核验记录见知识库 `X:\Z-KB\WorkLog\20261221_TTS-LF_zAI_Build_Pipeline.md`。
