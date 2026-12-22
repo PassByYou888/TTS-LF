@@ -14,6 +14,8 @@ TTS-LF 把多个开源 TTS 引擎统一成一个 **LingoFuse 服务节点**（Ap
 调用方只发「文本 + 引擎 + 音色 + 速度」，拿到「WAV 路径 + 采样率 + 时长 + 耗时」。任意语言的 LingoFuse 绑定
 （Pascal / Python / C# / ... / HTTP Bridge）都可直接调用，不必关心各引擎的 Python 依赖、模型路径与加载细节。
 
+---
+
 ## 1. 架构
 
 ```mermaid
@@ -63,6 +65,8 @@ flowchart TD
 - `LICENSE` — Apache-2.0
 ```
 
+---
+
 ## 3. 快速开始
 
 完整步骤（环境、依赖库版本、引擎源码准备、模型下载、FPC / Delphi 编译、运行指南、常见问题）见 [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md)。
@@ -98,6 +102,8 @@ MeloTTS 合成 → 未知引擎错误码 → 空文本错误码 → 两个 worke
 证据见 `source-data\demo\_1500_TTS_CLI_result.json` 与 `_1500_TTS_CLI_run.log`。
 当前 Demo 是命令行程序，**尚无图形自检台与截图**（见 §8）。
 
+---
+
 ## 4. LingoFuse API（App `TTS`，默认端点 `ipc:tts`）
 
 - **`tts.info`** — 请求 data（JSON）: `{}`；返回 data（JSON）: `service, version, protocol, app, default_engine, engines_total, engines_ready[], uptime_s, synth_count, fail_count, out_dir, clients, endpoint`
@@ -115,6 +121,8 @@ MeloTTS 合成 → 未知引擎错误码 → 空文本错误码 → 两个 worke
 
 引擎别名/默认值：`engine` 可省略或 `auto` → `default_engine`（`kokoro`）；`voice` 省略 → 该引擎 `default_voice`；
 `speed` 钳制在 0.5–2.0；`tts.synthesize` 首次调用某个引擎时会冷启动其 worker（加载模型，需等待，Pascal 客户端默认超时 300 s）。
+
+---
 
 ## 5. 引擎注册表（`config\service.json`）
 
@@ -156,6 +164,8 @@ TTS-LF 在 ModelScope 上采用「每个 TTS 模型/引擎一个独立公开仓�
 - 旧合集仓 `PassByYou888/tts-lf-models`（514 个文件、约 30.56 GiB）保留作为单仓备份/对照，不再作为下载默认来源。
 - 扩展模型已下载到本地暂存（`<models>\extra`）并上传到独立 ModelScope 仓库，模型卡写明了上游、目录、许可证与「未接入 TTS-LF 推理适配器、未做 GPU 实测」状态；其中 CosyVoice3/OpenAudio/Fish Speech/F5-TTS/ChatTTS 多为非商业许可，商用前需核对各模型卡。
 
+---
+
 ## 6. Pascal 接口（`clients\pascal\`，副本在 `<tts-workspace>\`）
 
 ```pascal
@@ -179,6 +189,8 @@ end;
   `fpc -Mdelphi -Fu"<repo>\clients\pascal" -Fu"<LingoFuse>\pascal" -FU".\Temp\dcu" -o".\Binary\tts_demo_cli.exe" clients\pascal\demo\tts_demo_cli.lpr`
 - Delphi 编译兼容：RAD Studio 37.0 `dcc32`/`dcc64` 编译 `clients\pascal\demo\TTSDelphiCompileTest.dpr` 均 exit 0（L2 仅编译，不提供 Delphi 运行 demo），证据见 `source-data\delphi_compile\`。完整命令与注意点见 [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) §7.2。
 
+---
+
 ## 7. 实测记录（GPU 环境（CUDA），Windows 11 x64 + GPU 环境（CUDA），2026-12-21）
 
 - **硬件 / 环境**：GPU 环境（CUDA，CUDA 12.6 可用）；Python 3.14.7 服务端；envs\sherpa（3.11.18 + sherpa-onnx 2.0.4）；envs\torchbase（3.11.18 + torch 2.6.0+cu124 + transformers 4.27.4）
@@ -189,6 +201,7 @@ end;
 - **Delphi 编译兼容**：Studio 37.0 `dcc32` / `dcc64` 编译 5 个 TTS 单元 exit 0（L2，仅编译）
 - **模型下载/校验**：本地 `download_models.py --check` 11/11 组模型完整；模型已按引擎拆分上传到 8 个自有 ModelScope 仓库 + 7 个扩展 TTS 模型独立仓（另保留旧合集仓 `PassByYou888/tts-lf-models`）；`config/models.json` 已切到独立仓，逐文件远端路径与大小核对 11/11 通过；`melotts-zh` 与 `kokoro` 早先已从自有仓库实拉 + SHA256 复核通过；上游 `upstream` 与 `hf` 源保留为切换开关
 
+---
 
 ## 8. 已知限制 / 后续（开源前待办）
 
@@ -199,10 +212,18 @@ end;
 5. **GitHub 仓库已公开**：<https://github.com/PassByYou888/TTS-LF>（公开仓库，默认分支 `main`，16 个逻辑分组提交，964 个受控文件，Apache-2.0；2026-12-22 00:03 由 CPU 环境 SSH 推送并复核）。后续更新按 Z-KB《GitHub 更新代码标准流程》推进。
 6. 仅 Windows x64 验证；Linux / macOS / 其它编译器未实测，详见 [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md)。
 
+---
+
 ## 9. 许可与归属
 
 本仓库自有代码采用 Apache-2.0（`LICENSE`）。LingoFuse Python 绑定以 MIT 许可内置于 `vendor\lingofuse`（来自 `<lingofuse-root>\py\lingofuse`，未修改）；LingoFuse 原生 DLL 不随仓库分发。
 各 TTS 引擎与模型权重不入库，遵循各自上游许可（Apache-2.0 / MIT / CC-BY-NC-SA-4.0 / bilibili 模型使用许可等），详见 `THIRD_PARTY_NOTICES.md`、`docs\MODEL_DEPLOYMENT.md` 与 `config\models.json`。
+
+---
+
+## 项目依赖关系
+
+- 本仓库为独立项目，未声明对其他同系列仓库的强制依赖；构建与运行所需的工具链、第三方组件与模型等条件见上文对应章节。
 
 ---
 
@@ -213,6 +234,8 @@ end;
 - 音频编解码与语音体系（S16）
 - 跨语言 RPC 与分布式体系（S07）
 - AI 体系（S17）
+
+---
 
 ## 代码量统计
 
@@ -235,3 +258,9 @@ end;
 - DeepSeek（deepseek-v4-pro 白天价）：约 ¥682（$96.00）
 - Claude（Claude Sonnet 5.5/5.6）：约 ¥1,466（$207）
 - GPT（GPT-6.2 Sol）：约 ¥1,466（$207）
+
+---
+
+## 关于作者
+
+**老张（QQ: 600585）** — 独立开发者（PassByYou888），长期维护 Z 系开源项目。项目与反馈：<https://github.com/PassByYou888>。
