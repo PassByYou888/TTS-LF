@@ -1,17 +1,17 @@
 [INFO] Successfully loaded from system PATH: LingoFuse64.dll
-LF_PrepareClient: KeepAlive("ipc:tts",0,"LingoFuse@Tag=1")
+LF_PrepareClient: KeepAlive("ipc:tts_lf",0,"LingoFuse@Tag=1")
 Main Thread Begin, LingoFuse-v5.05 C4-v4.02,Net-v5.02,IOCP-v2.00,IPC-v1.05,Core-v18.1
-Connection ipc:tts:0 Succeeded
-ipc:tts:0 Disconnected
-Connection ipc:tts:0 Succeeded
-Ready Network: "ipc:tts"
-info ok=True engine_ready=['kokoro', 'melotts', 'chatterbox'] 2.48s
-engines: [('chatterbox', 'ready'), ('cosyvoice2', 'stopped'), ('gpt-sovits', 'stopped'), ('kokoro', 'ready'), ('melotts', 'ready'), ('spark-tts', 'stopped'), ('voxcpm2', 'stopped'), ('indextts2', 'disabled')]
+Connection ipc:tts_lf:0 Succeeded
+ipc:tts_lf:0 Disconnected
+Connection ipc:tts_lf:0 Succeeded
+Ready Network: "ipc:tts_lf"
+info ok=True engine_ready=[] 2.55s
+engines: [('chatterbox', 'stopped'), ('cosyvoice2', 'stopped'), ('gpt-sovits', 'stopped'), ('indextts2', 'stopped'), ('kokoro', 'stopped'), ('melotts', 'stopped'), ('spark-tts', 'stopped'), ('voxcpm2', 'stopped')]
 voices(voxcpm2): count=1 default=default
-{"ok": true, "v": 1, "api": "tts.synthesize", "data": {"sample_rate": 48000, "duration_s": 5.28, "channels": 1, "synth_s": 41.384, "rtf": 7.838, "audio_path": "out/tts_voxcpm2_20261222_030300_004.wav", "file_bytes": 506924, "engine": "voxcpm2", "voice": "default", "speed": 1.0, "text_chars": 31, "wall_ms": 112189.9}, "meta": {"elapsed_ms": 112205.047, "uid": "cefbe2250df9fac5aba51f2ee26dc51bee52c081881c5a579f245853dd6925ff", "ts": 1797879892, "api": "tts.synthesize"}}
+{"ok": true, "v": 1, "api": "tts.synthesize", "data": {"sample_rate": 48000, "duration_s": 4.96, "channels": 1, "synth_s": 45.584, "rtf": 9.19, "audio_path": "<tts-workspace>/out/tts_voxcpm2_20261223_002509_001.wav", "file_bytes": 476204, "engine": "voxcpm2", "voice": "default", "speed": 1.0, "text_chars": 31, "wall_ms": 115608.3}, "meta": {"elapsed_ms": 115623.015, "uid": "ce521be726e60126e51a21c07cd074e262a30662322750e521dbbda42748d80b", "ts": 1797956824, "api": "tts.synthesize"}}
 SMOKE PASS
 [C4] Performing full cleanup: stopping loop and shutting down library
-ipc:tts:0 Disconnected
+ipc:tts_lf:0 Disconnected
 hint: Data handle pool "4" handles automatically freed.
 hint: automatically free handles api "tts.bye" parameter.
 hint: automatically free handles result for app:TTS api:tts.bye
