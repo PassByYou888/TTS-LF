@@ -90,21 +90,31 @@ def fmt_size(n):
     return "%d B" % n
 
 
-def select_models(manifest, names):
-    models = manifest.get("models") or []
+def manifest_groups(manifest):
+    runtime = list(manifest.get("models") or [])
+    optional = list(manifest.get("optional_models") or [])
+    return runtime, optional
+
+
+def select_models(manifest, names, include_optional=False):
+    runtime, optional = manifest_groups(manifest)
     if not names:
-        return models
+        return runtime + optional if include_optional else runtime
     wanted = []
     for item in names:
         for part in str(item).split(","):
             part = part.strip().lower()
             if part and part not in wanted:
                 wanted.append(part)
-    known = {m["name"].lower(): m for m in models}
+    all_models = runtime + optional
+    known = {m["name"].lower(): m for m in all_models}
     picked = []
     for w in wanted:
         if w not in known:
-            raise SystemExit("Unknown model %r. Available: %s" % (w, ", ".join(m["name"] for m in models)))
+            available = ", ".join(m["name"] for m in runtime)
+            if optional:
+                available += "; optional: " + ", ".join(m["name"] for m in optional)
+            raise SystemExit("Unknown model %r. Available: %s" % (w, available))
         picked.append(known[w])
     return picked
 
@@ -406,7 +416,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="TTS-LF model downloader and verifier (Python standard library only)")
     parser.add_argument("--check", action="store_true", help="Verify local model files only; do not download")
     parser.add_argument("--hash", action="store_true", help="Also verify SHA-256 during check/download (slower)")
-    parser.add_argument("--model", action="append", default=[], help="Process only selected model names; repeat or comma-separate")
+    parser.add_argument("--model", action="append", default=[], help="Process only selected model names; repeat or comma-separate; optional_models names are accepted")
+    parser.add_argument("--include-optional", action="store_true", help="Also process all groups in optional_models (default: runtime models only)")
     parser.add_argument("--dest", default=None, help="Data root (default: TTS_LAB_ROOT or data_root in service.json)")
     parser.add_argument("--source", choices=["modelscope", "upstream", "hf"], default=None,
                         help="File source: modelscope=self-hosted repositories (default), upstream=ModelScope upstream, hf=hf-mirror; TTS_MODEL_SOURCE environment variable is also supported")
@@ -417,7 +428,7 @@ def main(argv=None):
 
     manifest = load_json(args.manifest)
     sources = manifest.get("sources") or {}
-    models = select_models(manifest, args.model)
+    models = select_models(manifest, args.model, include_optional=args.include_optional)
     target_root = os.path.abspath(args.dest) if args.dest else data_root_from_config()
 
     if args.dest and not args.check:

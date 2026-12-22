@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "TTS-LF model manifest: destinations are relative to TTS_LAB_ROOT (usually models/<name>; g2pw-model targets repos/GPT-SoVITS/GPT_SoVITS/text/G2PWModel), with self-hosted per-engine ModelScope repositories by default, upstream ModelScope and hf-mirror fallbacks, plus byte size and SHA-256 for every runtime file. Model weights are not stored in Git; download them with scripts/download_all_tts_models.py or scripts/download_models.py.",
+  "description": "TTS-LF model manifest: destinations are relative to TTS_LAB_ROOT (usually models/<name>; g2pw-model targets repos/GPT-SoVITS/GPT_SoVITS/text/G2PWModel), with self-hosted per-engine ModelScope repositories by default, upstream ModelScope and hf-mirror fallbacks, plus byte size and SHA-256 for every file. The \"models\" list is the default runtime model set; \"optional_models\" lists selectable variant weights that are not downloaded unless requested by name or with --include-optional. Model weights are not stored in Git; download them with scripts/download_all_tts_models.py or scripts/download_models.py.",
   "default_source": "modelscope",
   "sources": {
     "modelscope": {
@@ -2346,7 +2346,7 @@
       "name": "indextts2",
       "title": "IndexTTS-2（bilibili index-tts）",
       "license": "Apache-2.0 (code) / Bilibili Model License (weights)",
-      "license_note": "Weights are subject to the separate Bilibili Model License; organizations above the stated MAU/annual-revenue threshold need a commercial license; see upstream LICENSE_ZH.txt",
+      "license_note": "Weights are subject to the separate Bilibili Model License; organizations above the stated MAU/annual-revenue threshold need a commercial license; see upstream LICENSE_ZH.txt. hf_cache auxiliary terms: MaskGCT semantic_codec_model.safetensors is CC-BY-NC-4.0 (non-commercial only); CAMPPlus is Apache-2.0; BigVGAN is MIT.",
       "used_by": [
         "indextts2"
       ],
@@ -2392,6 +2392,26 @@
           "path": "gpt.pth",
           "size": 3484663079,
           "sha256": "baaaeb8b56328da81731dc540a85a7dee32eca9da28f174b05757cb651c602a4"
+        },
+        {
+          "path": "hf_cache/bigvgan/bigvgan_generator.pt",
+          "size": 449228171,
+          "sha256": "e95ba25972d3de0628d99cd156e9315a9c018899bf739988959ebe3544080ced"
+        },
+        {
+          "path": "hf_cache/bigvgan/config.json",
+          "size": 1405,
+          "sha256": "88a1f47acf747db0b21e97a389d838566147f7a5464583ff5c8d819d870f03ee"
+        },
+        {
+          "path": "hf_cache/campplus_cn_common.bin",
+          "size": 28036335,
+          "sha256": "3388cf5fd3493c9ac9c69851d8e7a8badcfb4f3dc631020c4961371646d5ada8"
+        },
+        {
+          "path": "hf_cache/semantic_codec_model.safetensors",
+          "size": 177183712,
+          "sha256": "ec947271175d8cad75ec37e83aa487e27c97a0f72a303393772da5ffa84bddf2"
         },
         {
           "path": "qwen0.6bemo4-merge/Modelfile",
@@ -2734,6 +2754,519 @@
           "path": "preprocessor_config.json",
           "size": 275,
           "sha256": "8e6281aad64f97e40534135a59dcc5d33571efae376f2a25adf5551951897ab4"
+        }
+      ]
+    }
+  ],
+  "optional_models": [
+    {
+      "name": "melotts-korean",
+      "title": "MeloTTS Korean model (myshell-ai)",
+      "license": "MIT",
+      "license_note": "",
+      "used_by": [
+        "melotts"
+      ],
+      "runtime_required": false,
+      "dest": "models/melotts-korean",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-melotts",
+          "revision": "master",
+          "prefix": "melotts-korean"
+        },
+        "hf": {
+          "repo": "myshell-ai/MeloTTS-Korean",
+          "revision": "main"
+        },
+        "upstream": {
+          "repo": "myshell-ai/MeloTTS-Korean",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "checkpoint.pth",
+          "size": 207860748,
+          "sha256": "48e3ff3fd0b5348e095f0468e60ae727507564100f58142ef3a922ead6e0a4d0"
+        },
+        {
+          "path": "config.json",
+          "size": 3405,
+          "sha256": "74543376976dfadde45ba34336fa79c7e95509f43a7c2e701b22c0f71fd7695c"
+        }
+      ]
+    },
+    {
+      "name": "voxcpm-0.5b",
+      "title": "VoxCPM-0.5B (OpenBMB)",
+      "license": "Apache-2.0",
+      "license_note": "",
+      "used_by": [
+        "voxcpm2"
+      ],
+      "runtime_required": false,
+      "dest": "models/voxcpm-0.5b",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-voxcpm2",
+          "revision": "master",
+          "prefix": "voxcpm-0.5b"
+        },
+        "hf": {
+          "repo": "OpenBMB/VoxCPM-0.5B",
+          "revision": "main"
+        },
+        "upstream": {
+          "repo": "OpenBMB/VoxCPM-0.5B",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "audiovae.pth",
+          "size": 301494192,
+          "sha256": "5b93f34c771281679b0ff93be3d1c1681eb1f301c3892e701db8f10a725b20a9"
+        },
+        {
+          "path": "config.json",
+          "size": 2602,
+          "sha256": "3e4c4501e1b712e18f302b69944c6b82cf374098ad0e1a991506e55416dbc947"
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 1304698606,
+          "sha256": "62cee3da3fa803a7eb7a8fa47318ab9a6d88abe17b9d51062852f6ac86b52e3a"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 1632,
+          "sha256": "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 3676778,
+          "sha256": "63443666e076f48a575030d4861e5bdbf64b71632b48e75d4e867c46dd980aa5"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 4952,
+          "sha256": "466575c55f0cf49530666c2e46ed14f26237dbd227ba7f4bb3bbec93df90edfc"
+        }
+      ]
+    },
+    {
+      "name": "indextts-1.5",
+      "title": "IndexTTS-1.5 (bilibili index-tts)",
+      "license": "Apache-2.0",
+      "license_note": "IndexTTS-1.5 upstream model repository is Apache-2.0; verify the upstream model card before redistribution",
+      "used_by": [
+        "indextts2"
+      ],
+      "runtime_required": false,
+      "dest": "models/indextts-1.5",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-indextts2",
+          "revision": "master",
+          "prefix": "indextts-1.5"
+        },
+        "hf": {
+          "repo": "IndexTeam/IndexTTS-1.5",
+          "revision": "main"
+        },
+        "upstream": {
+          "repo": "IndexTeam/IndexTTS-1.5",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "bigvgan_discriminator.pth",
+          "size": 1651507545,
+          "sha256": "46e1f6277f7239363d2393f2f9fe36902cf8995e4acc0ba67ed25a025dbd02f0"
+        },
+        {
+          "path": "bigvgan_generator.pth",
+          "size": 536176992,
+          "sha256": "a2458834d8277e76eb8614c9751b5e8eaa0474eab706f0ecfafcb600023133ed"
+        },
+        {
+          "path": "bpe.model",
+          "size": 475997,
+          "sha256": "b2a5ce8090d32da3642cc4f81fdc996376bc6dd3f4cd5e3d165f71120d9f2bc8"
+        },
+        {
+          "path": "config.yaml",
+          "size": 2494,
+          "sha256": "864280aeb82a722ce561078c7f7f16a63b0c6cb270e9b9566a8ce5bffef38954"
+        },
+        {
+          "path": "dvae.pth",
+          "size": 243316270,
+          "sha256": "69e841bf8cd97a32806ea8a439c50017c991ac9e8bb795db89ec47828cae4d5d"
+        },
+        {
+          "path": "gpt.pth",
+          "size": 1171228980,
+          "sha256": "44460b820a8afd58f68f3d3e69113e7900c8730bf519ecf158c081f2b8991240"
+        },
+        {
+          "path": "unigram_12000.vocab",
+          "size": 94747,
+          "sha256": "ef28cd7df6490fa782fabbca4e9106cd0517ca7c57a057f978de27b2885a5d1b"
+        }
+      ]
+    },
+    {
+      "name": "indextts-2.5",
+      "title": "IndexTTS-2.5 (bilibili index-tts)",
+      "license": "Apache-2.0 (code) / Bilibili Model License (weights)",
+      "license_note": "Weights are subject to the separate Bilibili Model License; review the upstream LICENSE before use or redistribution",
+      "used_by": [
+        "indextts2"
+      ],
+      "runtime_required": false,
+      "dest": "models/indextts-2.5",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-indextts2",
+          "revision": "master",
+          "prefix": "indextts-2.5"
+        },
+        "hf": {
+          "repo": "IndexTeam/IndexTTS-2.5",
+          "revision": "main"
+        },
+        "upstream": {
+          "repo": "IndexTeam/IndexTTS-2.5",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "codec.pth",
+          "size": 607290935,
+          "sha256": "d15cbed16a40f478438c961fb043f68dfa6353bf56c966761315db3433e9722c"
+        },
+        {
+          "path": "config.yaml",
+          "size": 2860,
+          "sha256": "18adf417be3e8f5e2e48e30f7420c719170a6870619436250f360d626877870e"
+        },
+        {
+          "path": "feat1.pt",
+          "size": 57170,
+          "sha256": "f219cb447d80216ba615666da2ff8d63ac544eee26657f3a7b278692bf7a67c4"
+        },
+        {
+          "path": "feat2.pt",
+          "size": 374866,
+          "sha256": "9c4292e96dee535aea9a6206e9a0c856dd578dde9212acdb16dd3ada4d12bf80"
+        },
+        {
+          "path": "gpt.pth",
+          "size": 3259599833,
+          "sha256": "43a8f4c30eccdf201958d3b9713511482c19d56dc20b0b1c4ee1e6b080b19d85"
+        },
+        {
+          "path": "multilingual_zh_ja_yue_char_del.tiktoken",
+          "size": 907395,
+          "sha256": "747979631e813193436aabcff7c1c235d37de8097b71c563ec8b63b7a515c718"
+        },
+        {
+          "path": "qwen0.6bemo4-merge/Modelfile",
+          "size": 360,
+          "sha256": "986c18655a26bbbdeb486a9478c8653925c7db7111d6cf20c9991b348853cb95"
+        },
+        {
+          "path": "qwen0.6bemo4-merge/added_tokens.json",
+          "size": 707,
+          "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+        },
+        {
+          "path": "qwen0.6bemo4-merge/chat_template.jinja",
+          "size": 550,
+          "sha256": "a13337ea164ac47b2c1e644b6338d5e7e91cdcb58218511899c083112472730c"
+        },
+        {
+          "path": "qwen0.6bemo4-merge/config.json",
+          "size": 727,
+          "sha256": "2e04bc223dfb548dde52faebe2a819964523ff749cbe26467c49380aa371594f"
+        },
+        {
+          "path": "qwen0.6bemo4-merge/generation_config.json",
+          "size": 117,
+          "sha256": "6453260cdb41552215d87400ab399a760f25509ec2860ceb07817b195651626d"
+        },
+        {
+          "path": "qwen0.6bemo4-merge/merges.txt",
+          "size": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        {
+          "path": "qwen0.6bemo4-merge/model.safetensors",
+          "size": 1192135096,
+          "sha256": "11293257a8df593c154a8ecd5fc039f3076de35411e35f06d41b471e136f6641"
+        },
+        {
+          "path": "qwen0.6bemo4-merge/special_tokens_map.json",
+          "size": 616,
+          "sha256": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9"
+        },
+        {
+          "path": "qwen0.6bemo4-merge/tokenizer.json",
+          "size": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        {
+          "path": "qwen0.6bemo4-merge/tokenizer_config.json",
+          "size": 5433,
+          "sha256": "147bae7844ddfb8767c1f9cc0f505d4a26839bd6fbb0656d6d6bc17c82e9108a"
+        },
+        {
+          "path": "qwen0.6bemo4-merge/vocab.json",
+          "size": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        {
+          "path": "s2mel.pth",
+          "size": 414908601,
+          "sha256": "9b1b0003fc189c94cc349758d7ebc25f903b7eb2de4602879959cc64ce816456"
+        },
+        {
+          "path": "wav2vec2bert_stats.pt",
+          "size": 9343,
+          "sha256": "c9c176c2b8850ab2e3ba828bbfa969deaf4566ce55db5f2687b8430b87526ad2"
+        }
+      ]
+    },
+    {
+      "name": "gpt-sovits-variants",
+      "title": "GPT-SoVITS additional official pretrained variants (v2Pro, v3, v4, v5, BigVGAN)",
+      "license": "MIT",
+      "license_note": "Official GPT-SoVITS pretrained weights from the upstream repository; see the upstream model card for details",
+      "used_by": [
+        "gpt-sovits"
+      ],
+      "runtime_required": false,
+      "dest": "models/gpt-sovits",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-gpt-sovits",
+          "revision": "master",
+          "prefix": ""
+        },
+        "hf": {
+          "repo": "lj1995/GPT-SoVITS",
+          "revision": "main"
+        },
+        "upstream": {
+          "repo": "AI-ModelScope/GPT-SoVITS",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "gsv-v4-pretrained/s2Gv4.pth",
+          "size": 769025545,
+          "sha256": "906fe22f48c3e037a389df291d4d32a9414e15dbb8f9628643e83aaced109ea4"
+        },
+        {
+          "path": "gsv-v4-pretrained/vocoder.pth",
+          "size": 57781109,
+          "sha256": "4d611913df7b12d49e8976c944558d2d096816365edfc6c35a9e85b67dd14ed9"
+        },
+        {
+          "path": "gsv-v5-pretrained/s2Gv5dev.pth",
+          "size": 766385517,
+          "sha256": "16c11fc588a9229a479316a11fc0f518087e79773f5271666a90b39d50460407"
+        },
+        {
+          "path": "gsv-v5-pretrained/s2Gv5turbo.pth",
+          "size": 766406144,
+          "sha256": "287b32a06b7d486f5303ec520468b0728fb01aac8b0f5d86fd5455c9a1d3e022"
+        },
+        {
+          "path": "gsv-v5-pretrained/vocoder.pth",
+          "size": 57761163,
+          "sha256": "b7543c83222aa2105bb4efb56845086bc5f2eeba61243d723ffa062052b3221f"
+        },
+        {
+          "path": "hifigan_config.json",
+          "size": 845,
+          "sha256": "0b8a5b555cec0c1141d1c4130cdb99e5e065d8c5fc2151d6b1a1933450fbf741"
+        },
+        {
+          "path": "hifigan_do_03357000",
+          "size": 821422096,
+          "sha256": "41cddf71b72adf154fb973afafed6208bfd74920c9394f44c78bf4c73077bea3"
+        },
+        {
+          "path": "models--nvidia--bigvgan_v2_24khz_100band_256x/bigvgan_generator.pt",
+          "size": 450088331,
+          "sha256": "6f9c5715550c9d0f11159ceb8935638da5aeb19e27d1e63677632df095e376f5"
+        },
+        {
+          "path": "models--nvidia--bigvgan_v2_24khz_100band_256x/config.json",
+          "size": 1402,
+          "sha256": "d77e2c96583ca2296ac112a56ec7cc6bd5da4bf7681ceff18448bedc4fcf6512"
+        },
+        {
+          "path": "s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt",
+          "size": 155093966,
+          "sha256": "b1c1e17e9c99547a89388f72048cd6e1b41b5a18b170e86a46dfde0324d63eb1"
+        },
+        {
+          "path": "s1v3.ckpt",
+          "size": 155284856,
+          "sha256": "87133414860ea14ff6620c483a3db5ed07b44be42e2c3fcdad65523a729a745a"
+        },
+        {
+          "path": "s2D488k.pth",
+          "size": 93533667,
+          "sha256": "fc579c1db3c1e21b721001cf99d7a584214280df19b002e200b630a34fa06eb8"
+        },
+        {
+          "path": "s2G488k.pth",
+          "size": 105973721,
+          "sha256": "020a014e1e01e550e510f2f61fae5e5f5b6aab40f15c22f1f12f724df507e835"
+        },
+        {
+          "path": "s2Gv3.pth",
+          "size": 769035145,
+          "sha256": "f33abb1920076d988e1711d5f41b5c9c6d7f92575b4acf0ad4fae6a4ebf0cf19"
+        },
+        {
+          "path": "v2Pro/s2Dv2Pro.pth",
+          "size": 126431971,
+          "sha256": "257a7f36ae49e9ff08790d2cd3d398592530852caba810197f8606e884a52c54"
+        },
+        {
+          "path": "v2Pro/s2Dv2ProPlus.pth",
+          "size": 126432639,
+          "sha256": "635cd84bf6f7f9b8d41c88c7106f81d782c794c61f931845214ea037b0c5bef2"
+        },
+        {
+          "path": "v2Pro/s2Gv2Pro.pth",
+          "size": 162303657,
+          "sha256": "0f8ead815234365edf045c6d86370ed6e4f440e8195be77ff0ea72684ad406a5"
+        },
+        {
+          "path": "v2Pro/s2Gv2ProPlus.pth",
+          "size": 200125741,
+          "sha256": "d42a22bbbf65fb2bbdd45ad6a66841156977db45c7aabe0a6992ff378d9c7d3b"
+        }
+      ]
+    },
+    {
+      "name": "chatterbox-original",
+      "title": "Chatterbox original English/multilingual weights (Resemble AI)",
+      "license": "MIT",
+      "license_note": "",
+      "used_by": [
+        "chatterbox"
+      ],
+      "runtime_required": false,
+      "dest": "models/chatterbox-original",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-chatterbox",
+          "revision": "master",
+          "prefix": ""
+        },
+        "hf": {
+          "repo": "ResembleAI/chatterbox",
+          "revision": "main"
+        },
+        "upstream": {
+          "repo": "ResembleAI/chatterbox",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "s3gen.pt",
+          "size": 1057165844,
+          "sha256": "9b9ff07e60b20c136e2b1b3d7563a24604e8d2c4c267888d1ee929dd0151d2a3"
+        },
+        {
+          "path": "s3gen.safetensors",
+          "size": 1056484620,
+          "sha256": "2b78103c654207393955e4900aac14a12de8ef25f4b09424f1ef91941f161d4e"
+        },
+        {
+          "path": "s3gen_v3.pt",
+          "size": 1056903694,
+          "sha256": "f7abce4b196dae2d08d9296cbebc6521b046079577643b42a19a03499d08721e"
+        },
+        {
+          "path": "t3_23lang.safetensors",
+          "size": 2143154168,
+          "sha256": "5b2194350053f9fc01544e614d923f1e5c8cd785ba596acc142d3d1d8614908c"
+        },
+        {
+          "path": "t3_cfg.pt",
+          "size": 1064892246,
+          "sha256": "0b2dd5439fe7e94f379561419847a45bf2c79d0e8ea751c6bbe947ce337789cc"
+        },
+        {
+          "path": "t3_cfg.safetensors",
+          "size": 2129653744,
+          "sha256": "914cb1696f47527fe8852ca8f1fe1fa63cb34f76f9c715e84e067b744dd0da81"
+        },
+        {
+          "path": "t3_mtl23ls_v2.safetensors",
+          "size": 2143989752,
+          "sha256": "b1237586127ce98e7800a68e49938eb5092846862aabcb6e17b2fda7889a6c75"
+        },
+        {
+          "path": "ve.pt",
+          "size": 5698626,
+          "sha256": "4b16d836bc598509860f6fa068165a8bb5e9ac84f05582dfcf278a5a372879f1"
+        }
+      ]
+    },
+    {
+      "name": "cosyvoice2-onnx",
+      "title": "CosyVoice2-0.5B ONNX export components",
+      "license": "Apache-2.0",
+      "license_note": "",
+      "used_by": [
+        "cosyvoice2"
+      ],
+      "runtime_required": false,
+      "dest": "models/cosyvoice2",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-cosyvoice2",
+          "revision": "master",
+          "prefix": ""
+        },
+        "hf": {
+          "repo": "FunAudioLLM/CosyVoice2-0.5B",
+          "revision": "main"
+        },
+        "upstream": {
+          "repo": "iic/CosyVoice2-0.5B",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "config.json",
+          "size": 2,
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "path": "flow.decoder.estimator.fp32.onnx",
+          "size": 286317026,
+          "sha256": "cd54e4281701e6630730da64502d77b7e8b6e5c057cca65128bffb50f85cbf98"
+        },
+        {
+          "path": "speech_tokenizer_v2.batch.onnx",
+          "size": 496095794,
+          "sha256": "5b45a98572ed21e3a3ebf50201f3020567f7db40e9a57509b790b2982f5c07b7"
         }
       ]
     }

@@ -12,6 +12,8 @@ Examples
     python -X utf8 scripts/download_all_tts_models.py --list
     python -X utf8 scripts/download_all_tts_models.py
     python -X utf8 scripts/download_all_tts_models.py --models kokoro,g2pw-model
+    python -X utf8 scripts/download_all_tts_models.py --models melotts-korean
+    python -X utf8 scripts/download_all_tts_models.py --include-optional
     python -X utf8 scripts/download_all_tts_models.py --check-only
     python -X utf8 scripts/download_all_tts_models.py --check-only --hash
 
@@ -66,11 +68,7 @@ def run_core(args):
     return proc.returncode
 
 
-def show_list():
-    manifest = json.loads(MANIFEST.read_text("utf-8-sig"))
-    models = manifest.get("models") or []
-    print("TTS-LF runtime model set: %d model groups" % len(models))
-    print("ModelScope profile: %s" % MODELSCOPE_PROFILE)
+def print_groups(models):
     for model in models:
         files = model.get("files") or []
         size = sum(int(item.get("size") or 0) for item in files)
@@ -80,10 +78,29 @@ def show_list():
         target = prefix + "/" if prefix else ""
         print("- %-30s %3d files  %9s  %s/%s" % (
             model.get("name", "?"), len(files), fmt_size(size), repo, target))
-    print("Total: %d files, %s" % (
+
+
+def print_total(label, models):
+    print("%s: %d files, %s" % (
+        label,
         sum(len(model.get("files") or []) for model in models),
         fmt_size(sum(sum(int(item.get("size") or 0) for item in model.get("files") or []) for model in models)),
     ))
+
+
+def show_list():
+    manifest = json.loads(MANIFEST.read_text("utf-8-sig"))
+    models = manifest.get("models") or []
+    optional = manifest.get("optional_models") or []
+    print("TTS-LF runtime model set: %d model groups" % len(models))
+    print("ModelScope profile: %s" % MODELSCOPE_PROFILE)
+    print_groups(models)
+    print_total("Runtime total", models)
+    if optional:
+        print("")
+        print("Optional model variants (not downloaded unless requested by name or with --include-optional): %d model groups" % len(optional))
+        print_groups(optional)
+        print_total("Optional total", optional)
     return 0
 
 
@@ -92,7 +109,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Download and verify every TTS-LF runtime model from the project's self-hosted ModelScope repositories.")
     parser.add_argument("--list", action="store_true", help="List model groups, repositories, and sizes; do not download")
-    parser.add_argument("--models", action="append", default=[], help="Comma-separated model names to process (default: all)")
+    parser.add_argument("--models", action="append", default=[], help="Comma-separated model names to process (default: all runtime models); optional_models names are accepted")
+    parser.add_argument("--include-optional", action="store_true", help="Also process all optional model variant groups")
     parser.add_argument("--dest", default=None, help="Data root (default: TTS_LAB_ROOT or data_root in service.json)")
     parser.add_argument("--source", choices=["modelscope", "upstream", "hf"], default="modelscope",
                         help="File source (default: modelscope, the project's self-hosted repositories)")
@@ -115,6 +133,8 @@ def main(argv=None):
         shared += ["--dest", args.dest]
     for name in selected:
         shared += ["--model", name]
+    if args.include_optional:
+        shared.append("--include-optional")
 
     check_args = ["--check"] + shared
     if args.hash:

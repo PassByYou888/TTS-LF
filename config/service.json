@@ -168,7 +168,7 @@
         "zh",
         "en"
       ],
-      "notes": "Models (5.6 GB + w2v-bert 2.2 GB) ready; auxiliary files pending; environment pending"
+      "notes": "Models (main weights, hf_cache auxiliary files, and w2v-bert 2.0) published and included in the manifest; engine worker/environment integration pending"
     },
     "spark-tts": {
       "title": "Spark-TTS-0.5B (SparkAudio, Qwen2.5 backbone)",
