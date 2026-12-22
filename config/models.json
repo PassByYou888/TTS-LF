@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "description": "TTS-LF model manifest: directory relative to TTS_LAB_ROOT, three sources (self-hosted per-engine ModelScope repositories by default / upstream ModelScope / hf-mirror), and byte size and SHA-256 for every runtime file. Model weights are not stored in Git; download them with scripts/download_models.py.",
+  "description": "TTS-LF model manifest: destinations are relative to TTS_LAB_ROOT (usually models/<name>; g2pw-model targets repos/GPT-SoVITS/GPT_SoVITS/text/G2PWModel), with self-hosted per-engine ModelScope repositories by default, upstream ModelScope and hf-mirror fallbacks, plus byte size and SHA-256 for every runtime file. Model weights are not stored in Git; download them with scripts/download_all_tts_models.py or scripts/download_models.py.",
   "default_source": "modelscope",
   "sources": {
     "modelscope": {
@@ -2196,6 +2196,61 @@
           "path": "sv/pretrained_eres2netv2w24s4ep4.ckpt",
           "size": 107528697,
           "sha256": "4f5a0bf73c61eb41b174e1bb54e7ee3c83233892be8e0af1f187024e8e581a35"
+        }
+      ]
+    },
+    {
+      "name": "g2pw-model",
+      "title": "G2PWModel Chinese grapheme-to-phoneme front-end for GPT-SoVITS",
+      "license": "Apache-2.0",
+      "license_note": "G2PW model repository terms; verify the upstream GPT-SoVITS / g2pw notices before redistribution",
+      "used_by": [
+        "gpt-sovits"
+      ],
+      "runtime_required": true,
+      "dest": "repos/GPT-SoVITS/GPT_SoVITS/text/G2PWModel",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-gpt-sovits",
+          "revision": "master",
+          "prefix": "G2PWModel"
+        }
+      },
+      "files": [
+        {
+          "path": "bopomofo_to_pinyin_wo_tune_dict.json",
+          "size": 7739,
+          "sha256": "0fe90e26be7653023772b3ad2d08952961bbf295fb39ba685c7172d3d9769f52"
+        },
+        {
+          "path": "char_bopomofo_dict.json",
+          "size": 1851143,
+          "sha256": "4832fb6a553a9c5ee0c18b5cb698ce0acc312f324ee77ee61c340266d228184d"
+        },
+        {
+          "path": "config.py",
+          "size": 347,
+          "sha256": "b6154e494355d14a8d2c8a38d07720f77b34479e26aab21a5f63495ae904da76"
+        },
+        {
+          "path": "g2pW.onnx",
+          "size": 635212732,
+          "sha256": "2eb3c71fd95117b2e1abef8d2d0cd78aae894bbe7f0fac105ddc9c32ce63cbd0"
+        },
+        {
+          "path": "MONOPHONIC_CHARS.txt",
+          "size": 120744,
+          "sha256": "fe7ed53098648441a94f414ed5fd3395789d1dceb98dc1e584489c2d43036b69"
+        },
+        {
+          "path": "POLYPHONIC_CHARS.txt",
+          "size": 102444,
+          "sha256": "cc7e5a3eb377e3289af5e3a6be7505ac11a0d21422f80cfbf161059798f8671b"
+        },
+        {
+          "path": "version",
+          "size": 5,
+          "sha256": "cf063c2ce8ac1403d4dca358f0568dfd32684e7a4412e24bc6e7cd1a7cd0cefb"
         }
       ]
     },
