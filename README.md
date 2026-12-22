@@ -21,7 +21,7 @@ The repository is **English-first**: documentation, demo interfaces, filenames, 
 - `gpt-sovits` — GPT-SoVITS v2
 - `cosyvoice2` — CosyVoice2-0.5B zero-shot cloning
 
-`indextts2` is registered but disabled by default because auxiliary model files are not yet part of the published model set.
+`indextts2` is registered but disabled by default: its main weights, the four `hf_cache/` auxiliary files, and w2v-BERT 2.0 are now published and included in the manifest, while the engine worker and environment integration are still pending.
 
 **What is not stored in this repository:**
 
@@ -74,7 +74,7 @@ python -X utf8 tts_lf_service.py --engines
 
 ### 3.3 Prepare models and engine environments
 
-The complete runtime model set is about 27.2 GiB (12 model groups, 471 files). Models are stored outside Git and are downloaded from the project's own ModelScope repositories by default. The ModelScope profile is <https://www.modelscope.cn/models/PassByYou888>.
+The complete runtime model set is about 27.8 GiB (12 model groups, 475 files). Optional variant weights (seven groups, 63 files, about 26.0 GiB) are listed under `optional_models` in `config/models.json` and are downloaded only when selected by name or with `--include-optional`. Models are stored outside Git and are downloaded from the project's own ModelScope repositories by default. The ModelScope profile is <https://www.modelscope.cn/models/PassByYou888>.
 
 First-time users can use the one-command Python downloader. It needs only the Python standard library, downloads all missing runtime models, resumes interrupted downloads, verifies SHA-256 hashes, and checks the complete tree:
 
@@ -90,6 +90,10 @@ python -X utf8 scripts\download_all_tts_models.py
 
 # 4. Verify again later (add --hash for full SHA-256)
 python -X utf8 scripts\download_all_tts_models.py --check-only
+
+# 5. Optional: download variant weights (not part of the default runtime set)
+python -X utf8 scripts\download_all_tts_models.py --models melotts-korean
+python -X utf8 scripts\download_all_tts_models.py --include-optional
 ```
 
 Every repository link, per-engine model list, manual fallback command, and troubleshooting note is collected in [`docs/MODELSCOPE_DOWNLOAD_LINKS.md`](docs/MODELSCOPE_DOWNLOAD_LINKS.md).
@@ -215,11 +219,12 @@ Build and run commands are in [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) �
 
 ## 7. Limitations and notes
 
-- `indextts2` remains disabled; four auxiliary files are not yet in the published model set, so only its main model and w2v-BERT 2.0 can currently be downloaded.
+- `indextts2` remains disabled pending engine worker and environment integration; its main weights, the four `hf_cache/` auxiliary files, and w2v-BERT 2.0 are now published in ModelScope and included in the runtime manifest.
 - GPT-SoVITS Chinese synthesis uses the `g2pw-model` manifest group (G2PWModel, 607.8 MB), published in `PassByYou888/tts-lf-gpt-sovits` and downloaded automatically by the model downloader.
-- The seven extended model repositories listed in [`docs/MODELSCOPE_DOWNLOAD_LINKS.md`](docs/MODELSCOPE_DOWNLOAD_LINKS.md) are uploaded for future integration but are not part of the default runtime manifest.
+- Optional variant weights published inside the engine repositories (MeloTTS Korean, VoxCPM-0.5B, IndexTTS-1.5/2.5, GPT-SoVITS v2Pro/v3/v4/v5, Chatterbox upstream weights, and CosyVoice2 ONNX components) are listed under `optional_models` in `config/models.json`; they are selectable with the downloader but are not enabled by default and have not been integrated into runtime workers.
+- The seven separate extended model repositories listed in [`docs/MODELSCOPE_DOWNLOAD_LINKS.md`](docs/MODELSCOPE_DOWNLOAD_LINKS.md) are uploaded for future integration but are not part of the runtime or optional manifest.
 - The seven enabled engines were verified in the current Windows x64 environment; other platforms may require rebuilding runtime DLLs and engine environments.
-- `spark-tts` weights are published under **CC-BY-NC-SA-4.0 (non-commercial only)**; `indextts2` weights follow Bilibili's separate model license. Check `THIRD_PARTY_NOTICES.md` before commercial use.
+- `spark-tts` weights are published under **CC-BY-NC-SA-4.0 (non-commercial only)**; `indextts2` / IndexTTS-2.5 weights follow Bilibili's separate model license, and the IndexTTS-2 `hf_cache/semantic_codec_model.safetensors` auxiliary file is **CC-BY-NC-4.0 (non-commercial only)**. Check `THIRD_PARTY_NOTICES.md` before commercial use.
 - Demo screenshots are taken from the real running application. They contain no cursor or internal host information.
 
 ---

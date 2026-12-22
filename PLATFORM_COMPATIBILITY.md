@@ -23,7 +23,7 @@ All enabled engines are reachable through the Python service, LingoFuse IPC, the
 - `spark-tts` — enabled; Spark-TTS-0.5B; CUDA-capable GPU; 16 kHz; verified with service selftest and Python smoke. Weights are CC-BY-NC-SA-4.0 (non-commercial).
 - `gpt-sovits` — enabled; GPT-SoVITS v2; CUDA-capable GPU; 32 kHz; verified with service selftest and Python smoke. The G2PW text-front-end resource is published in `PassByYou888/tts-lf-gpt-sovits` and covered by the `g2pw-model` manifest group.
 - `cosyvoice2` — enabled; CosyVoice2-0.5B; CUDA-capable GPU; 24 kHz; verified with service selftest and Python smoke. The Pascal Studio demo skips eager voice enumeration for this engine and lets the service use its default voice.
-- `indextts2` — disabled by default; the main IndexTTS-2 weights and `w2v-bert-2.0` are present in the manifest, but auxiliary files (`hf_cache/semantic_codec_model.safetensors`, `hf_cache/campplus_cn_common.bin`, `hf_cache/bigvgan/config.json`, `hf_cache/bigvgan/bigvgan_generator.pt`) are not in the published model set. The engine is therefore excluded from the enabled count and GPU runtime verification.
+- `indextts2` — disabled by default; the main IndexTTS-2 weights, the four `hf_cache/` auxiliary files (`hf_cache/semantic_codec_model.safetensors`, `hf_cache/campplus_cn_common.bin`, `hf_cache/bigvgan/config.json`, `hf_cache/bigvgan/bigvgan_generator.pt`), and `w2v-bert-2.0` are now published and included in the runtime manifest. The engine remains excluded from the enabled count and GPU runtime verification until the worker and environment integration is completed.
 
 ## 3. Pascal compatibility
 
@@ -50,8 +50,9 @@ All enabled engines are reachable through the Python service, LingoFuse IPC, the
 
 ## 6. Known limitations
 
-- `indextts2` remains disabled pending the auxiliary model files.
-- The extended ModelScope survey models (CosyVoice3, OpenAudio S1 Mini, Fish Speech 1.5, F5-TTS, OpenVoiceV2, ChatTTS, Fish S2 Pro) are published as standalone model repositories but are not wired into the runtime adapters.
+- `indextts2` remains disabled pending engine worker and environment integration; its model files and auxiliary files are published in ModelScope and covered by the runtime manifest.
+- Optional variant weights in the engine repositories (MeloTTS Korean, VoxCPM-0.5B, IndexTTS-1.5/2.5, GPT-SoVITS v2Pro/v3/v4/v5, Chatterbox upstream weights, CosyVoice2 ONNX components) are selectable through `optional_models` but are not wired into the runtime adapters.
+- The seven separate extended ModelScope survey models (CosyVoice3, OpenAudio S1 Mini, Fish Speech 1.5, F5-TTS, OpenVoiceV2, ChatTTS, Fish S2 Pro) are published as standalone model repositories but are not wired into the runtime adapters or listed in the manifest.
 - Only FPC runtime behavior is claimed for the Pascal demos. Delphi support is compile compatibility only.
 - Model check and hash checks are available through `scripts/download_all_tts_models.py --check-only --hash` or `download_models.py --check --hash`; run them after any manual filesystem change.
 
@@ -59,3 +60,4 @@ All enabled engines are reachable through the Python service, LingoFuse IPC, the
 
 - 2026-12-22: translated documentation and demo UI to English; re-ran the real U-disk service demos, refreshed screenshots and evidence, and verified the service/manifest/build gates. See `docs/BUILD_AND_RUN.md` §10 and the repository WorkLog for details.
 - 2026-12-22: added the beginner all-model downloader and centralized ModelScope link guide; published G2PWModel in the self-hosted GPT-SoVITS repository and verified 12/12 runtime model groups against the public ModelScope API and local files.
+- 2026-12-22 (later update): completed the self-hosted ModelScope repositories with the IndexTTS-2 auxiliary files and optional TTS variants; expanded `config/models.json` to 12 runtime groups (475 files) plus 7 optional groups (63 files), added `--include-optional` support to the downloaders, and verified all manifest paths, sizes, and SHA-256 values against the public ModelScope API.

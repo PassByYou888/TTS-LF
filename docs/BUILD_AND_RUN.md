@@ -12,7 +12,7 @@ This guide is for developers placing TTS-LF on a local machine for the first tim
 - Pascal compiler (one or both):
   - Lazarus 4.8 / FPC 3.2.2 (`fpc.exe`, Windows x64 native/cross compiler) for building and running the CLI and LCL GUI demos.
   - RAD Studio 37.0 (Delphi 13) `dcc32.exe` / `dcc64.exe` for compile-compatibility verification only (no Delphi runtime demo is provided).
-- Disk space: the model manifest totals about 27.2 GiB (plus extraction/runtime headroom), and the isolated Python 3.11 environments total roughly 25–35 GB; reserve at least 70 GB free.
+- Disk space: the default runtime model set totals about 27.8 GiB (12 groups, 475 files; plus extraction/runtime headroom); optional variant groups add up to about 26.0 GiB if selected. The isolated Python 3.11 environments total roughly 25–35 GB; reserve at least 70 GB free for the default installation.
 
 ## 2. Directory conventions
 
@@ -169,7 +169,7 @@ foreach ($e in 'chatterbox','voxcpm2','spark-tts','gpt-sovits','cosyvoice2') {
 
 ## 5. Download models
 
-Model weights are not stored in Git. `config/models.json` records 12 manifest groups (runtime model directories plus one release archive; `g2pw-model` maps to `repos/GPT-SoVITS/GPT_SoVITS/text/G2PWModel`) with self-hosted ModelScope repository, per-file byte size, and SHA-256.
+Model weights are not stored in Git. `config/models.json` records 12 runtime manifest groups (475 files, about 27.8 GiB; runtime model directories plus one release archive; `g2pw-model` maps to `repos/GPT-SoVITS/GPT_SoVITS/text/G2PWModel`) and a separate `optional_models` list of 7 selectable variant groups (63 files, about 26.0 GiB). Each group records its self-hosted ModelScope repository, per-file byte size, and SHA-256. The default downloader processes only `models`.
 
 For a first-time user, run the one-command wrapper, which downloads all missing runtime model files and then checks the complete tree:
 
@@ -190,16 +190,20 @@ Direct control through the manifest helper:
 # 2) Check required files for enabled engines (Kokoro, MeloTTS, BERTs, GPT-SoVITS, G2PW)
 <python> -X utf8 download_models.py --check --hash --model kokoro,melotts-zh,bert-base-multilingual-uncased,bert-base-uncased,gpt-sovits,g2pw-model
 
-# 3) Download all missing files (self-hosted per-engine ModelScope repos by default; .part resume supported)
+# 3) Download all missing runtime files (self-hosted per-engine ModelScope repos by default; .part resume supported)
 <python> -X utf8 download_models.py
 <python> -X utf8 download_models.py --model kokoro --source upstream
 <python> -X utf8 download_models.py --model kokoro --source hf
 <python> -X utf8 download_models.py --dest <tts-workspace> --check
+
+# 4) Optional variant weights (skipped unless requested by name or with --include-optional)
+<python> -X utf8 download_models.py --model melotts-korean
+<python> -X utf8 download_models.py --include-optional
 ```
 
-Options: `--check` verifies only; `--hash` also checks SHA-256 (about 3–4 minutes for the full set); `--model` can be repeated or comma-separated; `--source modelscope|upstream|hf` selects the source (default `modelscope` = the corresponding self-hosted standalone repository, such as `tts-lf-kokoro` or `tts-lf-melotts`; `upstream` = original upstream ModelScope repositories; `hf` = `hf-mirror.com`, where small metadata files such as `tokenizer_config.json` may differ in formatting and produce a warning while large weight mismatches are deleted and reported; `TTS_MODEL_SOURCE` is also supported); `--dest` sets the data root; `--force` re-downloads; `--retries` sets retry count.
+Options: `--check` verifies only; `--hash` also checks SHA-256 (about 3–4 minutes for the full set); `--model` can be repeated or comma-separated and accepts names from both `models` and `optional_models`; `--include-optional` also processes every optional variant group; `--source modelscope|upstream|hf` selects the source (default `modelscope` = the corresponding self-hosted standalone repository, such as `tts-lf-kokoro` or `tts-lf-melotts`; `upstream` = original upstream ModelScope repositories; `hf` = `hf-mirror.com`, where small metadata files such as `tokenizer_config.json` may differ in formatting and produce a warning while large weight mismatches are deleted and reported; `TTS_MODEL_SOURCE` is also supported); `--dest` sets the data root; `--force` re-downloads; `--retries` sets retry count.
 
-Model manifest details, upstream repository IDs, licenses, and notes are in `docs/MODEL_DEPLOYMENT.md`. Download verification: `melotts-zh` and `kokoro` were downloaded from the earlier collection repository `PassByYou888/tts-lf-models` and passed SHA-256 checks; after splitting into per-engine repositories, the public API was used to verify all 12/12 model paths and sizes file by file; upstream ModelScope and hf-mirror paths were also verified; local `--check` passes for all 12 model groups, including the self-hosted G2PWModel resource.
+Model manifest details, upstream repository IDs, licenses, and notes are in `docs/MODEL_DEPLOYMENT.md`. Download verification: `melotts-zh` and `kokoro` were downloaded from the earlier collection repository `PassByYou888/tts-lf-models` and passed SHA-256 checks; after splitting into per-engine repositories, the public API was used to verify all 12 runtime groups (475 files) and 7 optional groups (63 files) file by file for remote path, size, and SHA-256; upstream ModelScope and hf-mirror paths were also verified; local `--check --hash` passes for all 12 runtime groups (475 files), including the self-hosted G2PWModel resource and the IndexTTS-2 `hf_cache/` auxiliary files.
 
 ## 6. Start the service and self-test
 
@@ -350,4 +354,4 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'
 - **Pascal self-test:** `_1500_TTS_CLI.exe --auto` starts the local service automatically through `TTS_LF_ROOT=<tts-workspace>\app` and passes 11/11 checks with exit 0 (Kokoro and MeloTTS output under `<tts-workspace>\out\`).
 - **Pascal LCL GUI demos:** `_1501_TTS_LF_Studio` exit 0 (Kokoro 3.496 s @24 kHz, RTF 0.316, 62 real waveform peaks); `_1502_TTS_LF_Dubbing` exit 0 (3/3 segments, total 9.978 s, average RTF 1.484); both capture 1280×840 screenshots; evidence in `source-data\demo\`, screenshots in `demos\screenshots\`.
 - **Delphi compatibility:** Studio 37.0 `dcc32` / `dcc64` compile 6 TTS client units including `TTS.Facade` with exit 0 (L2, compile only).
-- **Model verification:** `download_models.py --check` reports 12/12 model groups complete; the earlier self-hosted ModelScope collection `PassByYou888/tts-lf-models` (514 files, 32,814,147,198 B) uploaded with 510/510 SHA-256 matches; on 2026-12-22 it was split into 8 per-engine repositories plus 7 extended model repositories, with the public API verifying all 12/12 runtime groups file by file (including `g2pw-model`); `melotts-zh` and `kokoro` were pulled from the self-hosted repositories successfully.
+- **Model verification:** `download_models.py --check` reports 12/12 runtime model groups complete (475 files, about 27.8 GiB); the earlier self-hosted ModelScope collection `PassByYou888/tts-lf-models` (514 files, 32,814,147,198 B) uploaded with 510/510 SHA-256 matches; on 2026-12-22 it was split into 8 per-engine repositories plus 7 extended model repositories, with the public API verifying all 12 runtime groups and 7 optional groups file by file (including `g2pw-model` and the IndexTTS-2 `hf_cache/` auxiliary files); `melotts-zh` and `kokoro` were pulled from the self-hosted repositories successfully.

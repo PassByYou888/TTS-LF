@@ -13,6 +13,6 @@
 
 - 源码副本来自本地构建工作区（`<tts-workspace>\repos`，即 `<share>\BuildWorkspace`）中已通过语法编译检查的 checkout，去掉了 `.git` 元数据，保留完整目录结构、演示素材与各子目录自带的 LICENSE。
 - 第三方目录内的 Markdown 文档保持上游原样（其中可能包含上游自己的宽表格），不适用本仓库自有文档的排版规范。
-- `index-tts/index-tts` 尚未取得可用源码，暂不在本目录；`Indextts2` 的模型权重已列入模型清单与 ModelScope 仓库。
+- `index-tts/index-tts` 尚未取得可用源码，暂不在本目录；`Indextts2` 的主模型、`hf_cache/` 4 个辅助文件与 `w2v-bert-2.0` 已发布到自有 ModelScope 仓库并列入模型清单，引擎 worker 与环境接入待完成。
 - 推理所需的 Python 模型权重不随仓库分发，请用 `scripts/download_models.py` 获取；权重许可见 `docs/MODEL_DEPLOYMENT.md`（`spark-tts` 权重为仅非商业的 CC-BY-NC-SA-4.0，`indextts2` 权重为《bilibili 模型使用许可协议》）。
 - 这些源码不参与 TTS-LF 服务端入口直接导入；服务通过 `config/service.json` 的 `repo_dir` 与各引擎适配器调用，默认已启用的 MeloTTS 可用 `scripts/setup_engines.py` 或本目录 `engines/MeloTTS` 准备。

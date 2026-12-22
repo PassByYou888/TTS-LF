@@ -6,7 +6,7 @@ All model weights live outside Git. They are published on the project's ModelSco
 
 <https://www.modelscope.cn/models/PassByYou888>
 
-The repository includes a Python downloader that reads [`config/models.json`](../config/models.json) and downloads only the required runtime files, with resume support and SHA-256 verification.
+The repository includes a Python downloader that reads [`config/models.json`](../config/models.json) and downloads the required runtime files, with resume support and SHA-256 verification. The manifest also carries an `optional_models` list of selectable variant weights that are skipped unless requested.
 
 ## 1. Quick path for first-time users
 
@@ -15,7 +15,7 @@ The repository includes a Python downloader that reads [`config/models.json`](..
 - Windows x64.
 - Git.
 - Python 3.10 or newer for the downloader and service. Python 3.11 is used for the engine virtual environments.
-- At least 30 GB free disk space for all runtime model files. A full installation with engine environments should reserve at least 70 GB.
+- At least 30 GB free disk space for all runtime model files (about 27.8 GiB). Optional variants add up to about 26.0 GiB if selected. A full installation with engine environments should reserve at least 70 GB.
 
 ### Step 2: Clone the repository
 
@@ -40,7 +40,7 @@ If `TTS_LAB_ROOT` is not set, the downloader uses `data_root` from `config/servi
 python -X utf8 scripts\download_all_tts_models.py --list
 ```
 
-This prints every runtime model group, its ModelScope repository, destination prefix, file count, and size. It does not download anything.
+This prints every runtime model group, its ModelScope repository, destination prefix, file count, and size, followed by the optional model variant groups. It does not download anything.
 
 ### Step 5: Download every runtime model automatically
 
@@ -56,7 +56,7 @@ What this command does:
 4. Verifies every downloaded file's SHA-256 hash.
 5. Runs a final completeness check for all 12 runtime model groups.
 
-The current runtime manifest contains **471 files, about 27.2 GiB**. The downloader depends only on the Python standard library; it does not require the ModelScope Python package.
+The current runtime manifest contains **475 files, about 27.8 GiB**. Optional variants (7 groups, 63 files, about 26.0 GiB) are listed under `optional_models` and are not downloaded by the default command. The downloader depends only on the Python standard library; it does not require the ModelScope Python package.
 
 ### Step 6: Verify the local model tree
 
@@ -76,9 +76,11 @@ python -X utf8 scripts\download_all_tts_models.py --check-only --hash
 python -X utf8 scripts\download_all_tts_models.py --models kokoro
 python -X utf8 scripts\download_all_tts_models.py --models melotts-zh,bert-base-uncased
 python -X utf8 scripts\download_all_tts_models.py --models gpt-sovits,g2pw-model
+python -X utf8 scripts\download_all_tts_models.py --models melotts-korean
+python -X utf8 scripts\download_all_tts_models.py --include-optional
 ```
 
-Model names are the `name` values in `config/models.json`.
+Model names are the `name` values in `models` or `optional_models` in `config/models.json`. `--include-optional` adds every optional group to the selection.
 
 ### Step 8: Continue with the runtime setup
 
@@ -102,7 +104,7 @@ The project hosts one public ModelScope repository per TTS engine. Every reposit
 - Engine status: enabled and verified.
 - Manifest model groups: `melotts-zh`, `bert-base-multilingual-uncased`, `bert-base-uncased`.
 - Runtime contents: Chinese MeloTTS checkpoint and config, plus the two BERT backbones; 14 manifest files in total, about 2.3 GB.
-- The repository also keeps the English, Japanese, Spanish, and French MeloTTS variants.
+- The repository also keeps the English, Japanese, Spanish, French, and Korean MeloTTS variants. Korean is selectable as optional group `melotts-korean` (2 manifest files, 198.2 MB, directory `models/melotts-korean`).
 
 ### GPT-SoVITS
 
@@ -110,6 +112,7 @@ The project hosts one public ModelScope repository per TTS engine. Every reposit
 - Engine status: enabled and verified.
 - Manifest model groups: `gpt-sovits`, `g2pw-model`.
 - Runtime contents: GPT-SoVITS v2 pretrained weights and the G2PW Chinese grapheme-to-phoneme resource; 17 manifest files in total, about 1.8 GB.
+- Optional variant group `gpt-sovits-variants` (18 files, about 5.2 GiB) adds the official v2Pro, v3, v4, and v5 pretrained files and BigVGAN 24 kHz assets into `models/gpt-sovits`.
 - `g2pw-model` is stored under `G2PWModel/` in this repository and is placed at `repos/GPT-SoVITS/GPT_SoVITS/text/G2PWModel` by the downloader. It is required for Chinese synthesis with GPT-SoVITS.
 
 ### CosyVoice2
@@ -118,21 +121,24 @@ The project hosts one public ModelScope repository per TTS engine. Every reposit
 - Engine status: enabled and verified.
 - Manifest model group: `cosyvoice2`.
 - Runtime contents: CosyVoice2-0.5B, 12 manifest files, about 3.8 GB.
+- Optional variant group `cosyvoice2-onnx` (3 files, about 746 MB) adds `config.json`, `flow.decoder.estimator.fp32.onnx`, and `speech_tokenizer_v2.batch.onnx` into `models/cosyvoice2`.
 
 ### IndexTTS-2
 
 - Repository: <https://www.modelscope.cn/models/PassByYou888/tts-lf-indextts2>
 - Engine status: registered but disabled by default.
 - Manifest model groups: `indextts2`, `w2v-bert-2.0`.
-- Runtime contents: IndexTTS-2 main model (18 files, about 5.5 GB) and w2v-BERT 2.0 (3 files, about 2.2 GB).
-- Limitation: the engine remains disabled because four additional auxiliary files are not yet part of the published model set: `hf_cache/semantic_codec_model.safetensors`, `hf_cache/campplus_cn_common.bin`, `hf_cache/bigvgan/config.json`, and `hf_cache/bigvgan/bigvgan_generator.pt`. The downloader still retrieves the two published model groups, but `indextts2` will not be enabled until those files are added to the self-hosted repository and manifest.
+- Runtime contents: IndexTTS-2 main model plus the four `hf_cache/` auxiliary files (22 files, about 6.1 GB), and the runtime w2v-BERT 2.0 subset (3 files, about 2.2 GB).
+- Auxiliary files are now published in the self-hosted repository and included in the manifest: `hf_cache/semantic_codec_model.safetensors`, `hf_cache/campplus_cn_common.bin`, `hf_cache/bigvgan/config.json`, and `hf_cache/bigvgan/bigvgan_generator.pt`. The engine remains `enabled=false` pending worker and environment integration; no `indextts` worker exists in this repository yet, and `w2v-bert-2.0` will need to be staged under `models/indextts2/hf_cache/w2v-bert-2.0` when the engine is integrated.
+- Optional variants: `indextts-1.5` (7 files, about 3.4 GiB, Apache-2.0) and `indextts-2.5` (19 files, about 5.1 GiB, Bilibili model license for weights). The repository also mirrors the full seven-file `w2v-bert-2.0/` upstream tree.
+- License note: the `indextts2` auxiliary `semantic_codec_model.safetensors` from MaskGCT is CC-BY-NC-4.0 (non-commercial only); CAMPPlus is Apache-2.0 and BigVGAN is MIT.
 
 ### Spark-TTS
 
 - Repository: <https://www.modelscope.cn/models/PassByYou888/tts-lf-spark-tts>
 - Engine status: enabled and verified.
 - Manifest model group: `spark-tts`.
-- Runtime contents: Spark-TTS-0.5B, 15 manifest files, about 3.7 GB.
+- Runtime contents: Spark-TTS-0.5B, 15 manifest files, about 3.7 GB. The repository also contains `src/logo/SparkTTS.jpg`, which is not required for inference and not in the manifest.
 - License note: Spark-TTS weights are published under CC-BY-NC-SA-4.0, non-commercial use only.
 
 ### VoxCPM2
@@ -141,7 +147,7 @@ The project hosts one public ModelScope repository per TTS engine. Every reposit
 - Engine status: enabled and verified.
 - Manifest model group: `voxcpm2`.
 - Runtime contents: VoxCPM2, 7 manifest files, about 4.6 GB.
-- The repository also keeps a `voxcpm1.5/` variant that is not part of the default runtime manifest.
+- The repository also keeps a `voxcpm1.5/` variant and an optional `voxcpm-0.5b` variant (6 manifest files, about 1.5 GiB, Apache-2.0). Neither is part of the default runtime set.
 
 ### Chatterbox
 
@@ -149,6 +155,7 @@ The project hosts one public ModelScope repository per TTS engine. Every reposit
 - Engine status: enabled and verified.
 - Manifest model group: `chatterbox`.
 - Runtime contents: Chatterbox Multilingual, 8 manifest files, about 3.0 GB.
+- Optional variant group `chatterbox-original` (8 files, about 9.9 GiB, MIT) publishes the upstream English/multilingual raw weights in the separate directory `models/chatterbox-original`.
 - The repository also keeps `chatterbox-turbo/` and `chatterbox-zh-cmn/` variants that are not part of the default runtime manifest.
 
 ## 3. Complete runtime manifest coverage
@@ -168,13 +175,24 @@ The default download source is the self-hosted repositories above. The 12 manife
 - `chatterbox` → `PassByYou888/tts-lf-chatterbox`
 - `w2v-bert-2.0` → `PassByYou888/tts-lf-indextts2` prefix `w2v-bert-2.0`
 
-All model files required by the seven enabled engines are now covered by these repositories and by `config/models.json`. The `indextts2` repository is public and its published files are complete according to the manifest, but the engine itself remains disabled pending the four auxiliary files listed above.
+All model files required by the seven enabled engines are now covered by these repositories and by `config/models.json`. The `indextts2` repository is public and its published files, including the four `hf_cache/` auxiliary files, are complete according to the manifest; the engine itself remains disabled pending worker and environment integration.
+
+Optional variant groups in `optional_models` (not downloaded by default):
+
+- `melotts-korean` → `PassByYou888/tts-lf-melotts` prefix `melotts-korean`
+- `voxcpm-0.5b` → `PassByYou888/tts-lf-voxcpm2` prefix `voxcpm-0.5b`
+- `indextts-1.5` → `PassByYou888/tts-lf-indextts2` prefix `indextts-1.5`
+- `indextts-2.5` → `PassByYou888/tts-lf-indextts2` prefix `indextts-2.5`
+- `gpt-sovits-variants` → `PassByYou888/tts-lf-gpt-sovits` root
+- `chatterbox-original` → `PassByYou888/tts-lf-chatterbox` root
+- `cosyvoice2-onnx` → `PassByYou888/tts-lf-cosyvoice2` root
 
 Verification performed on 2026-12-22:
 
 - All eight engine repositories returned public ModelScope API file listings and HTTP 206 byte-range responses for their largest weight files.
-- All 12 manifest groups matched the remote repository paths and byte sizes with zero missing files and zero size mismatches.
-- Local check against the prepared workspace reported 12/12 model groups complete, zero missing files, and zero damaged files.
+- All 12 runtime manifest groups (475 files) and all 7 optional groups (63 files) matched the remote repository paths, byte sizes, and SHA-256 values with zero missing files and zero mismatches.
+- Local `--check --hash` against the prepared workspace reported 12/12 runtime model groups complete (475 files), zero missing files, and zero damaged files after adding the four IndexTTS-2 auxiliary files.
+- Optional groups are verified against the default self-hosted ModelScope repositories; upstream and hf-mirror fallbacks depend on each upstream repository's layout.
 
 ## 4. Optional manual download with the ModelScope CLI
 
@@ -185,11 +203,11 @@ pip install modelscope
 modelscope download --model PassByYou888/tts-lf-kokoro --local_dir <scratch-dir>\kokoro
 ```
 
-The same repository download form applies to every engine link in section 2. Whole-repository downloads also contain model cards, README files, and optional variants that are not part of the default runtime manifest, so copy or verify only the files listed in `config/models.json` if you are assembling the runtime tree manually.
+The same repository download form applies to every engine link in section 2. Whole-repository downloads also contain model cards, README files, and optional variants. Optional groups listed in `optional_models` can be fetched with the Python downloader by name or with `--include-optional`; copy or verify only the files listed in `config/models.json` if you are assembling the tree manually.
 
 ## 5. Extended model repositories for future integration
 
-These seven modern TTS model repositories were uploaded to ModelScope and are publicly readable, but they are **not** part of `config/models.json`, are not downloaded by `download_all_tts_models.py`, and have not passed runtime integration or GPU testing in TTS-LF:
+These seven modern TTS model repositories were uploaded to ModelScope and are publicly readable, but they are **not** part of either list of `config/models.json`, are not downloaded by `download_all_tts_models.py`, and have not passed runtime integration or GPU testing in TTS-LF:
 
 - <https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice3>
 - <https://www.modelscope.cn/models/PassByYou888/tts-lf-openaudio-s1-mini>
@@ -213,7 +231,7 @@ It contains the 11 original model groups and checksum metadata. New installation
 
 - **Download stops halfway**: run the same command again. Existing files with matching sizes are skipped and `.part` files resume with HTTP Range requests.
 - **Verification fails for a file**: run `python -X utf8 scripts\download_all_tts_models.py --models <name>` to repair that model group, or add `--force` to re-download all selected files.
-- **`Unknown model` error**: run `python -X utf8 scripts\download_all_tts_models.py --list` and use an exact model name.
+- **`Unknown model` error**: run `python -X utf8 scripts\download_all_tts_models.py --list` and use an exact name from the runtime or optional list.
 - **Need a different storage folder**: set `TTS_LAB_ROOT` before running the downloader, or pass `--dest <path>` for a one-off download. Keep the runtime configuration pointed at the same data root.
 - **ModelScope is unavailable**: retry later. The core downloader also supports `--source upstream` for original ModelScope repositories; the self-hosted default source is recommended because it matches the tested manifest exactly.
 - **License questions**: read [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) and the linked ModelScope model card before redistribution or commercial use.
