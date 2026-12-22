@@ -1,129 +1,126 @@
-# TTS-LF 模型部署说明（MODEL_DEPLOYMENT）
+# TTS-LF Model Deployment Guide (MODEL_DEPLOYMENT)
 
-TTS-LF 的模型权重**不入 Git 仓库**。仓库只保存 `config\models.json`（清单）、`docs\MODEL_DEPLOYMENT.md`（本文件）与 `scripts\download_models.py`（下载/校验脚本）。
+TTS-LF model weights are **not stored in the Git repository**. The repository stores only `config/models.json` (manifest), `docs/MODEL_DEPLOYMENT.md` (this file), and `scripts/download_models.py` (download/verification helper).
 
-## 1. 目录与配置约定
+## 1. Directory and configuration conventions
 
-- 数据根目录 `<TTS_LAB_ROOT>` 默认取 `config\service.json` 的 `data_root`（作者机器为 `<tts-workspace>`），可用环境变量 `TTS_LAB_ROOT` 覆盖。
-- 每个模型放到 `<TTS_LAB_ROOT>/models/<name>`，与 `config\service.json` 中 `${TTS_LAB_ROOT}/models/...` 对应。
-- `config\models.json` 中每个文件记录 `path`、`size`、`sha256`（以作者机器从 ModelScope 上游下载并实测的副本为基准）；`kokoro` 记录解压后全部 377 个文件的路径/大小/SHA256（自有 ModelScope 仓库直接提供解压目录），上游来源仍可用 sherpa-onnx GitHub Release 的 `tar.bz2` 发行包。
-- 来源：默认 `modelscope` = 自有 ModelScope 每引擎独立仓库（revision `master`，公开；仓库 ID 见各模型 `sources.modelscope.repo`）；`upstream` = 各模型原始 ModelScope 上游仓库；`hf` = hf-mirror.com 镜像。`config\models.json` 的 `sources.modelscope.prefix` 记录每个模型在对应仓库中的子目录（根目录为空字符串）。旧合集仓 `PassByYou888/tts-lf-models` 保留作备份。
+- The data root `<TTS_LAB_ROOT>` defaults to `data_root` in `config/service.json` (for example `<tts-workspace>`) and can be overridden by the `TTS_LAB_ROOT` environment variable.
+- Each model is placed at `<TTS_LAB_ROOT>/models/<name>`, matching `${TTS_LAB_ROOT}/models/...` in `config/service.json`.
+- Each file entry in `config/models.json` records `path`, `size`, and `sha256`, based on the copy downloaded from ModelScope and verified during project validation. `kokoro` records all 377 extracted files' paths/sizes/SHA-256 (the self-hosted ModelScope repository provides the extracted directory); the upstream source also provides the sherpa-onnx GitHub Release `tar.bz2` archive.
+- Sources: default `modelscope` = the project's standalone per-engine ModelScope repositories (revision `master`, public; repository id in each model's `sources.modelscope.repo`); `upstream` = the original upstream ModelScope repositories; `hf` = the `hf-mirror.com` mirror. `sources.modelscope.prefix` in `config/models.json` records each model's subdirectory inside its repository (empty string for the repository root). The old collection repository `PassByYou888/tts-lf-models` is retained as a backup.
 
-## 2. 模型清单（11 组，约 26.6 GiB）
+## 2. Model manifest (11 groups, about 26.6 GiB)
 
-- **`kokoro`（`models\kokoro`）** — 说明: Kokoro-82M v1.1 多语言 ONNX 包（发行包 `kokoro-multi-lang-v1_1.tar.bz2`，解压得 `kokoro-multi-lang-v1_1\`）；上游（ModelScope / HF 镜像）: GitHub `k2-fsa/sherpa-onnx` Release `tts-models`；清单内文件: 1 个 tar.bz2（364,855,331 B）+ 解压目录；许可: Apache-2.0；使用引擎: `kokoro`（enabled）；状态: 已实测
-- **`melotts-zh`（`models\melotts-zh`）** — 说明: MeloTTS 中文 checkpoint 与配置；上游（ModelScope / HF 镜像）: `myshell-ai/MeloTTS-Chinese` / `myshell-ai/MeloTTS-Chinese`；清单内文件: 2 个 / 198.1 MB；许可: MIT；使用引擎: `melotts`（enabled）；状态: 已实测
-- **`bert-base-multilingual-uncased`（`models\bert-base-multilingual-uncased`）** — 说明: BERT 多语言底座（MeloTTS 的 ZH_MIX_EN 与英文 BERT 特征）；上游（ModelScope / HF 镜像）: `AI-ModelScope/bert-base-multilingual-uncased` / `google-bert/bert-base-multilingual-uncased`；清单内文件: 6 个 / 1284 MB；许可: Apache-2.0；使用引擎: `melotts` 运行时依赖；状态: 已实测
-- **`bert-base-uncased`（`models\bert-base-uncased`）** — 说明: BERT 英文底座（MeloTTS 英文 BERT 特征）；上游（ModelScope / HF 镜像）: `AI-ModelScope/bert-base-uncased` / `google-bert/bert-base-uncased`；清单内文件: 6 个 / 840 MB；许可: Apache-2.0；使用引擎: `melotts` 运行时依赖；状态: 已实测
-- **`gpt-sovits`（`models\gpt-sovits`）** — 说明: GPT-SoVITS v2 预训练权重（含 `chinese-roberta-wwm-ext-large`，MeloTTS 中文 BERT 也从这里加载）；上游（ModelScope / HF 镜像）: `AI-ModelScope/GPT-SoVITS` / `lj1995/GPT-SoVITS`；清单内文件: 10 个 / 1242 MB；许可: MIT（权重与仓库标注，详见上游卡片）；使用引擎: `melotts` 运行时依赖；`gpt-sovits`（enabled）；状态: 已接入并 GPU 实测
-- **`cosyvoice2`（`models\cosyvoice2`）** — 说明: CosyVoice2-0.5B（零样本克隆）；上游（ModelScope / HF 镜像）: `iic/CosyVoice2-0.5B` / `FunAudioLLM/CosyVoice2-0.5B`；清单内文件: 12 个 / 3885 MB；许可: Apache-2.0；使用引擎: `cosyvoice2`（enabled）；状态: 已接入并 GPU 实测
-- **`indextts2`（`models\indextts2`）** — 说明: IndexTTS-2（情感/时长可控零样本克隆）；上游（ModelScope / HF 镜像）: `IndexTeam/IndexTTS-2` / `IndexTeam/IndexTTS-2`；清单内文件: 18 个 / 5622 MB；许可: 代码 Apache-2.0；权重适用《bilibili 模型使用许可协议》；使用引擎: `indextts2`（disabled）；状态: 缺辅助模型，未启用
-- **`spark-tts`（`models\spark-tts`）** — 说明: Spark-TTS-0.5B（Qwen2.5 骨干）；上游（ModelScope / HF 镜像）: `SparkAudio/Spark-TTS-0.5B` / `SparkAudio/Spark-TTS-0.5B`；清单内文件: 15 个 / 3760 MB；许可: **CC-BY-NC-SA-4.0（仅非商业）**；使用引擎: `spark-tts`（enabled）；状态: 已接入并 GPU 实测
-- **`voxcpm2`（`models\voxcpm2`）** — 说明: VoxCPM2（OpenBMB）；上游（ModelScope / HF 镜像）: `OpenBMB/VoxCPM2` / `OpenBMB/VoxCPM2`；清单内文件: 7 个 / 4730 MB；许可: Apache-2.0；使用引擎: `voxcpm2`（enabled）；状态: 已接入并 GPU 实测
-- **`chatterbox`（`models\chatterbox`）** — 说明: Chatterbox Multilingual（Resemble AI）；上游（ModelScope / HF 镜像）: `ResembleAI/chatterbox` / `ResembleAI/chatterbox`；清单内文件: 8 个 / 3059 MB；许可: MIT；使用引擎: `chatterbox`（enabled）；状态: 已接入并 GPU 实测
-- **`w2v-bert-2.0`（`models\w2v-bert-2.0`）** — 说明: w2v-BERT 2.0 声学编码器（IndexTTS-2 依赖）；上游（ModelScope / HF 镜像）: `AI-ModelScope/w2v-bert-2.0` / `facebook/w2v-bert-2.0`；清单内文件: 3 个 / 2214 MB；许可: MIT；使用引擎: `indextts2` 依赖；状态: 模型已就绪；引擎未接入
+- **`kokoro` (`models/kokoro`)** — Kokoro-82M v1.1 multilingual ONNX package (release archive `kokoro-multi-lang-v1_1.tar.bz2`, extracted to `kokoro-multi-lang-v1_1/`); upstream (ModelScope / HF mirror): GitHub `k2-fsa/sherpa-onnx` Release `tts-models`; manifest files: 1 tar.bz2 (364,855,331 B) plus the extracted directory; license: Apache-2.0; used by: `kokoro` (enabled); status: verified.
+- **`melotts-zh` (`models/melotts-zh`)** — MeloTTS Chinese checkpoint and config; upstream: `myshell-ai/MeloTTS-Chinese` / `myshell-ai/MeloTTS-Chinese`; manifest files: 2 files / 198.1 MB; license: MIT; used by: `melotts` (enabled); status: verified.
+- **`bert-base-multilingual-uncased` (`models/bert-base-multilingual-uncased`)** — BERT multilingual backbone (MeloTTS ZH_MIX_EN and English BERT features); upstream: `AI-ModelScope/bert-base-multilingual-uncased` / `google-bert/bert-base-multilingual-uncased`; manifest files: 6 files / 1284 MB; license: Apache-2.0; used by: `melotts` runtime dependency; status: verified.
+- **`bert-base-uncased` (`models/bert-base-uncased`)** — BERT English backbone (MeloTTS English BERT features); upstream: `AI-ModelScope/bert-base-uncased` / `google-bert/bert-base-uncased`; manifest files: 6 files / 840 MB; license: Apache-2.0; used by: `melotts` runtime dependency; status: verified.
+- **`gpt-sovits` (`models/gpt-sovits`)** — GPT-SoVITS v2 pretrained weights (including `chinese-roberta-wwm-ext-large`, also used by MeloTTS for the Chinese BERT); upstream: `AI-ModelScope/GPT-SoVITS` / `lj1995/GPT-SoVITS`; manifest files: 10 files / 1242 MB; license: MIT (weights and repository labels; see the upstream card for details); used by: `melotts` runtime dependency and `gpt-sovits` (enabled); status: integrated and GPU-verified.
+- **`cosyvoice2` (`models/cosyvoice2`)** — CosyVoice2-0.5B (zero-shot cloning); upstream: `iic/CosyVoice2-0.5B` / `FunAudioLLM/CosyVoice2-0.5B`; manifest files: 12 files / 3885 MB; license: Apache-2.0; used by: `cosyvoice2` (enabled); status: integrated and GPU-verified.
+- **`indextts2` (`models/indextts2`)** — IndexTTS-2 (emotion/duration-controllable zero-shot cloning); upstream: `IndexTeam/IndexTTS-2` / `IndexTeam/IndexTTS-2`; manifest files: 18 files / 5622 MB; license: code Apache-2.0; weights subject to the Bilibili model license; used by: `indextts2` (disabled); status: auxiliary files missing, not enabled.
+- **`spark-tts` (`models/spark-tts`)** — Spark-TTS-0.5B (Qwen2.5 backbone); upstream: `SparkAudio/Spark-TTS-0.5B` / `SparkAudio/Spark-TTS-0.5B`; manifest files: 15 files / 3760 MB; license: **CC-BY-NC-SA-4.0 (non-commercial only)**; used by: `spark-tts` (enabled); status: integrated and GPU-verified.
+- **`voxcpm2` (`models/voxcpm2`)** — VoxCPM2 (OpenBMB); upstream: `OpenBMB/VoxCPM2` / `OpenBMB/VoxCPM2`; manifest files: 7 files / 4730 MB; license: Apache-2.0; used by: `voxcpm2` (enabled); status: integrated and GPU-verified.
+- **`chatterbox` (`models/chatterbox`)** — Chatterbox Multilingual (Resemble AI); upstream: `ResembleAI/chatterbox` / `ResembleAI/chatterbox`; manifest files: 8 files / 3059 MB; license: MIT; used by: `chatterbox` (enabled); status: integrated and GPU-verified.
+- **`w2v-bert-2.0` (`models/w2v-bert-2.0`)** — w2v-BERT 2.0 acoustic encoder (IndexTTS-2 dependency); upstream: `AI-ModelScope/w2v-bert-2.0` / `facebook/w2v-bert-2.0`; manifest files: 3 files / 2214 MB; license: MIT; used by: `indextts2` dependency; status: model ready, engine not integrated.
 
+Notes:
 
-说明：
+- "Manifest files" excludes `configuration.json` (ModelScope metadata), `.gitattributes`, `README.md`, `LICENSE*`, and redundant training-framework weights (TF/Flax/ONNX/CoreML); only weights, configs, tokenizers, and required auxiliary files are kept.
+- A reference copy of `hexgrad/Kokoro-82M-v1.1-zh` PyTorch weights is not loaded by any current adapter and is therefore **not** part of `config/models.json` or `download_models.py`.
+- Extra files in a local `models` directory (README, LICENSE, `configuration.json`, TF/Flax weights) are not in the manifest and may be kept locally.
+- **Important license notice:** the upstream Spark-TTS README changed its license from Apache-2.0 to **CC-BY-NC-SA-4.0 (non-commercial only)**. `indextts2` weights are subject to a separate Bilibili model license (organizations above the stated monthly/annual revenue threshold need a commercial license; high-risk uses and using the model to improve other AI models are restricted). `config/service.json` and `THIRD_PARTY_NOTICES.md` reflect these terms.
 
-- “清单内文件”不含 `configuration.json`（ModelScope 平台元数据）、`.gitattributes`、`README.md`、`LICENSE*` 与训练框架冗余权重（TF/Flax/ONNX/CoreML 等），只保留运行需要的权重、配置、分词器与少量辅助文件。
-- 作者本机 `<tts-workspace>\models\kokoro-zh-pth`（376 MB，HF `hexgrad/Kokoro-82M-v1.1-zh` 的 PyTorch 参考权重）是调研阶段的参考副本，当前任何引擎适配器都不加载它，因此**不在** `config\models.json` 与下载脚本范围内。
-- 作者机器 `<tts-workspace>\models` 的剩余文件（README、LICENSE、`configuration.json`、TF/Flax 权重等）不在清单中，但保留在本地。
-- **重要许可提示**：`spark-tts` 上游 README 已声明许可证由 Apache-2.0 变更为 **CC-BY-NC-SA-4.0，仅限非商业用途**；`indextts2` 权重适用 bilibili 的单独模型使用许可（月活或年收入超 1 亿需申请商业许可，并限制高风险场景与用于改进其他 AI 模型）。`config\service.json` 与 `THIRD_PARTY_NOTICES.md` 已按此更正。
-
-## 3. 下载与校验
+## 3. Download and verify
 
 ```powershell
-# 离线检查（只比对文件存在性与字节数）
+# Offline check (file presence and byte size only)
 python scripts\download_models.py --check
 
-# 离线检查 + SHA256
+# Offline check plus SHA-256
 python scripts\download_models.py --check --hash
 
-# 下载全部缺失/损坏文件（默认自有 ModelScope 每引擎独立仓库，见 config/models.json；.part 断点续传，逐文件 SHA256）
+# Download all missing/damaged files (default: self-hosted per-engine ModelScope repos; .part resume; per-file SHA-256)
 python scripts\download_models.py
 
-# 只处理指定模型
+# Process only selected models
 python scripts\download_models.py --model melotts-zh
 python scripts\download_models.py --model kokoro,chatterbox --source upstream
 python scripts\download_models.py --model kokoro --source hf
 
-# 数据根目录不在默认位置时
+# When the data root is not in the default location
 set TTS_LAB_ROOT=<tts-workspace>
 python scripts\download_models.py --check
 ```
 
-- 根目录包装脚本 `download_models.py` 与 `scripts\download_models.py` 等价。
-- 下载器仅依赖 Python 标准库（实测 Python 3.14.7），支持 HTTP Range 续传 `.part` 文件、失败重试、下载后 SHA256 校验。
-- `--source` 默认 `modelscope`（各模型对应的自有独立仓库，如 `tts-lf-kokoro`、`tts-lf-melotts`）；`--source upstream` 走各模型原始 ModelScope 上游仓库；`--source hf` 走 `hf-mirror.com`（也可用环境变量 `TTS_MODEL_SOURCE` 设置）。个别小元数据文件（如 `tokenizer_config.json`）在 HF 与 ModelScope 的排版不同（内容语义一致），下载器对其哈希不一致只警告并保留；权重等大文件哈希不一致会删除并报错。
-- 首次下载后建议执行一次 `--check --hash` 并保存结果作为本机校验基线。
+- The root wrapper `download_models.py` is equivalent to `scripts/download_models.py`.
+- The downloader depends only on the Python standard library (tested with Python 3.14.7) and supports HTTP Range resume for `.part` files, retries, and post-download SHA-256 checks.
+- `--source` defaults to `modelscope` (each model's self-hosted repository, such as `tts-lf-kokoro` and `tts-lf-melotts`); `--source upstream` uses the original ModelScope repositories; `--source hf` uses `hf-mirror.com` (`TTS_MODEL_SOURCE` is also supported). Some small metadata files (such as `tokenizer_config.json`) differ in formatting between HF and ModelScope while remaining semantically equivalent; the downloader warns and keeps them, while mismatch on large weight files is deleted and reported as an error.
+- After the first download, run `--check --hash` once and save the output as the machine-local verification baseline.
 
-作者机器实测记录（2026-12-21）：
+Validation record (2026-12-21):
 
-- 本地全量 `--check`：11/11 组模型完整，缺失 0，异常 0；清单内每个文件的 SHA256 均已由构建脚本计算并写入 `config\models.json`。
-- 临时目录实测：早先合集仓 `PassByYou888/tts-lf-models` 下载 `melotts-zh`（198.1 MB，约 23 MB/s）+ SHA256 通过；拆分后已用 ModelScope 公开 API 逐文件核对 `config/models.json` 全部 11 组模型在 8 个独立仓中的路径与大小（11/11 通过），`--check` 本地 11/11 通过；`kokoro`（377 个文件，406.8 MB，214.3 s）+ `--check` 通过；上游 ModelScope 与 hf-mirror 路径同样通过；本地全量 `--check` 11/11 通过。
-- ModelScope 仓库核验（API）：远端 514 个文件（510 个模型文件 + `README.md`、`SHA256SUMS.txt`、`manifest.json`、`.gitattributes`），共 32,814,147,198 B；与本地清单比对缺失 0、多余 0、大小异常 0，510 个文件 SHA256 全部一致。
+- Local full `--check`: 11/11 model groups complete, 0 missing, 0 abnormal; every file SHA-256 in the manifest was computed by the build script and written to `config/models.json`.
+- Temporary-directory verification: the earlier collection repository `PassByYou888/tts-lf-models` downloaded `melotts-zh` (198.1 MB, about 23 MB/s) and passed SHA-256; after splitting, the public ModelScope API verified all 11 model groups' paths and sizes across 8 standalone repositories (11/11 passed), and local `--check` passed 11/11; `kokoro` (377 files, 406.8 MB, 214.3 s) plus `--check` passed; upstream ModelScope and hf-mirror paths passed; local full `--check` passed 11/11.
+- ModelScope repository verification (API): 514 remote files (510 model files plus `README.md`, `SHA256SUMS.txt`, `manifest.json`, `.gitattributes`), total 32,814,147,198 B; comparison with the local manifest found 0 missing, 0 extra, 0 size mismatches, and all 510 SHA-256 hashes matched.
 
-## 4. 与运行时配置的对应关系
+## 4. Relationship with runtime configuration
 
-`config\service.json` 中已启用引擎的路径（节选，以 kokoro / melotts 为例）：
+Enabled engine paths in `config/service.json` (excerpt, Kokoro and MeloTTS examples):
 
-- **`data_root`**：`<tts-workspace>`（可用环境变量 `TTS_LAB_ROOT` 覆盖）
-- **`engines.kokoro.python`**：`${TTS_LAB_ROOT}/envs/sherpa/Scripts/python.exe`
-- **`engines.kokoro.model_dir`**：`${TTS_LAB_ROOT}/models/kokoro/kokoro-multi-lang-v1_1`
-- **`engines.melotts.python`**：`${TTS_LAB_ROOT}/envs/torchbase/Scripts/python.exe`
-- **`engines.melotts.repo_dir`**：`${TTS_LAB_ROOT}/repos/MeloTTS`
-- **`engines.melotts.model_dir`**：`${TTS_LAB_ROOT}/models/melotts-zh`
+- **`data_root`** — `<tts-workspace>` (overridable by `TTS_LAB_ROOT`).
+- **`engines.kokoro.python`** — `${TTS_LAB_ROOT}/envs/sherpa/Scripts/python.exe`.
+- **`engines.kokoro.model_dir`** — `${TTS_LAB_ROOT}/models/kokoro/kokoro-multi-lang-v1_1`.
+- **`engines.melotts.python`** — `${TTS_LAB_ROOT}/envs/torchbase/Scripts/python.exe`.
+- **`engines.melotts.repo_dir`** — `${TTS_LAB_ROOT}/repos/MeloTTS`.
+- **`engines.melotts.model_dir`** — `${TTS_LAB_ROOT}/models/melotts-zh`.
 
+MeloTTS worker BERT remapping (`_install_offline_bert` in `src/ttslf/workers/melotts.py`; `models_root` defaults to the parent of `model_dir` and can be overridden by `models_root` / `bert_zh_dir` / `bert_en_dir` / `bert_multilingual_dir` in engine configuration):
 
-MeloTTS worker 的 BERT 重映射规则（`src\ttslf\workers\melotts.py` 的 `_install_offline_bert`，`models_root` 取自 `model_dir` 的父目录，也可在引擎配置里用 `models_root` / `bert_zh_dir` / `bert_en_dir` / `bert_multilingual_dir` 显式指定）：
+- **`bert-base-multilingual-uncased`** — `<models_root>/bert-base-multilingual-uncased`.
+- **`bert-base-uncased`** — `<models_root>/bert-base-uncased`.
+- **`hfl/chinese-roberta-wwm-ext-large`** — `<models_root>/gpt-sovits/chinese-roberta-wwm-ext-large`.
 
-- **`bert-base-multilingual-uncased`**：`<models_root>\bert-base-multilingual-uncased`
-- **`bert-base-uncased`**：`<models_root>\bert-base-uncased`
-- **`hfl/chinese-roberta-wwm-ext-large`**：`<models_root>\gpt-sovits\chinese-roberta-wwm-ext-large`
+`config/service.json` currently enables 7 engines: `kokoro`, `melotts`, `chatterbox`, `voxcpm2`, `spark-tts`, `gpt-sovits`, and `cosyvoice2`; only `indextts2` has `enabled=false` (missing auxiliary files; see §5.4). Each engine's `python` points to an isolated environment: `envs/sherpa`, `envs/torchbase`, `envs/chatterbox`, `envs/voxcpm`, `envs/sparktts`, `envs/gptsovits`, and `envs/cosyvoice`. `tts.list_engines` reports enabled and ready status faithfully.
 
+## 5. Self-hosted ModelScope model repositories (one card per engine/model)
 
-当前 `config\service.json` 已启用 7 个引擎：`kokoro`、`melotts`、`chatterbox`、`voxcpm2`、`spark-tts`、`gpt-sovits`、`cosyvoice2`；仅 `indextts2` 为 `enabled=false`（缺辅助模型，见 §5.4）。各引擎的 `python` 指向独立虚拟环境：`envs\sherpa`、`envs\torchbase`、`envs\chatterbox`、`envs\voxcpm`、`envs\sparktts`、`envs\gptsovits`、`envs\cosyvoice`；`tts.list_engines` 会如实报告启用与就绪状态。
+Starting 2026-12-22, TTS-LF organizes ModelScope models as one independent public repository and README model card per TTS engine/model, all on default branch `master`. Each model's `sources.modelscope` in `config/models.json` points to its standalone repository. The old collection repository `PassByYou888/tts-lf-models` is retained as a single-repository backup and SHA-256 reference.
 
-## 5. 自有 ModelScope 模型仓库（一引擎/一模型一卡）
+### 5.1 Engine repositories (default source in `config/models.json`)
 
-自 2026-12-22 起，TTS-LF 在 ModelScope 上按「每个 TTS 引擎/模型一个独立公开仓库 + 独立 README 模型卡」组织，默认分支均为 `master`。`config\models.json` 中每个模型的 `sources.modelscope` 指向对应独立仓库；旧合集仓 `PassByYou888/tts-lf-models` 保留作单仓备份与 SHA256 对照。
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-kokoro> — download prefix / contents: root Kokoro-82M v1.1 sherpa-onnx package (including `sherpa-onnx-model-readme.md` preserved from the release archive); subdirectories `kokoro-zh-pth/`, `kokoro-v1.0/`, `kokoro-zh-v1.1/`; manifest model: `kokoro`.
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-melotts> — root MeloTTS Chinese main model; subdirectories `bert-base-multilingual-uncased/`, `bert-base-uncased/`, `melotts-en/`, `melotts-ja/`, `melotts-es/`, `melotts-fr/`; manifest models: `melotts-zh`, `bert-base-multilingual-uncased`, `bert-base-uncased`.
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice2> — root CosyVoice2-0.5B; manifest model: `cosyvoice2`.
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-gpt-sovits> — root GPT-SoVITS v2 pretrained weights; manifest model: `gpt-sovits`.
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-indextts2> — root IndexTTS-2; subdirectory `w2v-bert-2.0/`; manifest models: `indextts2`, `w2v-bert-2.0`.
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-spark-tts> — root Spark-TTS-0.5B; manifest model: `spark-tts`.
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-voxcpm2> — root VoxCPM2; subdirectory `voxcpm1.5/`; manifest model: `voxcpm2`.
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-chatterbox> — root Chatterbox Multilingual; subdirectories `chatterbox-turbo/`, `chatterbox-zh-cmn/`; manifest model: `chatterbox`.
 
-### 5.1 引擎独立仓（`config\models.json` 默认来源）
+- File-by-file check: using the public API `https://www.modelscope.cn/api/v1/models/PassByYou888/<repo>/repo/files?Revision=master&Recursive=true`, all files for the 11 model groups in `config/models.json` were compared for remote path and byte size — 0 missing, 0 size mismatches (11/11 passed).
+- Download: `download_models.py` defaults to `--source modelscope`, pulling from the repositories above per `config/models.json` with per-file SHA-256 verification; a single repository can also be fetched directly with `modelscope download --model PassByYou888/tts-lf-kokoro --local_dir ./kokoro`.
+- Metadata notes: the ModelScope `license` field for `tts-lf-indextts2` and `tts-lf-spark-tts` could not be written because the CLI lacked a `license_name` parameter for `license=other`; `tts-lf-s2-pro` has a similar `other` license category. These repositories are uploaded, but official model cards and upstream LICENSE files remain the authoritative license references.
 
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-kokoro> — 下载 prefix / 包含内容：根目录 Kokoro-82M v1.1 sherpa-onnx 主包（含 `sherpa-onnx-model-readme.md` 保留的发行包原 README）；子目录 `kokoro-zh-pth/`、`kokoro-v1.0/`、`kokoro-zh-v1.1/`；对应模型条目：`kokoro`
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-melotts> — 下载 prefix / 包含内容：根目录 MeloTTS 中文主模型；子目录 `bert-base-multilingual-uncased/`、`bert-base-uncased/`、`melotts-en/`、`melotts-ja/`、`melotts-es/`、`melotts-fr/`；对应模型条目：`melotts-zh`、`bert-base-multilingual-uncased`、`bert-base-uncased`
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice2> — 下载 prefix / 包含内容：根目录 CosyVoice2-0.5B；对应模型条目：`cosyvoice2`
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-gpt-sovits> — 下载 prefix / 包含内容：根目录 GPT-SoVITS v2 预训练权重；对应模型条目：`gpt-sovits`
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-indextts2> — 下载 prefix / 包含内容：根目录 IndexTTS-2；子目录 `w2v-bert-2.0/`；对应模型条目：`indextts2`、`w2v-bert-2.0`
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-spark-tts> — 下载 prefix / 包含内容：根目录 Spark-TTS-0.5B；对应模型条目：`spark-tts`
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-voxcpm2> — 下载 prefix / 包含内容：根目录 VoxCPM2；子目录 `voxcpm1.5/`；对应模型条目：`voxcpm2`
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-chatterbox> — 下载 prefix / 包含内容：根目录 Chatterbox Multilingual；子目录 `chatterbox-turbo/`、`chatterbox-zh-cmn/`；对应模型条目：`chatterbox`
+### 5.2 Extended popular TTS model repositories (2026-12-22, not yet in the runtime manifest)
 
-- 逐文件核对：用公开 API `https://www.modelscope.cn/api/v1/models/PassByYou888/<repo>/repo/files?Revision=master&Recursive=true` 对 `config\models.json` 中 11 组模型的全部文件检查远端路径与字节数 → 缺失 0、大小异常 0（11/11 通过）。
-- 下载：`download_models.py` 默认 `--source modelscope` 按 `config\models.json` 从上述独立仓拉取并逐文件校验 SHA256；也可对单仓直接 `modelscope download --model PassByYou888/tts-lf-kokoro --local_dir ./kokoro`。
-- 元数据说明：`tts-lf-indextts2` 与 `tts-lf-spark-tts` 的 ModelScope 仓库 license 字段因 CLI 对 `license=other` 缺少 `license_name` 参数未能写入；`tts-lf-s2-pro` 同为 `other` 类许可，仓库已上传但 license 元数据待网页端设置，实际许可以模型卡与上游 LICENSE 为准。
+The following models were first downloaded from ModelScope upstream into a local `<models>/extra/<name>` directory, then uploaded unchanged to independent `PassByYou888` repositories with dedicated model cards. They are not yet in `config/models.json` and have not been adapted or GPU-tested in TTS-LF:
 
-### 5.2 扩展热门 TTS 模型独立仓（2026-12-22 新增，尚未接入运行时清单）
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice3> — upstream: `FunAudioLLM/Fun-CosyVoice3-0.5B-2512`; contents/languages: Fun-CosyVoice3-0.5B (llm/flow/hift/campplus/onnx, etc.); multilingual cloning across Chinese, English, Cantonese, Japanese, and Korean; about 9.1 GiB; license: upstream FunAudioLLM repository Apache-2.0 (README follows upstream terms).
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-openaudio-s1-mini> — upstream: `fishaudio/openaudio-s1-mini`; contents/languages: OpenAudio S1 Mini (`model.pth` + `codec.pth`, etc.); 13 languages; about 3.4 GiB; license: CC-BY-NC-SA-4.0 (non-commercial).
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-fish-speech-1.5> — upstream: `fishaudio/fish-speech-1.5`; contents/languages: Fish Speech 1.5 (`model.pth` + Firefly GAN codec); multilingual; about 1.4 GiB; license: CC-BY-NC-SA-4.0 (non-commercial).
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-f5-tts> — upstream: `SWivid/F5-TTS_Emilia-ZH-EN`; contents/languages: F5-TTS (`model_1250000.safetensors` + vocab); Chinese/English zero-shot cloning; about 1.3 GiB; license: CC-BY-NC-4.0 (non-commercial).
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-openvoice-v2> — upstream: `myshell-ai/OpenVoiceV2`; contents/languages: `base_speakers/` + `converter/`; multilingual tone-color conversion; about 125 MB; license: MIT.
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-chattts> — upstream: `AI-ModelScope/ChatTTS`; contents/languages: ChatTTS (`asset/` + `config/`); conversational Chinese/English TTS; about 2.2 GiB; license: CC-BY-NC-4.0 per the model card (upstream code AGPL-3.0).
+- <https://www.modelscope.cn/models/PassByYou888/tts-lf-s2-pro> — upstream: `fishaudio/s2-pro`; contents/languages: Fish S2 Pro (two model shards + 1.87 GB codec + tokenizer); high-expressiveness multilingual; about 10.3 GiB; license: Fish Audio Research License (free for research/non-commercial; commercial use requires authorization).
 
-以下模型先从 ModelScope 上游下载到本地 `<models>\extra\<name>`，再原样上传到各自独立的 `PassByYou888` 仓库并配独立模型卡；尚未写入 `config/models.json` 默认清单，也尚未做 TTS-LF 适配器与 GPU 实测：
+### 5.3 Old collection repository
 
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice3> — 上游模型：`FunAudioLLM/Fun-CosyVoice3-0.5B-2512`；内容/语言：Fun-CosyVoice3-0.5B：llm/flow/hift/campplus/onnx 等；中英粤日韩多语言克隆，约 9.1 GiB；许可：上游 FunAudioLLM 仓库 Apache-2.0（本仓库 README 按上游口径标注）
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-openaudio-s1-mini> — 上游模型：`fishaudio/openaudio-s1-mini`；内容/语言：OpenAudio S1 Mini：model.pth + codec.pth 等；13 语言，约 3.4 GiB；许可：CC-BY-NC-SA-4.0（非商业）
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-fish-speech-1.5> — 上游模型：`fishaudio/fish-speech-1.5`；内容/语言：Fish Speech 1.5：model.pth + Firefly GAN codec；多语言，约 1.4 GiB；许可：CC-BY-NC-SA-4.0（非商业）
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-f5-tts> — 上游模型：`SWivid/F5-TTS_Emilia-ZH-EN`；内容/语言：F5-TTS：model_1250000.safetensors + vocab；中英文零样本克隆，约 1.3 GiB；许可：CC-BY-NC-4.0（非商业）
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-openvoice-v2> — 上游模型：`myshell-ai/OpenVoiceV2`；内容/语言：base_speakers/ + converter/；多语言音色转换，约 125 MB；许可：MIT
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-chattts> — 上游模型：`AI-ModelScope/ChatTTS`；内容/语言：ChatTTS：asset/ + config/；中英文对话式 TTS，约 2.2 GiB；许可：CC-BY-NC-4.0（模型卡标注；上游代码 AGPL-3.0）
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-s2-pro> — 上游模型：`fishaudio/s2-pro`；内容/语言：Fish S2 Pro：model 双分片 + 1.87 GB codec + tokenizer；高表现力多语言，约 10.3 GiB；许可：Fish Audio Research License（研究/非商业免费，商用需授权）
+- `PassByYou888/tts-lf-models` (public): single-repository backup of the 11 model groups (514 files, 32,814,147,198 B), including the root README model card, `SHA256SUMS.txt`, and `manifest.json`. Retained but no longer the default download source.
+- Model upload and verification records are documented in the project knowledge base WorkLogs for 2026-12-21 and 2026-12-22.
 
-### 5.3 旧合集仓
+### 5.4 Runtime enabled status (2026-12-22 verified on the local data directory)
 
-- `PassByYou888/tts-lf-models`（公开）：11 组模型的单仓备份（514 个文件、32,814,147,198 B），含根 README 模型卡、`SHA256SUMS.txt`、`manifest.json`；保留但不再是默认下载源。
-- 模型上传与核验记录见知识库 `<docs-kb>\WorkLog\20261221_TTS-LF_Pipeline.md` 与 2026-12-22 的分引擎 ModelScope 模型仓 WorkLog。
-
-### 5.4 运行时启用状态（2026-12-22，本地目录 `<tts-workspace>` 实测）
-
-- 已实测启用 7 个引擎：`kokoro`、`melotts`、`chatterbox`、`voxcpm2`、`spark-tts`、`gpt-sovits`、`cosyvoice2`。本地模型全部来自 `<tts-workspace>\models`（由 `config\models.json` 对应自有 ModelScope 仓库落盘副本），7 个引擎均通过 `tts_lf_service.py --selftest --engine <id>` 与 Python LingoFuse 客户端接入测试。
-- `indextts2` 仍为 `enabled=false`：除主模型与 `w2v-bert-2.0` 外，其 `ensure_models_available()` 还需要 `hf_cache/semantic_codec_model.safetensors`、`hf_cache/campplus_cn_common.bin`、`hf_cache/bigvgan/config.json`、`hf_cache/bigvgan/bigvgan_generator.pt`；这些文件不在本地，也不在 `PassByYou888/tts-lf-indextts2` 或旧合集仓 `PassByYou888/tts-lf-models` 的文件清单中，因此按「缺失模型只从自有仓库下载」的红线暂不启用、不外源补下载。
-- `gpt-sovits` 的中文 G2PW 拼音资源位于上游源码副本 `engines\GPT-SoVITS\GPT_SoVITS\text\G2PWModel` 对应运行目录 `<tts-workspace>\repos\GPT-SoVITS\GPT_SoVITS\text\G2PWModel`（8 个文件、约 608 MB，含 `g2pW.onnx`），属于文本前端辅助资源而非主 TTS 权重，未入 Git、也尚未纳入 `config\models.json`；当前 本地目录运行副本是上游代码首次运行时从 ModelScope 第三方仓 `kamiorinn/g2pw` 自动拉取的 `G2PWModel_1.1.zip` 解压产物，后续可补传自有 `PassByYou888/tts-lf-gpt-sovits` 仓库并从自有源准备。
-- Python LingoFuse 客户端逐引擎冒烟的实测日志已归档在 `source-data\lingofuse_smoke\`（7/7 PASS，`SMOKE_SUMMARY.txt` 汇总）。
+- Seven engines verified and enabled: `kokoro`, `melotts`, `chatterbox`, `voxcpm2`, `spark-tts`, `gpt-sovits`, and `cosyvoice2`. All local models come from `<tts-workspace>/models` (copies downloaded from the self-hosted ModelScope repositories described by `config/models.json`), and all 7 passed `tts_lf_service.py --selftest --engine <id>` plus the Python LingoFuse client integration test.
+- `indextts2` remains `enabled=false`: besides the main model and `w2v-bert-2.0`, its `ensure_models_available()` also requires `hf_cache/semantic_codec_model.safetensors`, `hf_cache/campplus_cn_common.bin`, `hf_cache/bigvgan/config.json`, and `hf_cache/bigvgan/bigvgan_generator.pt`; these files are not local and are not in `PassByYou888/tts-lf-indextts2` or the old collection repository `PassByYou888/tts-lf-models`. Per the rule that missing models are downloaded only from self-hosted repositories, the engine stays disabled and no third-party download is attempted.
+- The GPT-SoVITS Chinese G2PW pinyin resource lives in the upstream source copy `engines/GPT-SoVITS/GPT_SoVITS/text/G2PWModel` and at runtime `<tts-workspace>/repos/GPT-SoVITS/GPT_SoVITS/text/G2PWModel` (8 files, about 608 MB, including `g2pW.onnx`). It is an auxiliary text-front-end resource rather than main TTS weights, is not stored in Git, and is not yet in `config/models.json`. The current local runtime copy was extracted from `G2PWModel_1.1.zip` pulled by upstream code on first run from the third-party ModelScope repository `kamiorinn/g2pw`; it can later be uploaded to `PassByYou888/tts-lf-gpt-sovits` and prepared from the self-hosted source.
+- Per-engine Python LingoFuse client smoke logs are archived in `source-data/lingofuse_smoke/` (7/7 PASS, summarized in `SMOKE_SUMMARY.txt`).
