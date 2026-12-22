@@ -1,5 +1,5 @@
 [INFO] Successfully loaded from system PATH: LingoFuse64.dll
-[tts.service] lingofuse U:\TTS-LF\app\vendor\lingofuse
+[tts.service] lingofuse vendor\lingofuse
 [tts.service] exposed tts.info
 [tts.service] exposed tts.health
 [tts.service] exposed tts.list_engines

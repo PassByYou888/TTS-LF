@@ -4,7 +4,7 @@ program tts_demo_cli;
 
   Usage:
     _1500_TTS_CLI.exe --auto                 run the 10-check self test (default)
-    _1500_TTS_CLI.exe --synth --engine=kokoro --text="你好"
+    _1500_TTS_CLI.exe --synth --engine=kokoro --text="Hello"
     options: --endpoint=ipc:tts  --keep-service (do not stop a service we start)
 
   Writes Binary\_1500_TTS_CLI_result.json and Binary\_1500_TTS_CLI_run.log.
@@ -349,7 +349,7 @@ begin
   if not HasArg('--voice=', Voice) then
     Voice := '';
   if not HasArg('--text=', Text) or (Text = '') then
-    Text := '你好，这里是 Pascal 通过 LingoFuse 调用 TTS-LF 语音服务的合成测试。';
+    Text := #$E4#$BD#$A0#$E5#$A5#$BD#$EF#$BC#$8C#$E8#$BF#$99#$E9#$87#$8C#$E6#$98#$AF#$20#$50#$61#$73#$63#$61#$6C#$20#$E9#$80#$9A#$E8#$BF#$87#$20#$4C#$69#$6E#$67#$6F#$46#$75#$73#$65#$20#$E8#$B0#$83#$E7#$94#$A8#$20#$54#$54#$53#$2D#$4C#$46#$20#$E8#$AF#$AD#$E9#$9F#$B3#$E6#$9C#$8D#$E5#$8A#$A1#$E7#$9A#$84#$E5#$90#$88#$E6#$88#$90#$E6#$B5#$8B#$E8#$AF#$95#$E3#$80#$82;
   if not HasArg('--out=', OutPath) then
     OutPath := '';
   SingleMode := HasFlag('--synth');

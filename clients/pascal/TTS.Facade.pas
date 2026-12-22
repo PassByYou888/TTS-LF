@@ -8,7 +8,7 @@ unit TTS.Facade;
       F := TTTSFacade.Create;                       // auto-starts if needed
       try
         if F.EnsureReady(Msg) then
-          R := F.Speak('把想法变成声音', 'kokoro');
+          R := F.Speak('Give ideas a voice', 'kokoro');
       finally
         F.Free;                                     // Bye + optional stop
       end;

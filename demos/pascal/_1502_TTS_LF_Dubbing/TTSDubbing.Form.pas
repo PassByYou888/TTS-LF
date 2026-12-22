@@ -1,6 +1,6 @@
 unit TTSDubbing.Form;
 { ============================================================================
-  _1502_TTS_LF_Dubbing - "有声剧场 · 多角色配音工坊"
+  _1502_TTS_LF_Dubbing - "Dubbing Studio - multi-role dubbing workspace"
 
   Shows the multi-engine, multi-voice workflow that application developers
   actually ship:
@@ -135,17 +135,17 @@ const
   C_TEAL = TColor($00C0D94A);
   C_RED = TColor($007A6CFF);
 
-  RoleNames: array[0..2] of string = ('旁白', '林夏', '周屿');
-  RoleChars: array[0..2] of string = ('旁', '岚', '墨');
+  RoleNames: array[0..2] of string = ('Narrator', 'Clara', 'Julian');
+  RoleChars: array[0..2] of string = ('N', 'C', 'J');
   LineEngines: array[0..2] of string = ('kokoro', 'kokoro', 'melotts');
   LineVoices: array[0..2] of string = ('3', '10', 'ZH');
   LineEngineLabels: array[0..2] of string =
-    ('Kokoro · 女声 A', 'Kokoro · 女声 B', 'MeloTTS · 中文女声');
+    ('Kokoro · Female A', 'Kokoro · Female B', 'MeloTTS · Chinese');
   LineTexts: array[0..2] of string = (
-    '夜色落在窗台上，一封没有署名的信，被风吹进了咖啡馆。',
-    '这封信……是写给我的吗？',
-    '别急着拆开，先听听窗外的雨。');
-  EpisodeTitle = '《午夜咖啡馆的来信》';
+    'Night settled on the sill as an unsigned letter blew into the cafe.',
+    'Is this letter... meant for me?',
+    'Not so fast. First, listen to the rain outside.');
+  EpisodeTitle = 'Letters at Midnight';
 
 function PickStr(Cond: Boolean; const A, B: string): string;
 begin
@@ -245,7 +245,7 @@ begin
   Color := TColor($00120C0B);
   DoubleBuffered := True;
   KeyPreview := True;
-  Caption := '有声剧场 · 多角色配音工坊';
+  Caption := 'Dubbing Studio';
   FAuto := HasCmd('auto');
   FShotPath := CmdValue('shot', '');
   FEndpoint := CmdValue('endpoint', TTS_DEFAULT_ENDPOINT);
@@ -258,7 +258,7 @@ begin
   FTotalDuration := 0;
   FAvgRtf := 0;
   FOkCount := 0;
-  FStatus := '正在连接 TTS-LF 服务…';
+  FStatus := 'Connecting to TTS-LF service...';
   FStatusErr := False;
   FStatusOk := False;
   FPlaying := False;
@@ -396,7 +396,7 @@ begin
     if not FMgr.EnsureService(pm) then
       begin
         FServiceMsg := string(pm.Text);
-        SetStatus('服务连接失败：' + FServiceMsg, 3);
+        SetStatus('Service connection failed: ' + FServiceMsg, 3);
         AppendLogLine(FLog, 'service ensure failed: ' + FServiceMsg);
         Exit;
       end;
@@ -405,7 +405,7 @@ begin
       if not C.Connect then
         begin
           FServiceMsg := 'connect: ' + string(C.LastError.Text);
-          SetStatus('无法连接 TTS-LF 服务：' + FServiceMsg, 3);
+          SetStatus('Cannot connect to TTS-LF: ' + FServiceMsg, 3);
           Exit;
         end;
       try
@@ -414,14 +414,14 @@ begin
         if not info.Ok then
           begin
             FServiceMsg := string(info.ErrorCode.Text) + ': ' + string(info.ErrorMessage.Text);
-            SetStatus('服务未响应：' + FServiceMsg, 3);
+            SetStatus('Service did not respond: ' + FServiceMsg, 3);
             Exit;
           end;
         AppendLogLine(FLog, Format('service version=%s engines=%d default=%s',
           [string(info.Version.Text), info.EnginesTotal, string(info.DefaultEngine.Text)]));
         C.Bye('dubbing init', TTS_TIMEOUT_FAST_MS);
         FServiceReady := True;
-        SetStatus('就绪 · 3 个角色待配音，点击「一键合成全剧」生成时间线', 0);
+        SetStatus('Ready · 3 roles waiting. Click Synthesize All to build the timeline.', 0);
       finally
         C.Disconnect;
       end;
@@ -432,7 +432,7 @@ begin
     on e: Exception do
       begin
         FServiceMsg := 'service: ' + e.Message;
-        SetStatus('服务初始化失败：' + FServiceMsg, 3);
+        SetStatus('Service init failed: ' + FServiceMsg, 3);
         AppendLogLine(FLog, 'service init error: ' + FServiceMsg);
       end;
   end;
@@ -446,7 +446,7 @@ begin
   if FBusy then Exit;
   if not FServiceReady then
     begin
-      SetStatus('服务未连接：' + FServiceMsg, 3);
+      SetStatus('Service offline: ' + FServiceMsg, 3);
       Exit;
     end;
   StopPlayback;
@@ -456,7 +456,7 @@ begin
   FAvgRtf := 0;
   FStatusErr := False;
   FStatusOk := False;
-  FStatus := '准备合成 3 段对白…';
+  FStatus := 'Preparing 3 dialogue lines...';
   for i := 0 to 2 do
     begin
       FLineState[i] := 0;
@@ -549,11 +549,11 @@ begin
     begin
       FStatusOk := True;
       FStatusErr := False;
-      SetStatus(Format('全剧完成 · 3 / 3 段 · 总时长 %.2f s · 平均 RTF %.2f',
+      SetStatus(Format('Episode complete · 3 / 3 lines · %.2f s total · avg RTF %.2f',
         [FTotalDuration, FAvgRtf]), 2);
     end
   else
-    SetStatus(Format('合成结束 · %d / 3 段成功，请检查失败角色的配置', [okCount]), 3);
+    SetStatus(Format('Finished · %d / 3 lines succeeded. Check failed role settings.', [okCount]), 3);
   Invalidate;
 end;
 
@@ -561,7 +561,7 @@ procedure TTTSDubbingForm.PlaySingle(Idx: Integer);
 begin
   if (Idx < 0) or (Idx > 2) or (FLineState[Idx] <> 2) then
     begin
-      SetStatus('该角色还没有可播放的成片', 3);
+      SetStatus('No rendered line available for this role yet', 3);
       Exit;
     end;
   StopWav;
@@ -572,11 +572,11 @@ begin
     begin
       FNextPlayTick := GetTickCount64 + UInt64(Round(FLineDur[Idx] * 1000)) + 300;
       FTimer.Enabled := True;
-      SetStatus('正在试听：' + RoleNames[Idx] + ' · ' + FormatFloat('0.00', FLineDur[Idx]) + ' s', 2);
+      SetStatus('Auditioning: ' + RoleNames[Idx] + ' · ' + FormatFloat('0.00', FLineDur[Idx]) + ' s', 2);
       AppendLogLine(FLog, 'play single ' + RoleNames[Idx] + ' ' + string(FResults[Idx].AudioPath.Text));
     end
   else
-    SetStatus('当前环境无法播放 WAV 文件', 3);
+    SetStatus('WAV playback is unavailable in this environment', 3);
   Invalidate;
 end;
 
@@ -590,7 +590,7 @@ begin
     if (first < 0) and (FLineState[i] = 2) then first := i;
   if first < 0 then
     begin
-      SetStatus('请先点击「一键合成全剧」生成三段语音', 3);
+      SetStatus('Click Synthesize All to generate the three lines first', 3);
       Exit;
     end;
   FPlayAll := True;
@@ -600,11 +600,11 @@ begin
     begin
       FNextPlayTick := GetTickCount64 + UInt64(Round(FLineDur[first] * 1000)) + 320;
       FTimer.Enabled := True;
-      SetStatus('正在连续播放整部剧集…', 2);
+      SetStatus('Playing the full episode...', 2);
       AppendLogLine(FLog, 'play all started at ' + RoleNames[first]);
     end
   else
-    SetStatus('当前环境无法播放 WAV 文件', 3);
+    SetStatus('WAV playback is unavailable in this environment', 3);
   Invalidate;
 end;
 
@@ -627,7 +627,7 @@ begin
     begin
       FPlaying := False;
       if not FAuto and (not FBusy) then FTimer.Enabled := False;
-      SetStatus('试听结束 · 可继续播放或重新合成', 0);
+      SetStatus('Audition finished · replay or re-render', 0);
       Invalidate;
       Exit;
     end;
@@ -638,7 +638,7 @@ begin
       FPlaying := False;
       FPlayAll := False;
       if not FAuto and (not FBusy) then FTimer.Enabled := False;
-      SetStatus('整部剧集播放完成 · 3 段对白 · 可打开成片目录', 2);
+      SetStatus('Episode playback complete · 3 lines · Open Folder available', 2);
       Invalidate;
       Exit;
     end;
@@ -649,7 +649,7 @@ begin
       FPlaying := False;
       FPlayAll := False;
       if not FAuto and (not FBusy) then FTimer.Enabled := False;
-      SetStatus('播放第 ' + IntToStr(nxt + 1) + ' 段失败', 3);
+      SetStatus('Failed to play line ' + IntToStr(nxt + 1), 3);
       Invalidate;
       Exit;
     end;
@@ -688,7 +688,7 @@ begin
           if (cur >= 0) and (cur <= 2) then
             begin
               FLineState[cur] := 1;
-              FStatus := Format('正在合成第 %d / 3 段 · %s · %s',
+              FStatus := Format('Rendering line %d / 3 · %s · %s',
                 [cur + 1, RoleNames[cur], LineEngineLabels[cur]]);
               FStatusErr := False;
               FStatusOk := False;
@@ -899,7 +899,7 @@ begin
   if RectHas(RFolderBtn, X, Y) or RectHas(RFolderRight, X, Y) then
     begin
       if not OpenFolder(OutDir) then
-        SetStatus('无法打开成片目录：' + OutDir, 3);
+        SetStatus('Cannot open output folder: ' + OutDir, 3);
       Exit;
     end;
   if RectHas(RPlayAllBtn, X, Y) then
@@ -963,8 +963,8 @@ begin
   Canvas.MoveTo(55, 66);
   Canvas.LineTo(69, 66);
   Canvas.Pen.Width := 1;
-  DrawTextAt(Canvas, 104, 16, '有声剧场', 24, C_TEXT, True);
-  DrawTextAt(Canvas, 106, 52, '多角色对白 · 分段合成 · 可视化时间线 · LingoFuse × Pascal', 12, C_MUTED);
+  DrawTextAt(Canvas, 104, 16, 'Dubbing Studio', 24, C_TEXT, True);
+  DrawTextAt(Canvas, 106, 52, 'Multi-role dialogue · per-line synthesis · live timeline · LingoFuse × Pascal', 12, C_MUTED);
   // status pill
   r := MakeRect(872, 26, 1124, 66);
   FillRoundRect(Canvas, r, 20, TColor($0025161C), TColor($0055302A), 1);
@@ -974,9 +974,9 @@ begin
   Canvas.Ellipse(892, 42, 902, 52);
   Canvas.Pen.Style := psSolid;
   if FServiceReady then
-    DrawTextAt(Canvas, 912, 36, '服务在线  ·  3 角色  ·  2 引擎', 12, TColor($00A8E6BC))
+    DrawTextAt(Canvas, 912, 36, 'Online · 3 roles · 2 engines', 12, TColor($00A8E6BC))
   else
-    DrawTextAt(Canvas, 912, 36, '服务未连接  ·  点击查看状态', 12, C_RED);
+    DrawTextAt(Canvas, 912, 36, 'Offline · click for status', 12, C_RED);
   // window buttons
   FillRoundRect(Canvas, RCloseBtn, 16, TColor($00402032), TColor($008A305C), 1);
   DrawTextAt(Canvas, RCloseBtn.Left + 9, RCloseBtn.Top + 5, '×', 15, C_TEXT, True);
@@ -994,9 +994,9 @@ var
   peak: Double;
   cyc: Integer;
 begin
-  DrawTextAt(Canvas, 56, 116, '剧目脚本', 16, C_TEXT, True);
-  DrawTextAt(Canvas, 154, 117, EpisodeTitle, 14, C_ORANGE, True);
-  DrawTextAt(Canvas, 760 - TextWidthPx(Canvas, '3 段对白 · 3 个角色'), 119, '3 段对白 · 3 个角色', 12, C_MUTED);
+  DrawTextAt(Canvas, 56, 116, 'Episode Script', 16, C_TEXT, True);
+  DrawTextAt(Canvas, 56 + TextWidthPx(Canvas, 'Episode Script') + 18, 117, EpisodeTitle, 14, C_ORANGE, True);
+  DrawTextAt(Canvas, 760 - TextWidthPx(Canvas, '3 lines · 3 roles'), 119, '3 lines · 3 roles', 12, C_MUTED);
 
   for i := 0 to 2 do
     begin
@@ -1038,12 +1038,12 @@ begin
       // right status chip
       if FLineState[i] = 0 then
         begin
-          statusS := '待合成';
+          statusS := 'Queued';
           y := r.Top + 18;
         end
       else if FLineState[i] = 1 then
         begin
-          statusS := '合成中…';
+          statusS := 'Rendering...';
           y := r.Top + 18;
         end
       else if FLineState[i] = 2 then
@@ -1053,7 +1053,7 @@ begin
         end
       else
         begin
-          statusS := '失败';
+          statusS := 'Failed';
           y := r.Top + 18;
         end;
       DrawTextAt(Canvas, r.Right - 20 - TextWidthPx(Canvas, statusS), y, statusS, 12,
@@ -1135,18 +1135,18 @@ var
   peak: Double;
   k, h: Integer;
 begin
-  DrawTextAt(Canvas, 828, 116, '剧集时间线', 17, C_TEXT, True);
+  DrawTextAt(Canvas, 828, 116, 'Episode Timeline', 17, C_TEXT, True);
   r := MakeRect(1092, 120, 1224, 144);
   FillRoundRect(Canvas, r, 12, TColor($00281A24), TColor($005A3244), 1);
-  DrawTextAt(Canvas, r.Left + 10, r.Top + 4, 'WAV · 多角色混录', 12, C_ORANGE, True);
+  DrawTextAt(Canvas, r.Left + 10, r.Top + 4, 'WAV · Multi-role', 12, C_ORANGE, True);
 
   // total card
   DrawCard(Canvas, RTotalCard, 18, TColor($00241826), C_BORDER, True);
-  DrawTextAt(Canvas, RTotalCard.Left + 18, RTotalCard.Top + 12, '成片总时长', 12, C_MUTED);
+  DrawTextAt(Canvas, RTotalCard.Left + 18, RTotalCard.Top + 12, 'Total Runtime', 12, C_MUTED);
   DrawTextAt(Canvas, RTotalCard.Left + 18, RTotalCard.Top + 36, FormatClock(FTotalDuration), 26, C_ORANGE, True);
-  metaS := '3 段 · 平均 RTF ' + FormatFloat('0.00', FAvgRtf);
+  metaS := '3 lines · Avg RTF ' + FormatFloat('0.00', FAvgRtf);
   DrawTextAt(Canvas, RTotalCard.Left + 156, RTotalCard.Top + 60, metaS, 12, C_MUTED);
-  s := IntToStr(FOkCount) + ' / 3 完成';
+  s := IntToStr(FOkCount) + ' / 3 done';
   w := TextWidthPx(Canvas, s) + 20;
   br := MakeRect(RTotalCard.Right - w - 16, RTotalCard.Top + 16, RTotalCard.Right - 16, RTotalCard.Top + 42);
   FillRoundRect(Canvas, br, 13, C_GREEN_D, TColor($003B8A5C), 1);
@@ -1154,9 +1154,7 @@ begin
 
   // timeline card
   DrawCard(Canvas, RTimelineCard, 18, TColor($00241826), C_BORDER, True);
-  DrawTextAt(Canvas, RTimelineCard.Left + 16, RTimelineCard.Top + 12, '对白时间轴', 13, C_TEXT, True);
-  DrawTextAt(Canvas, RTimelineCard.Right - 16 - TextWidthPx(Canvas, '顺序播放 · 无缝串接'),
-    14, '顺序播放 · 无缝串接', 12, C_MUTED);
+  DrawTextAt(Canvas, RTimelineCard.Left + 16, RTimelineCard.Top + 12, 'Dialogue Timeline', 13, C_TEXT, True);
 
   barX := RTimelineCard.Left + 20;
   barW := RTimelineCard.Right - RTimelineCard.Left - 40;
@@ -1220,13 +1218,13 @@ begin
   s := FormatClock(FTotalDuration);
   DrawTextAt(Canvas, RTimelineCard.Right - 20 - TextWidthPx(Canvas, s),
     RTimelineCard.Bottom - 30, s, 12, C_MUTED);
-  s := '中间';
+  s := 'mid';
   DrawTextAt(Canvas, RTimelineCard.Left + (RTimelineCard.Right - RTimelineCard.Left - TextWidthPx(Canvas, s)) div 2,
     RTimelineCard.Bottom - 30, s, 12, TColor($00785E74));
 
   // mini episode rows
-  DrawTextAt(Canvas, 828, 418, '成片片段', 13, C_TEXT, True);
-  DrawTextAt(Canvas, 1224 - TextWidthPx(Canvas, '点击试听'), 420, '点击试听', 12, C_MUTED);
+  DrawTextAt(Canvas, 828, 418, 'Rendered Lines', 13, C_TEXT, True);
+  DrawTextAt(Canvas, 1224 - TextWidthPx(Canvas, 'Click to audition'), 420, 'Click to audition', 12, C_MUTED);
   for i := 0 to 2 do
     begin
       r := RMiniRow[i];
@@ -1250,9 +1248,9 @@ begin
           // Second line shows the engine + voice description; keep the file name out of the compact row.
         end
       else if FLineState[i] = 1 then
-        DrawTextAt(Canvas, r.Right - 92, r.Top + 24, '合成中…', 12, col, True)
+        DrawTextAt(Canvas, r.Right - 92, r.Top + 24, 'Rendering...', 12, col, True)
       else
-        DrawTextAt(Canvas, r.Right - 82, r.Top + 24, '待合成', 12, TColor($008A6E80));
+        DrawTextAt(Canvas, r.Right - 82, r.Top + 24, 'Queued', 12, TColor($008A6E80));
       // play triangle at right
       playX := r.Right - 34;
       Canvas.Brush.Style := bsSolid;
@@ -1280,14 +1278,14 @@ begin
     MakePoint(x + 5, y + 3), MakePoint(x - 4, y), MakePoint(x + 5, y - 3)]);
   Canvas.Pen.Style := psSolid;
   if FBusy then
-    DrawTextAt(Canvas, RStartBtn.Left + 58, RStartBtn.Top + 15, '正在合成全剧…', 16, C_MUTED, True)
+    DrawTextAt(Canvas, RStartBtn.Left + 58, RStartBtn.Top + 15, 'Synthesizing...', 16, C_MUTED, True)
   else if FOkCount > 0 then
-    DrawTextAt(Canvas, RStartBtn.Left + 58, RStartBtn.Top + 15, '重新合成全剧', 16, TColor($00201018), True)
+    DrawTextAt(Canvas, RStartBtn.Left + 58, RStartBtn.Top + 15, 'Re-render All', 16, TColor($00201018), True)
   else
-    DrawTextAt(Canvas, RStartBtn.Left + 58, RStartBtn.Top + 15, '一键合成全剧', 16, TColor($00201018), True);
+    DrawTextAt(Canvas, RStartBtn.Left + 58, RStartBtn.Top + 15, 'Synthesize All', 16, TColor($00201018), True);
 
   FillRoundRect(Canvas, RFolderBtn, 18, TColor($00251826), C_BORDER, 1);
-  DrawTextAt(Canvas, RFolderBtn.Left + 72, RFolderBtn.Top + 17, '打开成片目录', 14, C_TEXT, True);
+  DrawTextAt(Canvas, RFolderBtn.Left + 72, RFolderBtn.Top + 17, 'Open Output Folder', 14, C_TEXT, True);
 
   // left status box
   FillRoundRect(Canvas, RStatusBox, 16, TColor($00201826), C_BORDER_SOFT, 1);
@@ -1318,10 +1316,10 @@ begin
     MakePoint(RPlayAllBtn.Left + 22, RPlayAllBtn.Bottom - 19),
     MakePoint(RPlayAllBtn.Left + 38, (RPlayAllBtn.Top + RPlayAllBtn.Bottom) div 2)]);
   Canvas.Pen.Style := psSolid;
-  DrawTextAt(Canvas, RPlayAllBtn.Left + 54, RPlayAllBtn.Top + 15, '播放全剧', 15,
+  DrawTextAt(Canvas, RPlayAllBtn.Left + 54, RPlayAllBtn.Top + 15, 'Play Episode', 15,
     PickColor(FOkCount = 3, TColor($0006211C), TColor($00A0BCC0)), True);
   FillRoundRect(Canvas, RFolderRight, 16, TColor($00251826), C_BORDER, 1);
-  DrawTextAt(Canvas, RFolderRight.Left + 26, RFolderRight.Top + 17, '打开输出目录', 13, C_TEXT, True);
+  DrawTextAt(Canvas, RFolderRight.Left + 26, RFolderRight.Top + 17, 'Open Folder', 13, C_TEXT, True);
 end;
 
 procedure TTTSDubbingForm.DoPaint(Sender: TObject);

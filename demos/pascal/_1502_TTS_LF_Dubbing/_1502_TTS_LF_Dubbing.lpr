@@ -1,5 +1,5 @@
 program _1502_TTS_LF_Dubbing;
-{ 有声剧场 - multi-role dubbing studio using the TTS-LF Pascal client. }
+{ Dubbing Studio - multi-role dubbing studio using the TTS-LF Pascal client. }
 {$mode objfpc}{$H+}
 {$CODEPAGE UTF8}
 
@@ -12,7 +12,7 @@ begin
   RequireDerivedFormResource := False;
   Application.Scaled := True;
   Application.Initialize;
-  Application.Title := '有声剧场 · 多角色配音工坊';
+  Application.Title := 'Dubbing Studio';
   Application.CreateForm(TTTSDubbingForm, DubbingForm);
   Application.Run;
   ExitCode := GDemo2ExitCode;

@@ -1,6 +1,6 @@
 unit TTSStudio.Form;
 { ============================================================================
-  _1501_TTS_LF_Studio - "TTS-LF 语音工坊"
+  _1501_TTS_LF_Studio - "TTS-LF Voice Studio"
 
   A self-contained LCL showcase for application developers:
     * seven engines as one-click cards
@@ -143,17 +143,17 @@ const
   EngineTitles: array[0..6] of string =
     ('Kokoro', 'MeloTTS', 'CosyVoice2', 'GPT-SoVITS', 'Spark-TTS', 'VoxCPM2', 'Chatterbox');
   EngineSubs: array[0..6] of string =
-    ('82M · 轻量 中/英', '中文女声 · 稳定', '零样本克隆 · 多语', '少样本克隆 · 多语',
-     '0.5B · 中/英', '端到端 · 48 kHz', '23 语言 · 表现力');
+    ('82M · compact', 'ZH voice · steady', 'Zero-shot cloning', 'Few-shot cloning',
+     '0.5B · ZH/EN', 'End-to-end 48kHz', '23 langs · vivid');
   EngineBadges: array[0..6] of string =
     ('CPU', 'CPU', 'GPU', 'GPU', 'GPU', 'GPU', 'GPU');
   PresetNames: array[0..3] of string =
-    ('短视频口播', '产品发布', '睡前故事', '新闻播报');
+    ('Short Video', 'Product Launch', 'Bedtime Story', 'Tech News');
   PresetTexts: array[0..3] of string =
-    ('把想法变成声音，让每一段文字都有温度。',
-     '全新一代智能语音助手正式发布，让创意开口即来。',
-     '月光轻轻落在窗台上，故事从一句晚安开始。',
-     '今日科技快讯：多引擎语音合成服务全面上线。');
+    ('Turn ideas into voice, and give every word a little warmth.',
+     'Introducing our next-generation voice assistant, where every idea speaks up.',
+     'Moonlight rested on the sill as the story began with goodnight.',
+     'Today in tech: our multi-engine speech service is now live.');
 
 function TColorOf(R, G, B: Byte): TColor; inline;
 begin
@@ -234,7 +234,7 @@ begin
   Color := C_BG_BOT;
   DoubleBuffered := True;
   KeyPreview := True;
-  Caption := 'TTS-LF 语音工坊';
+  Caption := 'TTS-LF Voice Studio';
   FAuto := HasCmd('auto');
   FShotPath := CmdValue('shot', '');
   FSelectedEngine := 0;
@@ -255,7 +255,7 @@ begin
   FAutoTicks := 0;
   FExitCode := 1;
   FLog := '';
-  SetStatus('正在连接 TTS-LF 服务…', 0);
+  SetStatus('Connecting to TTS-LF service...', 0);
   BuildUI;
   LoadSample;
   OnPaint := @DoPaint;
@@ -360,7 +360,7 @@ begin
     on e: Exception do
       begin
         FServiceMsg := 'manager: ' + e.Message;
-        SetStatus('服务初始化失败：' + FServiceMsg, 3);
+        SetStatus('Service init failed: ' + FServiceMsg, 3);
         AppendLogLine(FLog, 'service init error: ' + FServiceMsg);
         Exit;
       end;
@@ -368,7 +368,7 @@ begin
   if not FMgr.EnsureService(pm) then
     begin
       FServiceMsg := string(pm.Text);
-      SetStatus('服务连接失败：' + FServiceMsg, 3);
+      SetStatus('Service connection failed: ' + FServiceMsg, 3);
       AppendLogLine(FLog, 'service ensure failed: ' + FServiceMsg);
       Exit;
     end;
@@ -377,7 +377,7 @@ begin
     if not C.Connect then
       begin
         FServiceMsg := 'connect: ' + string(C.LastError.Text);
-        SetStatus('无法连接 TTS-LF 服务：' + FServiceMsg, 3);
+        SetStatus('Cannot connect to TTS-LF: ' + FServiceMsg, 3);
         Exit;
       end;
     try
@@ -387,7 +387,7 @@ begin
       if not FInfo.Ok then
         begin
           FServiceMsg := string(FInfo.ErrorCode.Text) + ': ' + string(FInfo.ErrorMessage.Text);
-          SetStatus('服务未响应：' + FServiceMsg, 3);
+          SetStatus('Service did not respond: ' + FServiceMsg, 3);
           Exit;
         end;
       FEngines := C.ListEngines;
@@ -408,7 +408,7 @@ begin
         end;
       C.Bye('studio init', TTS_TIMEOUT_FAST_MS);
       FServiceReady := True;
-      SetStatus('就绪 · 7 个引擎已连接，点击「开始合成」立即试听', 0);
+      SetStatus('Ready · 7 engines connected. Click Synthesize to listen.', 0);
     finally
       C.Disconnect;
     end;
@@ -416,7 +416,7 @@ begin
     on e: Exception do
       begin
         FServiceMsg := 'client: ' + e.Message;
-        SetStatus('服务异常：' + FServiceMsg, 3);
+        SetStatus('Service error: ' + FServiceMsg, 3);
         AppendLogLine(FLog, 'client error: ' + FServiceMsg);
       end;
   end;
@@ -443,7 +443,7 @@ end;
 
 function TTTSStudioForm.CurrentVoiceLabel: string;
 begin
-  Result := '默认音色';
+  Result := 'Default voice';
   if (FSelectedEngine >= 0) and (FSelectedEngine <= 6) and FVoices[FSelectedEngine].Ok and
      (FVoices[FSelectedEngine].Count > 0) then
     begin
@@ -452,7 +452,7 @@ begin
       Result := string(FVoices[FSelectedEngine].Voices[FSelectedVoice].Name.Text);
     end
   else
-    Result := '默认音色（由引擎自动选择）';
+    Result := 'Default voice (selected by engine)';
 end;
 
 function TTTSStudioForm.OutDir: string;
@@ -468,12 +468,12 @@ begin
   if (Idx < 0) or (Idx > 6) then Exit;
   if not FEnabled[Idx] then
     begin
-      SetStatus(EngineTitles[Idx] + ' 不可用', 3);
+      SetStatus(EngineTitles[Idx] + ' unavailable', 3);
       Exit;
     end;
   FSelectedEngine := Idx;
   FSelectedVoice := 0;
-  SetStatus('已选择 ' + EngineTitles[Idx] + ' · 点击「开始合成」生成语音', 0);
+  SetStatus('Selected ' + EngineTitles[Idx] + ' · Click Synthesize to generate speech', 0);
 end;
 
 procedure TTTSStudioForm.UpdateSpeedFromX(X: Integer);
@@ -495,13 +495,13 @@ begin
   if FBusy then Exit;
   if not FServiceReady then
     begin
-      SetStatus('服务未连接：' + FServiceMsg, 3);
+      SetStatus('Service offline: ' + FServiceMsg, 3);
       Exit;
     end;
   txt := Trim(FMemo.Text);
   if txt = '' then
     begin
-      SetStatus('请输入要合成的文本', 3);
+      SetStatus('Enter some text to synthesize', 3);
       Exit;
     end;
   FBusy := True;
@@ -509,7 +509,7 @@ begin
   FPeaks := nil;
   FStatusErr := False;
   FStatusOk := False;
-  FStatus := '正在调用 ' + EngineTitles[FSelectedEngine] + ' 合成语音…';
+  FStatus := 'Synthesizing with ' + EngineTitles[FSelectedEngine] + '...';
   outPath := '';
   FWorker := TStudioSynthThread.Create(True);
   FWorker.Endpoint := FEndpoint;
@@ -542,7 +542,7 @@ begin
         FPeaks := tmpPeaks
       else
         FPeaks := nil;
-      SetStatus(Format('合成完成 · %s · %.2f s · RTF %.2f · 点击右侧「试听这段语音」',
+      SetStatus(Format('Done · %s · %.2f s · RTF %.2f · Click Audition Voice',
         [string(FResult.Engine.Text), FResult.DurationS, FResult.Rtf]), 2);
       AppendLogLine(FLog, Format('synth ok engine=%s voice=%s audio=%s duration=%.3f sample_rate=%d synth=%.3f rtf=%.3f bytes=%d',
         [string(FResult.Engine.Text), string(FResult.Voice.Text), string(FResult.AudioPath.Text),
@@ -551,7 +551,7 @@ begin
   else
     begin
       FHasResult := False;
-      SetStatus('合成失败：' + FWorker.Msg, 3);
+      SetStatus('Synthesis failed: ' + FWorker.Msg, 3);
       AppendLogLine(FLog, 'synth failed: ' + FWorker.Msg);
     end;
   FreeAndNil(FWorker);
@@ -743,7 +743,7 @@ begin
         FSelectedPreset := i;
         FMemo.Text := PresetTexts[i];
         FMemo.SelStart := Length(FMemo.Text);
-        SetStatus('已载入示例文案：' + PresetNames[i], 0);
+        SetStatus('Loaded sample script: ' + PresetNames[i], 0);
         AppendLogLine(FLog, 'preset=' + PresetNames[i]);
         Exit;
       end;
@@ -760,10 +760,10 @@ begin
       if n > 1 then
         begin
           FSelectedVoice := (FSelectedVoice + 1) mod n;
-          SetStatus('音色切换为：' + CurrentVoiceLabel, 0);
+          SetStatus('Voice changed to: ' + CurrentVoiceLabel, 0);
         end
       else
-        SetStatus('当前引擎使用默认音色（' + CurrentVoiceLabel + '）', 0);
+        SetStatus('Using engine default voice (' + CurrentVoiceLabel + ')', 0);
       Exit;
     end;
   if RectHas(MakeRect(RSpeedTrack.Left, RSpeedTrack.Top - 24, RSpeedTrack.Right, RSpeedTrack.Bottom + 18), X, Y) then
@@ -781,19 +781,19 @@ begin
     begin
       if FHasResult and PlayWav(string(FResult.AudioPath.Text)) then
         begin
-          SetStatus('正在播放：' + ExtractFileName(string(FResult.AudioPath.Text)), 2);
+          SetStatus('Playing: ' + ExtractFileName(string(FResult.AudioPath.Text)), 2);
           AppendLogLine(FLog, 'play ' + string(FResult.AudioPath.Text));
         end
       else if FHasResult then
-        SetStatus('未找到可播放的音频文件', 3)
+        SetStatus('No playable audio file found', 3)
       else
-        SetStatus('请先合成一段语音', 3);
+        SetStatus('Synthesize a clip first', 3);
       Exit;
     end;
   if RectHas(RFolderBtn, X, Y) or RectHas(RFolderRight, X, Y) then
     begin
       if not OpenFolder(OutDir) then
-        SetStatus('无法打开输出目录：' + OutDir, 3);
+        SetStatus('Cannot open output folder: ' + OutDir, 3);
       Exit;
     end;
 end;
@@ -879,8 +879,8 @@ begin
         end;
     end;
   Canvas.Pen.Width := 1;
-  DrawTextAt(Canvas, 104, 16, 'TTS-LF 语音工坊', 24, C_TEXT, True);
-  DrawTextAt(Canvas, 106, 52, '多引擎文本转语音 · 7 个模型随时待命 · LingoFuse × Pascal 原生客户端', 12, C_MUTED);
+  DrawTextAt(Canvas, 104, 16, 'TTS-LF Voice Studio', 24, C_TEXT, True);
+  DrawTextAt(Canvas, 106, 52, 'Multi-engine TTS · 7 models ready · LingoFuse × Pascal native client', 12, C_MUTED);
   // status pill
   r := MakeRect(852, 26, 1128, 66);
   FillRoundRect(Canvas, r, 20, TColorOf(15, 32, 48), TColorOf(40, 92, 80), 1);
@@ -890,9 +890,9 @@ begin
   Canvas.Ellipse(872, 42, 882, 52);
   Canvas.Pen.Style := psSolid;
   if FServiceReady then
-    DrawTextAt(Canvas, 892, 36, '服务在线  ·  7 引擎就绪', 12, TColorOf(156, 232, 188))
+    DrawTextAt(Canvas, 892, 36, 'Online · 7 engines ready', 12, TColorOf(156, 232, 188))
   else
-    DrawTextAt(Canvas, 892, 36, '服务未连接  ·  点击查看状态', 12, C_RED);
+    DrawTextAt(Canvas, 892, 36, 'Offline · click for status', 12, C_RED);
   // window buttons
   FillRoundRect(Canvas, RCloseBtn, 16, TColorOf(34, 28, 48), TColorOf(78, 54, 90), 1);
   DrawTextAt(Canvas, RCloseBtn.Left + 9, RCloseBtn.Top + 5, '×', 15, C_TEXT, True);
@@ -907,8 +907,8 @@ var
   sel: Boolean;
   title, sub, badge: string;
 begin
-  DrawTextAt(Canvas, 60, 352, '选择引擎', 13, C_TEXT, True);
-  DrawTextAt(Canvas, 600, 355, '7 个可用 · 点击切换', 12, C_MUTED);
+  DrawTextAt(Canvas, 60, 352, 'Select Engine', 13, C_TEXT, True);
+  DrawTextAt(Canvas, 600, 355, '7 available · click to switch', 12, C_MUTED);
   for i := 0 to 6 do
     begin
       r := REngineCard[i];
@@ -955,10 +955,10 @@ var
   r: TRect;
   labelText: string;
 begin
-  DrawTextAt(Canvas, 828, 118, '实时预览', 17, C_TEXT, True);
+  DrawTextAt(Canvas, 828, 118, 'Live Preview', 17, C_TEXT, True);
   r := MakeRect(1072, 122, 1220, 146);
   FillRoundRect(Canvas, r, 12, TColorOf(14, 30, 48), TColorOf(38, 70, 106), 1);
-  DrawTextAt(Canvas, r.Left + 10, r.Top + 4, 'WAV · 16-bit · 高保真', 12, C_TEAL, False);
+  DrawTextAt(Canvas, r.Left + 10, r.Top + 4, 'WAV · 16-bit · Hi-Fi', 12, C_TEAL, False);
   DrawCard(Canvas, RWaveBox, 18, TColorOf(8, 14, 28), TColorOf(34, 55, 92), False);
   cy := (RWaveBox.Top + RWaveBox.Bottom) div 2;
   Canvas.Pen.Style := psSolid;
@@ -996,8 +996,8 @@ begin
           Canvas.LineTo(x, cy + h);
         end;
       Canvas.Pen.Width := 1;
-      DrawTextAt(Canvas, RWaveBox.Left + 18, RWaveBox.Top + 14, '等待合成', 12, C_MUTED);
-      labelText := '点击「开始合成」预览真实波形';
+      DrawTextAt(Canvas, RWaveBox.Left + 18, RWaveBox.Top + 14, 'Waiting for synthesis', 12, C_MUTED);
+      labelText := 'Click Synthesize to preview the real waveform';
       DrawTextAt(Canvas, RWaveBox.Left + (RWaveBox.Right - RWaveBox.Left - TextWidthPx(Canvas, labelText)) div 2,
         RWaveBox.Bottom - 32, labelText, 12, TColorOf(90, 112, 148));
     end;
@@ -1015,20 +1015,20 @@ var
 begin
   if FHasResult then
     begin
-      labels[0] := '音频时长';
+      labels[0] := 'Duration';
       values[0] := FormatFloat('0.00', FResult.DurationS) + ' s';
-      labels[1] := '采样率';
+      labels[1] := 'Sample Rate';
       values[1] := IntToStr(FResult.SampleRate) + ' Hz';
-      labels[2] := '实时率 RTF';
+      labels[2] := 'RTF';
       values[2] := FormatFloat('0.00', FResult.Rtf);
     end
   else
     begin
-      labels[0] := '音频时长';
+      labels[0] := 'Duration';
       values[0] := '—';
-      labels[1] := '采样率';
+      labels[1] := 'Sample Rate';
       values[1] := '—';
-      labels[2] := '实时率 RTF';
+      labels[2] := 'RTF';
       values[2] := '—';
     end;
   for i := 0 to 2 do
@@ -1039,8 +1039,8 @@ begin
       DrawTextAt(Canvas, r.Left + 14, r.Top + 50, Ellipsize(Canvas, values[i], r.Right - r.Left - 24),
         17, C_TEXT, True);
     end;
-  DrawTextAt(Canvas, 828, 488, '本次合成', 13, C_TEXT, True);
-  rowLabels[0] := '引擎'; rowLabels[1] := '音色'; rowLabels[2] := '文件大小'; rowLabels[3] := '输出文件';
+  DrawTextAt(Canvas, 828, 488, 'Current Synthesis', 13, C_TEXT, True);
+  rowLabels[0] := 'Engine'; rowLabels[1] := 'Voice'; rowLabels[2] := 'File Size'; rowLabels[3] := 'Output File';
   if FHasResult then
     begin
       rows[0] := EngineTitles[FSelectedEngine] + '  /  ' + string(FResult.Engine.Text);
@@ -1050,7 +1050,7 @@ begin
     end
   else
     begin
-      rows[0] := '尚未合成';
+      rows[0] := 'Not synthesized yet';
       rows[1] := '—';
       rows[2] := '—';
       rows[3] := '—';
@@ -1082,7 +1082,7 @@ begin
 
   // left composer card
   DrawCard(Canvas, RLeftPanel, 24, TColorOf(14, 21, 40), C_BORDER, True);
-  DrawTextAt(Canvas, 60, 118, '输入文案', 14, C_TEXT, True);
+  DrawTextAt(Canvas, 60, 118, 'Script', 14, C_TEXT, True);
   counter := IntToStr(UTF8Length(FMemo.Text)) + ' / 2000';
   DrawTextAt(Canvas, 756 - TextWidthPx(Canvas, counter), 121, counter, 12, C_MUTED);
   FillRoundRect(Canvas, RMemoBox, 16, TColorOf(9, 15, 29), TColorOf(34, 56, 94), 1);
@@ -1103,15 +1103,15 @@ begin
   DrawEngineCards;
 
   // voice row
-  DrawTextAt(Canvas, 60, 556, '音色', 13, C_TEXT, True);
+  DrawTextAt(Canvas, 60, 556, 'Voice', 13, C_TEXT, True);
   FillRoundRect(Canvas, RVoiceBtn, 14, TColorOf(12, 22, 40), C_BORDER, 1);
-  voiceText := '音色：' + CurrentVoiceLabel;
+  voiceText := 'Voice: ' + CurrentVoiceLabel;
   DrawTextAt(Canvas, RVoiceBtn.Left + 14, RVoiceBtn.Top + 12,
     Ellipsize(Canvas, voiceText, RVoiceBtn.Right - RVoiceBtn.Left - 52), 12, C_TEXT);
   DrawTextAt(Canvas, RVoiceBtn.Right - 24, RVoiceBtn.Top + 10, '›', 16, C_CYAN, True);
 
   // speed slider
-  DrawTextAt(Canvas, 438, 556, '语速', 13, C_TEXT, True);
+  DrawTextAt(Canvas, 438, 556, 'Speed', 13, C_TEXT, True);
   speedText := FormatFloat('0.00', FSpeed) + '×';
   DrawTextAt(Canvas, 756 - TextWidthPx(Canvas, speedText), 557, speedText, 12, C_TEAL, True);
   FillRoundRect(Canvas, MakeRect(RSpeedTrack.Left, 582, RSpeedTrack.Right, 594), 6,
@@ -1142,18 +1142,18 @@ begin
     MakePoint(RStartBtn.Left + 46, (RStartBtn.Top + RStartBtn.Bottom) div 2)]);
   Canvas.Pen.Style := psSolid;
   if FBusy then
-    DrawTextAt(Canvas, RStartBtn.Left + 64, RStartBtn.Top + 14, '正在合成…', 16, C_MUTED, True)
+    DrawTextAt(Canvas, RStartBtn.Left + 64, RStartBtn.Top + 14, 'Synthesizing...', 16, C_MUTED, True)
   else
-    DrawTextAt(Canvas, RStartBtn.Left + 64, RStartBtn.Top + 14, '开始合成', 16, TColorOf(8, 20, 36), True);
+    DrawTextAt(Canvas, RStartBtn.Left + 64, RStartBtn.Top + 14, 'Synthesize', 16, TColorOf(8, 20, 36), True);
 
   // play / folder small buttons
   FillRoundRect(Canvas, RPlayBtn, 16, TColorOf(14, 26, 46), C_BORDER, 1);
   if FHasResult then
-    DrawTextAt(Canvas, RPlayBtn.Left + 50, RPlayBtn.Top + 15, '▶ 试听', 13, C_TEXT, True)
+    DrawTextAt(Canvas, RPlayBtn.Left + 50, RPlayBtn.Top + 15, '▶ Audition', 13, C_TEXT, True)
   else
-    DrawTextAt(Canvas, RPlayBtn.Left + 50, RPlayBtn.Top + 15, '▶ 试听', 13, TColorOf(88, 104, 132), True);
+    DrawTextAt(Canvas, RPlayBtn.Left + 50, RPlayBtn.Top + 15, '▶ Audition', 13, TColorOf(88, 104, 132), True);
   FillRoundRect(Canvas, RFolderBtn, 16, TColorOf(14, 26, 46), C_BORDER, 1);
-  DrawTextAt(Canvas, RFolderBtn.Left + 48, RFolderBtn.Top + 15, '打开输出目录', 13, C_TEXT, True);
+  DrawTextAt(Canvas, RFolderBtn.Left + 48, RFolderBtn.Top + 15, 'Open Folder', 13, C_TEXT, True);
 
   // bottom status line
   r := MakeRect(RLeftPanel.Left + 28, RLeftPanel.Bottom - 38, RLeftPanel.Right - 28, RLeftPanel.Bottom - 12);
@@ -1187,10 +1187,10 @@ begin
     MakePoint(RPlayBig.Left + 40, (RPlayBig.Top + RPlayBig.Bottom) div 2)]);
   Canvas.Pen.Style := psSolid;
   DrawTextAt(Canvas, RPlayBig.Left + 58, RPlayBig.Top + 14,
-    PickStr(FHasResult, '试听这段语音', '等待合成'), 15,
+    PickStr(FHasResult, 'Audition Voice', 'Waiting for synthesis'), 15,
     IfThen(FHasResult, TColorOf(6, 24, 28), TColorOf(110, 140, 160)), True);
   FillRoundRect(Canvas, RFolderRight, 16, TColorOf(14, 26, 46), C_BORDER, 1);
-  DrawTextAt(Canvas, RFolderRight.Left + 24, RFolderRight.Top + 15, '打开目录', 13, C_TEXT, True);
+  DrawTextAt(Canvas, RFolderRight.Left + 24, RFolderRight.Top + 15, 'Open Folder', 13, C_TEXT, True);
 
 end;
 

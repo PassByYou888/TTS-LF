@@ -10,7 +10,7 @@ unit TTS.Service.Manager;
       end;
 
   The manager resolves tts_lf_service.py from the demo directory, its parents,
-  TTS_LF_ROOT, or the development tree D:\git\TTS-LF; launches it hidden with
+  TTS_LF_ROOT, or the repository root; launches it hidden with
   TShellRunner; streams stdout/stderr into LogFile; and polls tts.info until
   the App answers. StopService asks tts.shutdown and waits for exit.
   ============================================================================ }
@@ -166,17 +166,42 @@ begin
         Break;
       d := cand;
     end;
-  // 3) development tree fallback
-  cand := 'D:\git\TTS-LF\tts_lf_service.py';
-  tried := tried + cand + '; ';
-  if FileExistsSimple(cand) then
-    begin
-      Note := 'script found at development tree: ' + cand;
-      Exit(cand);
-    end;
   Note := 'tts_lf_service.py not found; tried: ' + tried;
   Result := '';
 end;
+function FindPythonInPath: string;
+var
+  pathEnv, dir, cand: string;
+  p: Integer;
+begin
+  pathEnv := EnvVarValue('PATH');
+  while pathEnv <> '' do
+    begin
+      p := Pos(';', pathEnv);
+      if p > 0 then
+        begin
+          dir := Copy(pathEnv, 1, p - 1);
+          Delete(pathEnv, 1, p);
+        end
+      else
+        begin
+          dir := pathEnv;
+          pathEnv := '';
+        end;
+      dir := StringReplace(dir, '"', '', [rfReplaceAll]);
+      if dir <> '' then
+        begin
+          cand := PathJoin(dir, 'python.exe');
+          if FileExistsSimple(cand) then
+            begin
+              Result := cand;
+              Exit;
+            end;
+        end;
+    end;
+  Result := '';
+end;
+
 function FindPython(const RootDir: string; out Note: string): string;
 var
   cand: string;
@@ -196,19 +221,14 @@ begin
           Exit(d);
         end;
     end;
-  SetLength(candidates, 8);
-  candidates[0] := 'C:\Python314\python.exe';
-  candidates[1] := 'C:\Python313\python.exe';
-  candidates[2] := 'C:\Python312\python.exe';
-  candidates[3] := 'C:\Python311\python.exe';
-  candidates[4] := PathJoin(RootDir, 'venv\Scripts\python.exe');
-  candidates[5] := PathJoin(RootDir, '.venv\Scripts\python.exe');
-  candidates[6] := 'C:\lazarus\fpc\3.2.2\bin\x86_64-win64\fpc.exe'; // never chosen; placeholder skipped
-  candidates[7] := '';
+  SetLength(candidates, 3);
+  candidates[0] := PathJoin(RootDir, 'venv\Scripts\python.exe');
+  candidates[1] := PathJoin(RootDir, '.venv\Scripts\python.exe');
+  candidates[2] := FindPythonInPath;
   for i := 0 to High(candidates) do
     begin
       cand := candidates[i];
-      if (cand = '') or (Pos('fpc.exe', cand) > 0) then
+      if cand = '' then
         Continue;
       tried := tried + cand + '; ';
       if FileExistsSimple(cand) then
