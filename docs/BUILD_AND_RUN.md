@@ -6,13 +6,13 @@ This guide is for developers placing TTS-LF on a local machine for the first tim
 
 - Operating system: Windows x64 (Windows 10/11 or Windows Server on the same architecture; verification was performed on Windows x64).
 - Git (clone the repository and fetch engine sources such as MeloTTS).
-- Python 3.10+ for the LingoFuse service `tts_lf_service.py` (standard library only; tested with 3.14.7) and the model downloader `download_models.py`.
+- Python 3.10+ for the LingoFuse service `tts_lf_service.py` (standard library only; tested with 3.14.7) and the model downloaders `download_models.py` / `scripts/download_all_tts_models.py`.
 - Python 3.11 (64-bit) for the isolated virtual environment of each enabled engine (tested with 3.11.18).
 - LingoFuse runtime (4 native DLLs: `LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll`, `mimalloc-redirect.dll`). The repository includes the Python bindings `vendor/lingofuse` (MIT, pure Python). Native DLLs are not stored in Git; copy them from a LingoFuse distribution or local build.
 - Pascal compiler (one or both):
   - Lazarus 4.8 / FPC 3.2.2 (`fpc.exe`, Windows x64 native/cross compiler) for building and running the CLI and LCL GUI demos.
   - RAD Studio 37.0 (Delphi 13) `dcc32.exe` / `dcc64.exe` for compile-compatibility verification only (no Delphi runtime demo is provided).
-- Disk space: the model manifest totals about 26.6 GiB (plus extraction/runtime headroom), and the isolated Python 3.11 environments total roughly 25–35 GB; reserve at least 70 GB free.
+- Disk space: the model manifest totals about 27.2 GiB (plus extraction/runtime headroom), and the isolated Python 3.11 environments total roughly 25–35 GB; reserve at least 70 GB free.
 
 ## 2. Directory conventions
 
@@ -21,7 +21,8 @@ TTS-LF separates source and data. The data root placeholder is `<TTS_LAB_ROOT>`,
 ```text
 <repo>/                               repository root (any path, for example <repos>/TTS-LF)
 ├─ tts_lf_service.py                  service entry point
-├─ download_models.py                 model downloader wrapper (forwards to scripts/download_models.py)
+├─ download_models.py                 manifest-driven model downloader/verifier (forwards to scripts/download_models.py)
+├─ scripts/download_all_tts_models.py beginner-friendly one-command downloader for all runtime models
 ├─ config/service.json                service configuration (paths use ${TTS_LAB_ROOT})
 ├─ config/models.json                 model manifest (sources, file sizes, SHA-256)
 ├─ src/ttslf/                         service implementation and worker adapters
@@ -42,7 +43,7 @@ Every path in `service.json` uses `${TTS_LAB_ROOT}/...`; relative paths such as 
 ├─ envs/sherpa/Scripts/python.exe     Kokoro environment (Python 3.11 + sherpa-onnx 2.0.4)
 ├─ envs/torchbase/Scripts/python.exe  MeloTTS environment (Python 3.11 + torch 2.6.0 + transformers 4.27.4)
 ├─ repos/MeloTTS                      pinned MeloTTS source + patch
-├─ models/                            model directories (11 manifest groups, see section 5 and docs/MODEL_DEPLOYMENT.md)
+├─ models/                            model directories (runtime manifest groups, see section 5 and docs/MODEL_DEPLOYMENT.md)
 └─ out/                              synthesized WAV output directory
 ```
 
@@ -154,7 +155,7 @@ Key dependencies and adapter notes per engine:
 - `chatterbox`: environment `envs\chatterbox`; dependency list `requirements\engine-chatterbox-py311.txt` (`transformers==5.2.0`, `diffusers==0.29.0`, `librosa==0.11.0`, `conformer==0.3.2`, `s3tokenizer`, `resemble-perth`, etc.). Adapter `workers\chatterbox.py` imports `chatterbox` from `repo_dir/src`, reads V3 weights from the model directory (`ve.safetensors`, `t3_mtl23ls_v3.safetensors`, `s3gen_v3.safetensors`, `conds.pt`, `Cangjie5_TC.json`, `grapheme_mtl_merged_expanded_v1.json`), and avoids HuggingFace network calls.
 - `voxcpm2`: environment `envs\voxcpm`; dependency list `requirements\engine-voxcpm2-py311.txt` (`transformers==4.51.3`, `tokenizers==0.21.4`, `einops`, `librosa`, `numpy==1.26.4`, etc.). Adapter `workers\voxcpm.py` imports `voxcpm` from `repo_dir/src`, loads `models\voxcpm2`, and outputs 48 kHz audio.
 - `spark-tts`: environment `envs\sparktts`; dependency list `requirements\engine-spark-tts-py311.txt` (`transformers==4.46.2`, `tokenizers==0.20.3`, `numpy==2.2.3`, `einops`, `omegaconf`, `soxr`, etc.). Adapter `workers\sparktts.py` imports `SparkTTS` from `repo_dir`, loads `models\spark-tts` (LLM + BiCodec + wav2vec2), and outputs 16 kHz audio.
-- `gpt-sovits`: environment `envs\gptsovits`; dependency list `requirements\engine-gpt-sovits-py311.txt` (`transformers==4.51.3`, `tokenizers==0.21.4`, `librosa==0.10.2`, `funasr`, `pyopenjtalk`, `g2p_en`, `jieba_fast`, `split-lang`, `fast_langdetect`, `x_transformers`, `onnxruntime`, etc.). Adapter `workers\gptsovits.py` uses upstream `TTS_Config/TTS`, loads `models\gpt-sovits\gsv-v2final-pretrained`, `chinese-hubert-base`, and `chinese-roberta-wwm-ext-large`, and uses `repos\CosyVoice\asset\zero_shot_prompt.wav` as the default reference audio. The Chinese G2PW pinyin directory `GPT_SoVITS\text\G2PWModel` must be inside the upstream repo (model resources are prepared separately and not committed to Git).
+- `gpt-sovits`: environment `envs\gptsovits`; dependency list `requirements\engine-gpt-sovits-py311.txt` (`transformers==4.51.3`, `tokenizers==0.21.4`, `librosa==0.10.2`, `funasr`, `pyopenjtalk`, `g2p_en`, `jieba_fast`, `split-lang`, `fast_langdetect`, `x_transformers`, `onnxruntime`, etc.). Adapter `workers\gptsovits.py` uses upstream `TTS_Config/TTS`, loads `models\gpt-sovits\gsv-v2final-pretrained`, `chinese-hubert-base`, and `chinese-roberta-wwm-ext-large`, and uses `repos\CosyVoice\asset\zero_shot_prompt.wav` as the default reference audio. The Chinese G2PW pinyin directory `GPT_SoVITS\text\G2PWModel` is populated from the `g2pw-model` manifest group at `repos\GPT-SoVITS\GPT_SoVITS\text\G2PWModel`.
 - `cosyvoice2`: environment `envs\cosyvoice`; dependency list `requirements\engine-cosyvoice2-py311.txt` (`transformers==4.51.3`, `tokenizers==0.21.4`, `diffusers==0.29.0`, `conformer`, `HyperPyYAML`, `hydra-core`, `lightning==2.2.4`, `onnxruntime==1.18.0`, `onnx==1.16.0`, `librosa==0.10.2`, `wetext==0.0.4`, `pyworld`, `matplotlib`, `pyarrow==18.1.0`, etc.). Adapter `workers\cosyvoice2.py` adds both `repo_dir\third_party\Matcha-TTS` and `repo_dir` to `sys.path`, calls `cosyvoice.cli.cosyvoice.AutoModel` with `models\cosyvoice2`, uses zero-shot cloning for Chinese and cross-lingual cloning for other languages.
 
 Quick verification of the five GPU engines (ensure `deploy\` has LingoFuse DLLs and models are prepared per section 5):
@@ -168,14 +169,26 @@ foreach ($e in 'chatterbox','voxcpm2','spark-tts','gpt-sovits','cosyvoice2') {
 
 ## 5. Download models
 
-Model weights are not stored in Git. `config/models.json` records 11 model groups (10 directories + 1 tar.bz2 release archive) with upstream repository, per-file byte size, and SHA-256.
+Model weights are not stored in Git. `config/models.json` records 12 manifest groups (runtime model directories plus one release archive; `g2pw-model` maps to `repos/GPT-SoVITS/GPT_SoVITS/text/G2PWModel`) with self-hosted ModelScope repository, per-file byte size, and SHA-256.
+
+For a first-time user, run the one-command wrapper, which downloads all missing runtime model files and then checks the complete tree:
+
+```powershell
+$env:TTS_LAB_ROOT = '<tts-workspace>'
+<python> -X utf8 scripts\download_all_tts_models.py --list
+<python> -X utf8 scripts\download_all_tts_models.py
+```
+
+All repository links, per-engine sizes, a beginner walkthrough, and troubleshooting are in `docs/MODELSCOPE_DOWNLOAD_LINKS.md`.
+
+Direct control through the manifest helper:
 
 ```powershell
 # 1) Check local availability without downloading
 <python> -X utf8 download_models.py --check
 
-# 2) Check only required files for enabled engines (kokoro, melotts-zh, two BERTs, chinese-roberta inside gpt-sovits)
-<python> -X utf8 download_models.py --check --hash --model kokoro,melotts-zh,bert-base-multilingual-uncased,bert-base-uncased,gpt-sovits
+# 2) Check required files for enabled engines (Kokoro, MeloTTS, BERTs, GPT-SoVITS, G2PW)
+<python> -X utf8 download_models.py --check --hash --model kokoro,melotts-zh,bert-base-multilingual-uncased,bert-base-uncased,gpt-sovits,g2pw-model
 
 # 3) Download all missing files (self-hosted per-engine ModelScope repos by default; .part resume supported)
 <python> -X utf8 download_models.py
@@ -186,7 +199,7 @@ Model weights are not stored in Git. `config/models.json` records 11 model group
 
 Options: `--check` verifies only; `--hash` also checks SHA-256 (about 3–4 minutes for the full set); `--model` can be repeated or comma-separated; `--source modelscope|upstream|hf` selects the source (default `modelscope` = the corresponding self-hosted standalone repository, such as `tts-lf-kokoro` or `tts-lf-melotts`; `upstream` = original upstream ModelScope repositories; `hf` = `hf-mirror.com`, where small metadata files such as `tokenizer_config.json` may differ in formatting and produce a warning while large weight mismatches are deleted and reported; `TTS_MODEL_SOURCE` is also supported); `--dest` sets the data root; `--force` re-downloads; `--retries` sets retry count.
 
-Model manifest details, upstream repository IDs, licenses, and notes are in `docs/MODEL_DEPLOYMENT.md`. Download verification: `melotts-zh` and `kokoro` were downloaded from the earlier collection repository `PassByYou888/tts-lf-models` and passed SHA-256 checks; after splitting into per-engine repositories, the public API was used to verify all 11/11 model paths and sizes file by file; upstream ModelScope and hf-mirror paths were also verified; local `--check` passes for all 11 model groups.
+Model manifest details, upstream repository IDs, licenses, and notes are in `docs/MODEL_DEPLOYMENT.md`. Download verification: `melotts-zh` and `kokoro` were downloaded from the earlier collection repository `PassByYou888/tts-lf-models` and passed SHA-256 checks; after splitting into per-engine repositories, the public API was used to verify all 12/12 model paths and sizes file by file; upstream ModelScope and hf-mirror paths were also verified; local `--check` passes for all 12 model groups, including the self-hosted G2PWModel resource.
 
 ## 6. Start the service and self-test
 
@@ -337,4 +350,4 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'
 - **Pascal self-test:** `_1500_TTS_CLI.exe --auto` starts the local service automatically through `TTS_LF_ROOT=<tts-workspace>\app` and passes 11/11 checks with exit 0 (Kokoro and MeloTTS output under `<tts-workspace>\out\`).
 - **Pascal LCL GUI demos:** `_1501_TTS_LF_Studio` exit 0 (Kokoro 3.496 s @24 kHz, RTF 0.316, 62 real waveform peaks); `_1502_TTS_LF_Dubbing` exit 0 (3/3 segments, total 9.978 s, average RTF 1.484); both capture 1280×840 screenshots; evidence in `source-data\demo\`, screenshots in `demos\screenshots\`.
 - **Delphi compatibility:** Studio 37.0 `dcc32` / `dcc64` compile 6 TTS client units including `TTS.Facade` with exit 0 (L2, compile only).
-- **Model verification:** `download_models.py --check` reports 11/11 model groups complete; the earlier self-hosted ModelScope collection `PassByYou888/tts-lf-models` (514 files, 32,814,147,198 B) uploaded with 510/510 SHA-256 matches; on 2026-12-22 it was split into 8 per-engine repositories plus 7 extended model repositories, with the public API verifying all 11/11 groups file by file; `melotts-zh` and `kokoro` were pulled from the self-hosted repositories successfully.
+- **Model verification:** `download_models.py --check` reports 12/12 model groups complete; the earlier self-hosted ModelScope collection `PassByYou888/tts-lf-models` (514 files, 32,814,147,198 B) uploaded with 510/510 SHA-256 matches; on 2026-12-22 it was split into 8 per-engine repositories plus 7 extended model repositories, with the public API verifying all 12/12 runtime groups file by file (including `g2pw-model`); `melotts-zh` and `kokoro` were pulled from the self-hosted repositories successfully.

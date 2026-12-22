@@ -21,7 +21,7 @@ All enabled engines are reachable through the Python service, LingoFuse IPC, the
 - `chatterbox` — enabled; Chatterbox Multilingual; CUDA-capable GPU; 24 kHz; verified with service selftest and Python smoke.
 - `voxcpm2` — enabled; VoxCPM2; CUDA-capable GPU; 48 kHz; verified with service selftest and Python smoke.
 - `spark-tts` — enabled; Spark-TTS-0.5B; CUDA-capable GPU; 16 kHz; verified with service selftest and Python smoke. Weights are CC-BY-NC-SA-4.0 (non-commercial).
-- `gpt-sovits` — enabled; GPT-SoVITS v2; CUDA-capable GPU; 32 kHz; verified with service selftest and Python smoke. The G2PW text-front-end resource is prepared outside Git and is not yet listed in `config/models.json`.
+- `gpt-sovits` — enabled; GPT-SoVITS v2; CUDA-capable GPU; 32 kHz; verified with service selftest and Python smoke. The G2PW text-front-end resource is published in `PassByYou888/tts-lf-gpt-sovits` and covered by the `g2pw-model` manifest group.
 - `cosyvoice2` — enabled; CosyVoice2-0.5B; CUDA-capable GPU; 24 kHz; verified with service selftest and Python smoke. The Pascal Studio demo skips eager voice enumeration for this engine and lets the service use its default voice.
 - `indextts2` — disabled by default; the main IndexTTS-2 weights and `w2v-bert-2.0` are present in the manifest, but auxiliary files (`hf_cache/semantic_codec_model.safetensors`, `hf_cache/campplus_cn_common.bin`, `hf_cache/bigvgan/config.json`, `hf_cache/bigvgan/bigvgan_generator.pt`) are not in the published model set. The engine is therefore excluded from the enabled count and GPU runtime verification.
 
@@ -51,11 +51,11 @@ All enabled engines are reachable through the Python service, LingoFuse IPC, the
 ## 6. Known limitations
 
 - `indextts2` remains disabled pending the auxiliary model files.
-- `gpt-sovits` G2PW front-end assets are not yet bundled in the self-hosted ModelScope repository.
 - The extended ModelScope survey models (CosyVoice3, OpenAudio S1 Mini, Fish Speech 1.5, F5-TTS, OpenVoiceV2, ChatTTS, Fish S2 Pro) are published as standalone model repositories but are not wired into the runtime adapters.
 - Only FPC runtime behavior is claimed for the Pascal demos. Delphi support is compile compatibility only.
-- Model check and hash checks are available through `download_models.py --check --hash`; run them after any manual filesystem change.
+- Model check and hash checks are available through `scripts/download_all_tts_models.py --check-only --hash` or `download_models.py --check --hash`; run them after any manual filesystem change.
 
 ## 7. Review record
 
 - 2026-12-22: translated documentation and demo UI to English; re-ran the real U-disk service demos, refreshed screenshots and evidence, and verified the service/manifest/build gates. See `docs/BUILD_AND_RUN.md` §10 and the repository WorkLog for details.
+- 2026-12-22: added the beginner all-model downloader and centralized ModelScope link guide; published G2PWModel in the self-hosted GPT-SoVITS repository and verified 12/12 runtime model groups against the public ModelScope API and local files.

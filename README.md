@@ -25,7 +25,7 @@ The repository is **English-first**: documentation, demo interfaces, filenames, 
 
 **What is not stored in this repository:**
 
-- Model weights (downloadable from the project's ModelScope repositories through `download_models.py`).
+- Model weights (downloadable from the project's ModelScope repositories through the included Python downloader; see §3.3 and [`docs/MODELSCOPE_DOWNLOAD_LINKS.md`](docs/MODELSCOPE_DOWNLOAD_LINKS.md)).
 - LingoFuse native runtime DLLs (`LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll`, `mimalloc-redirect.dll`). Python bindings are vendored under `vendor/lingofuse`; native DLLs must be copied to `deploy/` from a LingoFuse distribution or local build.
 - Engine virtual environments and generated WAV files.
 
@@ -34,7 +34,8 @@ The repository is **English-first**: documentation, demo interfaces, filenames, 
 ## 2. Repository layout
 
 - `tts_lf_service.py` — service entry point (Python standard library runtime; Python 3.10+).
-- `download_models.py` — root model downloader wrapper; forwards to `scripts/download_models.py`.
+- `download_models.py` — manifest-driven model downloader/verifier; forwards to `scripts/download_models.py`.
+- `scripts/download_all_tts_models.py` — beginner-friendly one-command downloader: downloads all runtime models and verifies them.
 - `config/service.json` — service configuration; paths use `${TTS_LAB_ROOT}` placeholders.
 - `config/models.json` — model manifest (source repositories, sizes, SHA-256 hashes).
 - `src/ttslf/` — service implementation and per-engine worker adapters.
@@ -47,7 +48,7 @@ The repository is **English-first**: documentation, demo interfaces, filenames, 
 - `requirements/` — pinned pip freeze files for each engine environment.
 - `scripts/` — runtime copy, engine source setup, model download, and service helpers.
 - `source-data/` — verification evidence (demo results/logs, client smoke logs, Delphi compile logs, service selftest outputs).
-- `docs/` — `BUILD_AND_RUN.md`, `MODEL_DEPLOYMENT.md`, `API.md`, and `TTS_OPEN_SOURCE_SURVEY.md`.
+- `docs/` — `BUILD_AND_RUN.md`, `MODEL_DEPLOYMENT.md`, `MODELSCOPE_DOWNLOAD_LINKS.md`, `API.md`, and `TTS_OPEN_SOURCE_SURVEY.md`.
 
 ---
 
@@ -73,7 +74,27 @@ python -X utf8 tts_lf_service.py --engines
 
 ### 3.3 Prepare models and engine environments
 
-The complete model set is about 26.6 GiB. Models are stored outside Git under `<TTS_LAB_ROOT>/models` and are downloaded from the project's own ModelScope repositories by default:
+The complete runtime model set is about 27.2 GiB (12 model groups, 471 files). Models are stored outside Git and are downloaded from the project's own ModelScope repositories by default. The ModelScope profile is <https://www.modelscope.cn/models/PassByYou888>.
+
+First-time users can use the one-command Python downloader. It needs only the Python standard library, downloads all missing runtime models, resumes interrupted downloads, verifies SHA-256 hashes, and checks the complete tree:
+
+```powershell
+# 1. Choose the workspace that will hold models and runtime files
+$env:TTS_LAB_ROOT = "<tts-workspace>"
+
+# 2. Inspect the model list, repository names, and sizes (no download)
+python -X utf8 scripts\download_all_tts_models.py --list
+
+# 3. Download every missing runtime model and verify it
+python -X utf8 scripts\download_all_tts_models.py
+
+# 4. Verify again later (add --hash for full SHA-256)
+python -X utf8 scripts\download_all_tts_models.py --check-only
+```
+
+Every repository link, per-engine model list, manual fallback command, and troubleshooting note is collected in [`docs/MODELSCOPE_DOWNLOAD_LINKS.md`](docs/MODELSCOPE_DOWNLOAD_LINKS.md).
+
+The lower-level manifest helper is also available:
 
 ```powershell
 # Inspect availability without downloading
@@ -194,8 +215,9 @@ Build and run commands are in [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) �
 
 ## 7. Limitations and notes
 
-- `indextts2` remains disabled; its missing auxiliary files are not in the published model set.
-- The GPT-SoVITS Chinese G2PW text-front-end resource is not part of `config/models.json`; see `docs/MODEL_DEPLOYMENT.md` for details.
+- `indextts2` remains disabled; four auxiliary files are not yet in the published model set, so only its main model and w2v-BERT 2.0 can currently be downloaded.
+- GPT-SoVITS Chinese synthesis uses the `g2pw-model` manifest group (G2PWModel, 607.8 MB), published in `PassByYou888/tts-lf-gpt-sovits` and downloaded automatically by the model downloader.
+- The seven extended model repositories listed in [`docs/MODELSCOPE_DOWNLOAD_LINKS.md`](docs/MODELSCOPE_DOWNLOAD_LINKS.md) are uploaded for future integration but are not part of the default runtime manifest.
 - The seven enabled engines were verified in the current Windows x64 environment; other platforms may require rebuilding runtime DLLs and engine environments.
 - `spark-tts` weights are published under **CC-BY-NC-SA-4.0 (non-commercial only)**; `indextts2` weights follow Bilibili's separate model license. Check `THIRD_PARTY_NOTICES.md` before commercial use.
 - Demo screenshots are taken from the real running application. They contain no cursor or internal host information.
@@ -211,6 +233,7 @@ TTS-LF original code and documentation are licensed under Apache-2.0. Third-part
 ## 9. Documentation
 
 - [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) — full build, environment, runtime, CLI, Delphi, and GUI demo instructions.
+- [`docs/MODELSCOPE_DOWNLOAD_LINKS.md`](docs/MODELSCOPE_DOWNLOAD_LINKS.md) — every ModelScope repository link, the beginner download walkthrough, and troubleshooting.
 - [`docs/MODEL_DEPLOYMENT.md`](docs/MODEL_DEPLOYMENT.md) — model manifest, ModelScope repositories, licenses, and checksum procedures.
 - [`docs/API.md`](docs/API.md) — protocol, error codes, Pascal/Python clients, and configuration reference.
 - [`docs/TTS_OPEN_SOURCE_SURVEY.md`](docs/TTS_OPEN_SOURCE_SURVEY.md) — upstream project survey and selection rationale.
