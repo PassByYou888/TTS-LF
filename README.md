@@ -185,6 +185,7 @@ end;
   进程级 mesh 引用计数 + 临界区串行化，与 CTranslate2.Client / Laya.Client 同款实现。不抛异常，失败填 `ErrorCode/ErrorMessage`。
 - `TTTSServiceManager`：自动定位 `tts_lf_service.py`（exe 目录向上 4 级 → `TTS_LF_ROOT` 环境变量 → `<repos>\TTS-LF`）
   与 Python（`TTS_LF_PYTHON` 环境变量 → `<Python>\python.exe` 等），用 `TShellRunner` 隐藏启动、把 stdout/stderr 写入日志并轮询 `tts.info`；`StopService` 通过 `tts.shutdown` 优雅退出。
+- Pascal Make（统一生成/矫正 `.lpi`/`.dproj` 并构建）：`pmmake clients\pascal\pmmake.pms --build --mode=Release`（本机仅 FPC/lpi 可验收；Delphi 端仍需外部 Z-core 路径）
 - 编译（FPC 3.2.2，控制台程序，已在仓库目录实测 8.5 秒通过）：
   `fpc -Mdelphi -Fu"<repo>\clients\pascal" -Fu"<LingoFuse>\pascal" -FU".\Temp\dcu" -o".\Binary\tts_demo_cli.exe" clients\pascal\demo\tts_demo_cli.lpr`
 - Delphi 编译兼容：RAD Studio 37.0 `dcc32`/`dcc64` 编译 `clients\pascal\demo\TTSDelphiCompileTest.dpr` 均 exit 0（L2 仅编译，不提供 Delphi 运行 demo），证据见 `source-data\delphi_compile\`。完整命令与注意点见 [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) §7.2。

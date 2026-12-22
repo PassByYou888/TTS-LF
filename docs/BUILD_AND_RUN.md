@@ -174,6 +174,8 @@ powershell -ExecutionPolicy Bypass -File scripts\start_service.ps1
 
 ### 7.1 FPC 3.2.2（已运行验证，L1）
 
+统一工程入口：`pmmake clients\pascal\pmmake.pms --build --mode=Release`（Pascal Make 生成/矫正 `clients\pascal\demo\tts_demo_cli.lpi` 与 `TTSDelphiCompileTest.dproj`；本机 FPC/lpi 已实测通过，Delphi 侧仍需外部 Z-core 单元路径）。
+
 被测工程位于作者机器 `<demos>\TTSPascal_Demo`，其 `Common` 目录是 `clients\pascal\` 7 个单元的副本，`_1500_TTS_CLI\tts_demo_cli.lpr` 与仓库 `clients\pascal\demo\tts_demo_cli.lpr` 相同。在仓库内直接编译的做法：
 
 ```powershell
