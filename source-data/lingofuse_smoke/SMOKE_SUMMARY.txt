@@ -1,6 +1,6 @@
-TTS-LF Python LingoFuse multi-engine smoke summary (AIBASE5, U:\TTS-LF service)
+TTS-LF Python LingoFuse multi-engine smoke summary (local service)
 date: 2026-12-22
-client: U:\TTS-LF\app\tests\lf_client_smoke.py ipc:tts <engine>
+client: tests/lf_client_smoke.py ipc:tts <engine>
 
 kokoro	PASS	duration_s=3.112	synth_s=0.894	rtf=0.287
 melotts	PASS	duration_s=4.137	synth_s=13.224	rtf=3.197

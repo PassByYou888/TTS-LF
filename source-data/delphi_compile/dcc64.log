@@ -1,14 +1,14 @@
 Embarcadero Delphi for Win64 compiler version 37.0
 Copyright (c) 1983,2026 Embarcadero Technologies, Inc.
-Q:\TTSPascal_Demo\Common\TTS.Protocol.pas(178) Hint: H2077 Value assigned to 'child' never used
-Q:\TTSPascal_Demo\Common\TTS.Protocol.pas(299) Hint: H2077 Value assigned to 'item' never used
-Q:\TTSPascal_Demo\Common\lingofuse_import.pas(881) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
-Q:\TTSPascal_Demo\Common\lingofuse_import.pas(892) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
-Q:\TTSPascal_Demo\Common\lingofuse_import.pas(903) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
-Q:\TTSPascal_Demo\Common\lingofuse_import.pas(1059) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
-Q:\TTSPascal_Demo\Common\lingofuse_import.pas(1305) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
-Q:\TTSPascal_Demo\Common\lingofuse_helper.pas(2290) Warning: W1029 Duplicate constructor 'LF.TDataHandle.Create_Permanent' with identical parameters will be inaccessible from C++
-Q:\TTSPascal_Demo\Common\TTS.Service.Manager.pas(103) Warning: W1050 WideChar reduced to byte char in set expressions.  Consider using 'CharInSet' function in 'System.SysUtils' unit, or 'TCharHelper.IsInArray' function in 'System.Character' unit.
-Q:\TTSPascal_Demo\Common\TTS.Service.Manager.pas(475) Hint: H2077 Value assigned to 'asked' never used
-Q:\TTSPascal_Demo\Common\TTS.Facade.pas(126) Hint: H2077 Value assigned to 'TTTSFacade.EnsureReady' never used
-166326 lines, 5.38 seconds, 3451052 bytes code, 391076 bytes data.
+clients\pascal\TTS.Protocol.pas(178) Hint: H2077 Value assigned to 'child' never used
+clients\pascal\TTS.Protocol.pas(299) Hint: H2077 Value assigned to 'item' never used
+clients\pascal\lingofuse_import.pas(881) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
+clients\pascal\lingofuse_import.pas(892) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
+clients\pascal\lingofuse_import.pas(903) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
+clients\pascal\lingofuse_import.pas(1059) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
+clients\pascal\lingofuse_import.pas(1305) Warning: W1000 Symbol 'UTF8Decode' is deprecated: 'Use UTF8ToWideString or UTF8ToString'
+clients\pascal\lingofuse_helper.pas(2290) Warning: W1029 Duplicate constructor 'LF.TDataHandle.Create_Permanent' with identical parameters will be inaccessible from C++
+clients\pascal\TTS.Service.Manager.pas(103) Warning: W1050 WideChar reduced to byte char in set expressions.  Consider using 'CharInSet' function in 'System.SysUtils' unit, or 'TCharHelper.IsInArray' function in 'System.Character' unit.
+clients\pascal\TTS.Service.Manager.pas(495) Hint: H2077 Value assigned to 'asked' never used
+clients\pascal\TTS.Facade.pas(126) Hint: H2077 Value assigned to 'TTTSFacade.EnsureReady' never used
+158003 lines, 6.30 seconds, 3407588 bytes code, 390844 bytes data.

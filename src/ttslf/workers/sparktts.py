@@ -48,8 +48,8 @@ def init(spec, cfg):
         "sample_rate": int(getattr(model, "sample_rate", 16000)),
         "device": device,
         "voices": [
-            {"id": "female", "name": "女声（默认，moderate）"},
-            {"id": "male", "name": "男声（默认，moderate）"},
+            {"id": "female", "name": "Female (default, moderate)"},
+            {"id": "male", "name": "Male (default, moderate)"},
         ],
         "load_s": round(time.time() - t0, 2),
     }

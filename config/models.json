@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "description": "TTS-LF 模型清单：相对 TTS_LAB_ROOT 的目录、自有 ModelScope 每引擎独立仓库（默认）/ 上游 ModelScope / hf-mirror 三种来源、每个运行文件的字节数与 SHA256。模型权重不入 Git 仓库，用 scripts/download_models.py 下载。",
+  "description": "TTS-LF model manifest: directory relative to TTS_LAB_ROOT, three sources (self-hosted per-engine ModelScope repositories by default / upstream ModelScope / hf-mirror), and byte size and SHA-256 for every runtime file. Model weights are not stored in Git; download them with scripts/download_models.py.",
   "default_source": "modelscope",
   "sources": {
     "modelscope": {
-      "label": "自有 ModelScope 仓库（默认）",
+      "label": "Self-hosted ModelScope repositories (default)",
       "url": "https://www.modelscope.cn/models/{repo}/resolve/{revision}/{path}"
     },
     "upstream": {
-      "label": "ModelScope 上游仓库",
+      "label": "Upstream ModelScope repositories",
       "url": "https://www.modelscope.cn/models/{repo}/resolve/{revision}/{path}"
     },
     "hf": {
-      "label": "hf-mirror.com 镜像",
+      "label": "hf-mirror.com mirror",
       "url": "https://hf-mirror.com/{repo}/resolve/{revision}/{path}"
     }
   },
@@ -20,7 +20,7 @@
   "models": [
     {
       "name": "kokoro",
-      "title": "Kokoro-82M v1.1 多语言 ONNX 包（sherpa-onnx 发行包）",
+      "title": "Kokoro-82M v1.1 multilingual ONNX package (sherpa-onnx release)",
       "license": "Apache-2.0",
       "license_note": "",
       "used_by": [
@@ -1964,11 +1964,11 @@
           "sha256": "e64a5a581d8c2a350d848f51c3121657cd83aa07ed6109172177345874a7244c"
         }
       ],
-      "source_note": "自有 ModelScope 仓库为解压后的完整目录；上游来源使用 k2-fsa/sherpa-onnx Release 压缩包"
+      "source_note": "Self-hosted ModelScope repository contains the extracted directory; upstream source uses the k2-fsa/sherpa-onnx Release archive"
     },
     {
       "name": "melotts-zh",
-      "title": "MeloTTS 中文模型（myshell-ai）",
+      "title": "MeloTTS Chinese model (myshell-ai)",
       "license": "MIT",
       "license_note": "",
       "used_by": [
@@ -2006,7 +2006,7 @@
     },
     {
       "name": "bert-base-multilingual-uncased",
-      "title": "BERT base multilingual uncased（MeloTTS 中英混合与英文 BERT 特征）",
+      "title": "BERT base multilingual uncased (MeloTTS ZH_MIX_EN and English BERT features)",
       "license": "Apache-2.0",
       "license_note": "",
       "used_by": [
@@ -2064,7 +2064,7 @@
     },
     {
       "name": "bert-base-uncased",
-      "title": "BERT base uncased（MeloTTS 英文 BERT 特征）",
+      "title": "BERT base uncased (MeloTTS English BERT features)",
       "license": "Apache-2.0",
       "license_note": "",
       "used_by": [
@@ -2122,9 +2122,9 @@
     },
     {
       "name": "gpt-sovits",
-      "title": "GPT-SoVITS v2 预训练权重（含 chinese-roberta-wwm-ext-large，MeloTTS 中文 BERT 也复用）",
+      "title": "GPT-SoVITS v2 pretrained weights (includes chinese-roberta-wwm-ext-large, also reused by MeloTTS for Chinese BERT)",
       "license": "MIT",
-      "license_note": "代码与权重仓库标注 MIT；具体模型卡以上游为准",
+      "license_note": "Code and weight repository marked MIT; refer to the upstream model card for exact terms",
       "used_by": [
         "melotts",
         "gpt-sovits"
@@ -2201,7 +2201,7 @@
     },
     {
       "name": "cosyvoice2",
-      "title": "CosyVoice2-0.5B（阿里 FunAudioLLM）",
+      "title": "CosyVoice2-0.5B (Alibaba FunAudioLLM)",
       "license": "Apache-2.0",
       "license_note": "",
       "used_by": [
@@ -2290,8 +2290,8 @@
     {
       "name": "indextts2",
       "title": "IndexTTS-2（bilibili index-tts）",
-      "license": "Apache-2.0（代码）/ bilibili 模型使用许可协议（权重）",
-      "license_note": "权重适用单独的《bilibili 模型使用许可协议》，月活或年收入超 1 亿需申请商业许可，详见上游 LICENSE_ZH.txt",
+      "license": "Apache-2.0 (code) / Bilibili Model License (weights)",
+      "license_note": "Weights are subject to the separate Bilibili Model License; organizations above the stated MAU/annual-revenue threshold need a commercial license; see upstream LICENSE_ZH.txt",
       "used_by": [
         "indextts2"
       ],
@@ -2407,9 +2407,9 @@
     },
     {
       "name": "spark-tts",
-      "title": "Spark-TTS-0.5B（SparkAudio，Qwen2.5 骨干）",
+      "title": "Spark-TTS-0.5B (SparkAudio, Qwen2.5 backbone)",
       "license": "CC-BY-NC-SA-4.0",
-      "license_note": "上游已从 Apache-2.0 改为 CC-BY-NC-SA-4.0，仅限非商业用途",
+      "license_note": "Upstream changed from Apache-2.0 to CC-BY-NC-SA-4.0, non-commercial use only",
       "used_by": [
         "spark-tts"
       ],
@@ -2641,7 +2641,7 @@
     },
     {
       "name": "w2v-bert-2.0",
-      "title": "w2v-BERT 2.0（IndexTTS-2 声学编码器依赖）",
+      "title": "w2v-BERT 2.0 (IndexTTS-2 acoustic encoder dependency)",
       "license": "MIT",
       "license_note": "",
       "used_by": [

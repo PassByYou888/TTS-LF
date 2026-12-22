@@ -80,7 +80,7 @@ def main(argv=None) -> int:
                 return 0
             params = {
                 "engine": args.engine or cfg.get("default_engine"),
-                "text": args.text or "你好，这是 TTS-LF 服务的自检合成。",
+                "text": args.text or "\u4f60\u597d\uff0c\u8fd9\u662f TTS-LF \u670d\u52a1\u7684\u81ea\u68c0\u5408\u6210\u3002",
             }
             res = reg.synthesize(params)
             print(json.dumps({"ok": True, "data": res}, ensure_ascii=False, indent=2))

@@ -18,7 +18,7 @@ index 6e482be..0619ef4 100644
 -                          'FR': fr_bert, 'SP': sp_bert, 'ES': sp_bert, "KR": kr_bert}
 -    bert = lang_bert_func_map[language](norm_text, word2ph, device)
 -    return bert
-+    # 本地精简：只按需导入当前语言用到的 BERT 模块（避免 Windows 无日/韩/法/西依赖时报错）
++    # Local slim build: import only the BERT module needed by the active language (avoids missing JP/KR/FR/ES deps on Windows)
 +    if language == 'ZH':
 +        from .chinese_bert import get_bert_feature as fn
 +    elif language == 'EN':

@@ -108,7 +108,7 @@ def init(spec, cfg):
     if not os.path.isfile(prompt_wav):
         raise FileNotFoundError("GPT-SoVITS prompt wav not found: %s" % prompt_wav)
     _state.update(pipeline=pipeline, prompt_wav=prompt_wav,
-                  prompt_text=str(spec.get("prompt_text") or "希望你以后能够做的比我还好呦。"))
+                  prompt_text=str(spec.get("prompt_text") or "\u5e0c\u671b\u4f60\u4ee5\u540e\u80fd\u591f\u505a\u7684\u6bd4\u6211\u8fd8\u597d\u5466\u3002"))
     langs = [x for x in ("zh", "en", "ja", "ko", "yue") if x in tts_config.languages]
     return {
         "engine": "gpt-sovits",
@@ -116,7 +116,7 @@ def init(spec, cfg):
         "model": "gpt-sovits-v2final",
         "sample_rate": 32000,
         "device": device,
-        "voices": [{"id": x, "name": "语言 %s（参考音频零样本克隆）" % x} for x in langs],
+        "voices": [{"id": x, "name": "language %s (reference-audio zero-shot clone)" % x} for x in langs],
         "prompt_wav": prompt_wav,
         "load_s": round(time.time() - t0, 2),
     }

@@ -46,7 +46,7 @@ def init(spec, cfg):
         "model": os.path.basename(model_dir),
         "sample_rate": sr,
         "device": device,
-        "voices": [{"id": "default", "name": "默认音色（可用文本前括号描述音色）"}],
+        "voices": [{"id": "default", "name": "Default voice (describe a voice in leading parentheses in the text)"}],
         "load_s": round(time.time() - t0, 2),
     }
 

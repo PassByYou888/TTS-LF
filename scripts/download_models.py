@@ -9,10 +9,10 @@ Examples
 --------
     python scripts/download_models.py --check
     python scripts/download_models.py --check --hash --model melotts-zh
-    python scripts/download_models.py                     # default: 每引擎独立自有仓库（见 config/models.json，如 PassByYou888/tts-lf-kokoro）
+    python scripts/download_models.py                     # default: self-hosted per-engine repositories (see config/models.json, e.g. PassByYou888/tts-lf-kokoro)
     python scripts/download_models.py --source hf --model kokoro
     python scripts/download_models.py --source upstream --model melotts-zh
-    python scripts/download_models.py --dest E:\\TTS_Lab --check
+    python scripts/download_models.py --dest <TTS_DATA_ROOT> --check
 
 Data root resolution (same rules as ttslf/config.py):
     TTS_LAB_ROOT env  >  "data_root" in config/service.json  >  <repo>/data
@@ -104,7 +104,7 @@ def select_models(manifest, names):
     picked = []
     for w in wanted:
         if w not in known:
-            raise SystemExit("未知模型 %r，可选: %s" % (w, ", ".join(m["name"] for m in models)))
+            raise SystemExit("Unknown model %r. Available: %s" % (w, ", ".join(m["name"] for m in models)))
         picked.append(known[w])
     return picked
 
@@ -113,7 +113,7 @@ def file_url(model, rel_path, source, source_spec):
     if source in ("modelscope", "upstream"):
         spec = (model.get("sources") or {}).get(source) or {}
         if not spec.get("repo"):
-            raise RuntimeError("模型 %s 未登记 %s 来源" % (model["name"], source))
+            raise RuntimeError("Model %s has no %s source registered" % (model["name"], source))
         template = source_spec["url"]
         repo_path = rel_path
         prefix = str(spec.get("prefix") or "").strip("/")
@@ -123,11 +123,11 @@ def file_url(model, rel_path, source, source_spec):
     elif source == "hf":
         spec = (model.get("sources") or {}).get("hf") or {}
         if not spec.get("repo"):
-            raise RuntimeError("模型 %s 未登记 HF 上游" % model["name"])
+            raise RuntimeError("Model %s has no HF upstream registered" % model["name"])
         template = source_spec["url"]
         url = template.format(repo=spec["repo"], revision=spec.get("revision") or "main", path=rel_path)
     else:
-        raise RuntimeError("未知来源 %r" % source)
+        raise RuntimeError("Unknown source %r" % source)
     # Quote each path segment but keep slashes.
     parts = urllib.parse.urlsplit(url)
     quoted_path = "/".join(urllib.parse.quote(seg) for seg in parts.path.split("/"))
@@ -190,15 +190,15 @@ def download_to(url, target, label, expected_size=0, retries=3):
             sys.stdout.write("\n")
             got = os.path.getsize(part)
             if expected_size and got != expected_size:
-                raise IOError("大小不符: got %d expected %d" % (got, expected_size))
+                raise IOError("Size mismatch: got %d expected %d" % (got, expected_size))
             os.replace(part, target)
             return target
         except Exception as exc:  # noqa: BLE001
             last_err = exc
-            sys.stdout.write("\n  [重试 %d/%d] %s: %s\n" % (attempt, retries, label, exc))
+            sys.stdout.write("\n  [retry %d/%d] %s: %s\n" % (attempt, retries, label, exc))
             sys.stdout.flush()
             time.sleep(min(5 * attempt, 15))
-    raise RuntimeError("下载失败 %s: %s" % (label, last_err))
+    raise RuntimeError("Download failed %s: %s" % (label, last_err))
 
 
 def check_plain_file(model_dir, entry, do_hash):
@@ -221,7 +221,7 @@ def check_archive_model(model_dir, model):
     problems = []
     root = os.path.join(model_dir, archive.get("creates", ""))
     if not os.path.isdir(root):
-        return ["MISSING 目录 %s" % root]
+        return ["MISSING directory %s" % root]
     for vf in model.get("verify_files") or []:
         fp = os.path.join(root, vf["path"].replace("/", os.sep))
         if not os.path.isfile(fp):
@@ -241,13 +241,13 @@ def ensure_archive_model(model, model_dir, source, source_spec, do_check, do_has
         if problems:
             tar_path = os.path.join(model_dir, archive["url"].rsplit("/", 1)[-1])
             if not os.path.isfile(tar_path) or (archive.get("size") and os.path.getsize(tar_path) != archive["size"]):
-                print("下载 %s 发行包 %s" % (model["name"], fmt_size(archive["size"])))
+                print("Downloading %s release archive %s" % (model["name"], fmt_size(archive["size"])))
                 download_to(archive["url"], tar_path, archive["url"].rsplit("/", 1)[-1], archive.get("size") or 0)
             if archive.get("sha256"):
                 digest = sha256_file(tar_path)
                 if digest.lower() != archive["sha256"].lower():
-                    raise RuntimeError("%s SHA256 不符: %s != %s" % (tar_path, digest, archive["sha256"]))
-            print("解压 %s -> %s" % (os.path.basename(tar_path), model_dir))
+                    raise RuntimeError("%s SHA256 mismatch: %s != %s" % (tar_path, digest, archive["sha256"]))
+            print("Extracting %s -> %s" % (os.path.basename(tar_path), model_dir))
             os.makedirs(model_dir, exist_ok=True)
             with tarfile.open(tar_path, "r:bz2") as tf:
                 tf.extractall(model_dir)
@@ -267,7 +267,7 @@ def cmd_check(args, manifest, models, source_spec, target_root):
     do_hash = args.hash
     total_ok = total_bad = total_missing = 0
     files_total = 0
-    print("检查根目录: %s%s" % (target_root, "  (含 SHA256)" if do_hash else ""))
+    print("Checking root: %s%s" % (target_root, "  (with SHA256)" if do_hash else ""))
     for model in models:
         model_dir = os.path.join(target_root, model["dest"].replace("/", os.sep))
         name = model["name"]
@@ -281,10 +281,10 @@ def cmd_check(args, manifest, models, source_spec, target_root):
             files_total = len(model.get("verify_files") or []) + len(model.get("verify_dirs") or [])
             if problems:
                 total_bad += 1
-                print("  [%s] %-32s 问题 %d: %s" % ("FAIL", name, len(problems), "; ".join(problems[:4])))
+                print("  [%s] %-32s problems %d: %s" % ("FAIL", name, len(problems), "; ".join(problems[:4])))
             else:
                 total_ok += 1
-                print("  [%s] %-32s 关键文件/目录 %d 项齐全" % (" OK ", name, files_total))
+                print("  [%s] %-32s required files/directories complete: %d" % (" OK ", name, files_total))
             continue
         files = model.get("files") or []
         files_dir = model_dir
@@ -299,7 +299,7 @@ def cmd_check(args, manifest, models, source_spec, target_root):
             elif status == "MISSING":
                 missing += 1
                 if len(details) < 4:
-                    details.append("缺 " + entry["path"])
+                    details.append("missing " + entry["path"])
             else:
                 bad += 1
                 if len(details) < 4:
@@ -308,44 +308,44 @@ def cmd_check(args, manifest, models, source_spec, target_root):
         total_missing += missing
         total_bad += bad
         if missing or bad:
-            print("  [FAIL] %-32s OK %d/%d  缺失 %d  异常 %d  %s" % (name, ok, len(files), missing, bad, "; ".join(details)))
+            print("  [FAIL] %-32s OK %d/%d  missing %d  bad %d  %s" % (name, ok, len(files), missing, bad, "; ".join(details)))
         else:
             total_ok += 1
             size = sum(e.get("size") or 0 for e in files)
-            print("  [ OK ] %-32s %d 个文件  %s" % (name, ok, fmt_size(size)))
-    print("汇总: 模型完整 %d / %d，缺失文件 %d，异常文件 %d" % (total_ok, len(models), total_missing, total_bad))
+            print("  [ OK ] %-32s %d files  %s" % (name, ok, fmt_size(size)))
+    print("Summary: complete models %d / %d, missing files %d, bad files %d" % (total_ok, len(models), total_missing, total_bad))
     return 0 if (total_missing == 0 and total_bad == 0) else 1
 
 
 def cmd_download(args, manifest, models, sources, target_root):
     source = args.source
     source_spec = sources[source]
-    print("来源: %s (%s)" % (source, source_label(source)))
-    print("目标根目录: %s" % target_root)
+    print("Source: %s (%s)" % (source, source_label(source)))
+    print("Target root: %s" % target_root)
     failures = []
     for model in models:
         name = model["name"]
         model_dir = os.path.join(target_root, model["dest"].replace("/", os.sep))
         if model.get("archive") and source != "modelscope":
-            print("[%s] 发行包（%s）" % (name, model["title"]))
+            print("[%s] release archive (%s)" % (name, model["title"]))
             try:
                 problems = ensure_archive_model(model, model_dir, source, source_spec, False, False,
                                                 args.force, source_label(source))
             except Exception as exc:  # noqa: BLE001
                 failures.append((name, str(exc)))
-                print("  [失败] %s" % exc)
+                print("  [FAIL] %s" % exc)
                 continue
             if problems:
                 failures.append((name, "; ".join(problems)))
-                print("  [失败] 解压后校验未通过: %s" % "; ".join(problems))
+                print("  [FAIL] post-extract verification failed: %s" % "; ".join(problems))
             else:
-                print("  [完成] %s" % model_dir)
+                print("  [DONE] %s" % model_dir)
             continue
         files = model.get("files") or []
         files_dir = model_dir
         if model.get("archive") and source == "modelscope":
             files_dir = os.path.join(model_dir, model["archive"].get("creates", ""))
-        print("[%s] %s（%d 个文件，%s）" % (name, model["title"], len(files), fmt_size(sum(e.get("size") or 0 for e in files))))
+        print("[%s] %s (%d files, %s)" % (name, model["title"], len(files), fmt_size(sum(e.get("size") or 0 for e in files))))
         for idx, entry in enumerate(files, 1):
             rel = entry["path"]
             target = os.path.join(files_dir, rel.replace("/", os.sep))
@@ -357,62 +357,62 @@ def cmd_download(args, manifest, models, sources, target_root):
                 elif args.hash and entry.get("sha256") and sha256_file(target).lower() != entry["sha256"].lower():
                     need = True
                 else:
-                    print("  [跳过] %s 已存在且大小一致" % rel)
+                    print("  [SKIP] %s exists with matching size" % rel)
                     continue
             else:
                 need = True
             if os.path.isfile(target):
                 os.remove(target)
             url = file_url(model, rel, source, source_spec)
-            print("  下载 %s  (%s)" % (label, fmt_size(entry.get("size") or 0)))
+            print("  Downloading %s  (%s)" % (label, fmt_size(entry.get("size") or 0)))
             try:
                 download_to(url, target, label, entry.get("size") or 0, retries=args.retries)
             except Exception as exc:  # noqa: BLE001
                 failures.append((name + "/" + rel, str(exc)))
-                print("  [失败] %s: %s" % (label, exc))
+                print("  [FAIL] %s: %s" % (label, exc))
                 continue
             if entry.get("sha256"):
                 digest = sha256_file(target)
                 if digest.lower() != entry["sha256"].lower():
-                    msg = "SHA256 不符 %s: %s != %s" % (rel, digest[:16], entry["sha256"][:16])
+                    msg = "SHA256 mismatch %s: %s != %s" % (rel, digest[:16], entry["sha256"][:16])
                     if source == "hf" and (entry.get("size") or 0) <= SMALL_META_LIMIT:
-                        print("  [警告] %s（HF 小元数据文件排版差异，功能等价，已保留）" % msg)
+                        print("  [WARN] %s (HF small metadata formatting difference; functionally equivalent; kept)" % msg)
                     else:
                         os.remove(target)
                         failures.append((name + "/" + rel, msg))
-                        print("  [失败] %s，已删除" % msg)
-        print("  [完成] %s" % files_dir)
+                        print("  [FAIL] %s; file removed" % msg)
+        print("  [DONE] %s" % files_dir)
     if failures:
-        print("\n失败项 %d:" % len(failures))
+        print("\nFailures %d:" % len(failures))
         for k, msg in failures:
             print("  - %s: %s" % (k, msg))
         return 1
-    print("\n全部模型文件就绪。可运行: python scripts/download_models.py --check")
+    print("\nAll model files are ready. Verify with: python scripts/download_models.py --check")
     return 0
 
 
 def source_label(source):
     if source == "modelscope":
-        return "自有 ModelScope 每引擎独立仓库（默认，仓库 ID 见 config/models.json；旧合集仓 PassByYou888/tts-lf-models 保留）"
+        return "Self-hosted per-engine ModelScope repositories (default; repository IDs in config/models.json; legacy collection PassByYou888/tts-lf-models retained)"
     if source == "upstream":
-        return "ModelScope 上游仓库"
+        return "Upstream ModelScope repositories"
     if source == "hf":
-        return "hf-mirror.com 镜像"
+        return "hf-mirror.com mirror"
     return source
 
 
 def main(argv=None):
     _utf8_stdio()
-    parser = argparse.ArgumentParser(description="TTS-LF 模型下载与校验（仅用 Python 标准库）")
-    parser.add_argument("--check", action="store_true", help="只校验本地模型文件，不下载")
-    parser.add_argument("--hash", action="store_true", help="校验/下载时同时核对 SHA256（较慢）")
-    parser.add_argument("--model", action="append", default=[], help="只处理指定模型名，可重复或用逗号分隔")
-    parser.add_argument("--dest", default=None, help="数据根目录（默认取 TTS_LAB_ROOT 或 service.json data_root）")
+    parser = argparse.ArgumentParser(description="TTS-LF model downloader and verifier (Python standard library only)")
+    parser.add_argument("--check", action="store_true", help="Verify local model files only; do not download")
+    parser.add_argument("--hash", action="store_true", help="Also verify SHA-256 during check/download (slower)")
+    parser.add_argument("--model", action="append", default=[], help="Process only selected model names; repeat or comma-separate")
+    parser.add_argument("--dest", default=None, help="Data root (default: TTS_LAB_ROOT or data_root in service.json)")
     parser.add_argument("--source", choices=["modelscope", "upstream", "hf"], default=None,
-                        help="文件来源：modelscope=自有仓库(默认)，upstream=ModelScope 上游，hf=hf-mirror；也可用环境变量 TTS_MODEL_SOURCE")
-    parser.add_argument("--force", action="store_true", help="强制重新下载已有文件")
-    parser.add_argument("--retries", type=int, default=3, help="单个文件重试次数（默认 3）")
-    parser.add_argument("--manifest", default=MANIFEST_PATH, help="模型清单路径（默认 config/models.json）")
+                        help="File source: modelscope=self-hosted repositories (default), upstream=ModelScope upstream, hf=hf-mirror; TTS_MODEL_SOURCE environment variable is also supported")
+    parser.add_argument("--force", action="store_true", help="Force re-download of existing files")
+    parser.add_argument("--retries", type=int, default=3, help="Retry count per file (default 3)")
+    parser.add_argument("--manifest", default=MANIFEST_PATH, help="Model manifest path (default config/models.json)")
     args = parser.parse_args(argv)
 
     manifest = load_json(args.manifest)
@@ -421,7 +421,7 @@ def main(argv=None):
     target_root = os.path.abspath(args.dest) if args.dest else data_root_from_config()
 
     if args.dest and not args.check:
-        print("提示: --dest 只影响本次下载位置；请同步设置 TTS_LAB_ROOT 或在 config/service.json 的 data_root 指向同一目录。")
+        print("Note: --dest only affects this download run; set TTS_LAB_ROOT or data_root in config/service.json to the same directory.")
     if args.check:
         return cmd_check(args, manifest, models, sources, target_root)
     args.source = args.source or os.environ.get("TTS_MODEL_SOURCE") or manifest.get("default_source") or "modelscope"
@@ -432,5 +432,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except KeyboardInterrupt:
-        print("\n已取消")
+        print("\nCancelled")
         sys.exit(130)

@@ -53,7 +53,7 @@ def init(spec, cfg):
     )
     _state.update(
         prompt_wav=os.path.abspath(prompt_wav),
-        prompt_text=str(spec.get("prompt_text") or "希望你以后能够做的比我还好呦。"),
+        prompt_text=str(spec.get("prompt_text") or "\u5e0c\u671b\u4f60\u4ee5\u540e\u80fd\u591f\u505a\u7684\u6bd4\u6211\u8fd8\u597d\u5466\u3002"),
     )
     sr = int(getattr(model, "sample_rate", 24000))
     return {
@@ -64,11 +64,11 @@ def init(spec, cfg):
         "device": device,
         "fp16": use_fp16,
         "voices": [
-            {"id": "zh", "name": "中文（默认参考音频克隆）"},
-            {"id": "en", "name": "English（跨语种）"},
-            {"id": "ja", "name": "日本語（跨语种）"},
-            {"id": "yue", "name": "粤语（跨语种）"},
-            {"id": "ko", "name": "한국어（跨语种）"},
+            {"id": "zh", "name": "Chinese (default reference-audio clone)"},
+            {"id": "en", "name": "English (cross-lingual)"},
+            {"id": "ja", "name": "Japanese (cross-lingual)"},
+            {"id": "yue", "name": "Cantonese (cross-lingual)"},
+            {"id": "ko", "name": "Korean (cross-lingual)"},
         ],
         "prompt_wav": _state["prompt_wav"],
         "load_s": round(time.time() - t0, 2),

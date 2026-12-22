@@ -41,7 +41,7 @@ def main() -> int:
     print("engines:", [(e["id"], e["status"]) for e in eng.get("data", {}).get("engines", [])])
     voices = client.json_call("tts.list_voices", {"engine": engine})
     print("voices(%s): count=%s default=%s" % (engine, voices.get("data", {}).get("count"), voices.get("data", {}).get("default")))
-    r = client.json_call("tts.synthesize", {"engine": engine, "text": "你好，这是通过 LingoFuse 调用的 TTS 合成测试。", "speed": 1.0})
+    r = client.json_call("tts.synthesize", {"engine": engine, "text": "\u4f60\u597d\uff0c\u8fd9\u662f\u901a\u8fc7 LingoFuse \u8c03\u7528\u7684 TTS \u5408\u6210\u6d4b\u8bd5\u3002", "speed": 1.0})
     print(json.dumps(r, ensure_ascii=False)[:800])
     ok = bool(r.get("ok")) and os.path.isfile(r.get("data", {}).get("audio_path", ""))
     print("SMOKE", "PASS" if ok else "FAIL")

@@ -73,7 +73,7 @@ def init(spec, cfg):
     _state["language"] = language
     _state["bert_map"] = bert_map
     _state["spk2id"] = dict(model.hps.data.spk2id)
-    voices = [{"id": str(k), "name": "%s 说话人 %s" % (language, k)} for k in _state["spk2id"].keys()]
+    voices = [{"id": str(k), "name": "%s speaker %s" % (language, k)} for k in _state["spk2id"].keys()]
     return {
         "engine": "melotts",
         "backend": "melo.api.TTS",
