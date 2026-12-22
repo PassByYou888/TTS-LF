@@ -3269,6 +3269,1247 @@
           "sha256": "5b45a98572ed21e3a3ebf50201f3020567f7db40e9a57509b790b2982f5c07b7"
         }
       ]
+    },
+    {
+      "name": "melotts-en-base",
+      "title": "MeloTTS English（基础版）",
+      "license": "mit",
+      "license_note": "MIT；上游模型卡明确允许商用与非商用。",
+      "used_by": [
+        "melotts"
+      ],
+      "runtime_required": false,
+      "dest": "models/melotts-en-base",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-melotts",
+          "revision": "master",
+          "prefix": "melotts-en-base"
+        },
+        "upstream": {
+          "repo": "myshell-ai/MeloTTS-English",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "checkpoint.pth",
+          "size": 207860748,
+          "sha256": "acd278040eaf9536908e2b965273df5a731c44d8f0da66cc5fed7972772ed23c"
+        },
+        {
+          "path": "config.json",
+          "size": 3488,
+          "sha256": "039116c927c70eaa4458d315ea83aaaa99e1fca1c621b50c8ca56b4a5700eb77"
+        }
+      ]
+    },
+    {
+      "name": "melotts-en-v2",
+      "title": "MeloTTS English v2",
+      "license": "mit",
+      "license_note": "MIT；上游模型卡明确允许商用与非商用。",
+      "used_by": [
+        "melotts"
+      ],
+      "runtime_required": false,
+      "dest": "models/melotts-en-v2",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-melotts",
+          "revision": "master",
+          "prefix": "melotts-en-v2"
+        },
+        "upstream": {
+          "repo": "myshell-ai/MeloTTS-English-v2",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "checkpoint.pth",
+          "size": 207769356,
+          "sha256": "794226eb7c1745f3ca281b290613d5f39aa5b0d3b16a117009966f4aaf184757"
+        },
+        {
+          "path": "config.json",
+          "size": 2356,
+          "sha256": "fbe2f4196068b472982651148b912387e03efd42d07c771ce126a60408c3118a"
+        }
+      ]
+    },
+    {
+      "name": "indextts-1",
+      "title": "IndexTTS-1（初代）",
+      "license": "apache-2.0",
+      "license_note": "Apache-2.0（上游模型卡声明）。",
+      "used_by": [
+        "indextts2"
+      ],
+      "runtime_required": false,
+      "dest": "models/indextts-1",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-indextts2",
+          "revision": "master",
+          "prefix": "indextts-1"
+        },
+        "upstream": {
+          "repo": "IndexTeam/Index-TTS",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "bigvgan_discriminator.pth",
+          "size": 1629487449,
+          "sha256": "8a11c977d56c2500c7978affd08678da7a217af124356d88010fa2abcbf51984"
+        },
+        {
+          "path": "bigvgan_generator.pth",
+          "size": 525166944,
+          "sha256": "9ec77084929fad053355669c8b5986e32542f13afeff78ad93389a8f06ce62b0"
+        },
+        {
+          "path": "bpe.model",
+          "size": 476049,
+          "sha256": "cf30028855ff4a89f6663325c88b44a69f74f97990dd410a4b35414c4db31779"
+        },
+        {
+          "path": "config.yaml",
+          "size": 2493,
+          "sha256": "9147da296c1bfd21efd09b467a1452336e49daea433044dec54caffe22c8fc90"
+        },
+        {
+          "path": "dvae.pth",
+          "size": 243316270,
+          "sha256": "c112404dfe25d8d88084b507b0637037a419b4a5a0d9160516d9398a8f2b52c8"
+        },
+        {
+          "path": "gpt.pth",
+          "size": 696529044,
+          "sha256": "7797ed691d9c0295fd30af153d9ff04501e353a4c67c3f898e4b0840a5ef10dd"
+        },
+        {
+          "path": "unigram_12000.vocab",
+          "size": 94747,
+          "sha256": "ef28cd7df6490fa782fabbca4e9106cd0517ca7c57a057f978de27b2885a5d1b"
+        }
+      ]
+    },
+    {
+      "name": "cosyvoice-300m",
+      "title": "CosyVoice-300M 基础版",
+      "license": "apache-2.0",
+      "license_note": "Apache-2.0（FunAudioLLM CosyVoice 官方仓库）；上游模型卡未单独列许可，以官方仓库为准。",
+      "used_by": [
+        "cosyvoice2"
+      ],
+      "runtime_required": false,
+      "dest": "models/cosyvoice-300m",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-cosyvoice2",
+          "revision": "master",
+          "prefix": "cosyvoice-300m"
+        },
+        "upstream": {
+          "repo": "iic/CosyVoice-300M",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "asset/dingding.png",
+          "size": 122824,
+          "sha256": "7f04815e2e676d31b089af6fa270135f3214f2193d5e0ad98b491d007d48f1c6"
+        },
+        {
+          "path": "campplus.onnx",
+          "size": 28303423,
+          "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73"
+        },
+        {
+          "path": "cosyvoice.yaml",
+          "size": 6421,
+          "sha256": "5475b9b2f788f3ddd3798898041197e076d20cb2ea783ef9638e6eed36ba16db"
+        },
+        {
+          "path": "flow.decoder.estimator.fp32.onnx",
+          "size": 328628196,
+          "sha256": "365de2edca52e85a45ce0ef5c7db3c36902c63c43aa1833ed9411daf6b68d174"
+        },
+        {
+          "path": "flow.encoder.fp16.zip",
+          "size": 62043033,
+          "sha256": "d4fd28115fe470f635708b1f5af5433d1bbce5ea47df51ddd287b08f6116ae33"
+        },
+        {
+          "path": "flow.encoder.fp32.zip",
+          "size": 103558995,
+          "sha256": "8666eb5e949804eae52911adbf7d91e4d7078c6ea5a3cb952e9f05a9defebb7a"
+        },
+        {
+          "path": "flow.pt",
+          "size": 419900943,
+          "sha256": "fd80b089444a95e52956c57cdf177d7f6017a5af13b8a697717628a1d2be6b55"
+        },
+        {
+          "path": "hift.pt",
+          "size": 81896716,
+          "sha256": "91e679b6ca1eff71187ffb4f3ab0444935594cdcc20a9bd12afad111ef8d6012"
+        },
+        {
+          "path": "llm.llm.fp16.zip",
+          "size": 809092599,
+          "sha256": "ea1645112b88a2b756cb2d03f79873016682241a650163f04644000aba5ee29f"
+        },
+        {
+          "path": "llm.llm.fp32.zip",
+          "size": 1577090487,
+          "sha256": "c3c4c38ba24f71a385e3d4a0530ed91911b19ae6f53cfae46cfd85ef3dda0a81"
+        },
+        {
+          "path": "llm.pt",
+          "size": 1242994835,
+          "sha256": "59f7eb172d2f33f6c8c02709d829c83960f97876fa9886c7ea232597b51af976"
+        },
+        {
+          "path": "llm.text_encoder.fp16.zip",
+          "size": 205829319,
+          "sha256": "9f66a318e7a7cdbf880309d4e3d79f26a9a83bc5da8a96590e4b43c6e9829cfa"
+        },
+        {
+          "path": "llm.text_encoder.fp32.zip",
+          "size": 370650243,
+          "sha256": "c49c035ce49eb925dc6853ae8d4dc9e97c2470bb6dd20cc2888188ced6f999ef"
+        },
+        {
+          "path": "speech_tokenizer_v1.onnx",
+          "size": 522624269,
+          "sha256": "23b5a723ed9143aebfd9ffda14ac4c21231f31c35ef837b6a13bb9e5488abb1e"
+        }
+      ]
+    },
+    {
+      "name": "cosyvoice-300m-sft",
+      "title": "CosyVoice-300M-SFT 微调版",
+      "license": "apache-2.0",
+      "license_note": "Apache-2.0（FunAudioLLM CosyVoice 官方仓库）；上游模型卡未单独列许可，以官方仓库为准。",
+      "used_by": [
+        "cosyvoice2"
+      ],
+      "runtime_required": false,
+      "dest": "models/cosyvoice-300m-sft",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-cosyvoice2",
+          "revision": "master",
+          "prefix": "cosyvoice-300m-sft"
+        },
+        "upstream": {
+          "repo": "iic/CosyVoice-300M-SFT",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "asset/dingding.png",
+          "size": 122824,
+          "sha256": "7f04815e2e676d31b089af6fa270135f3214f2193d5e0ad98b491d007d48f1c6"
+        },
+        {
+          "path": "campplus.onnx",
+          "size": 28303423,
+          "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73"
+        },
+        {
+          "path": "cosyvoice.yaml",
+          "size": 6421,
+          "sha256": "5475b9b2f788f3ddd3798898041197e076d20cb2ea783ef9638e6eed36ba16db"
+        },
+        {
+          "path": "flow.decoder.estimator.fp32.onnx",
+          "size": 328628196,
+          "sha256": "70440b138b6b676044253d7888dc119d3827aedb9955b82c25344ea663bfa34f"
+        },
+        {
+          "path": "flow.encoder.fp16.zip",
+          "size": 62043033,
+          "sha256": "a7f23524ac4037c62600dd220b24014876f8d7bc633c9ce1469dc63c42ebb578"
+        },
+        {
+          "path": "flow.encoder.fp32.zip",
+          "size": 103558995,
+          "sha256": "0e3ae55fadfb8983b52d53a7c99a3c5e0ada7fa3dca172b50f4fd64fac7011b4"
+        },
+        {
+          "path": "flow.pt",
+          "size": 419900943,
+          "sha256": "21eae78c105b5e1c6c337b04f667843377651b4bcfb2d43247ed3ad7fd0a3470"
+        },
+        {
+          "path": "hift.pt",
+          "size": 81896716,
+          "sha256": "91e679b6ca1eff71187ffb4f3ab0444935594cdcc20a9bd12afad111ef8d6012"
+        },
+        {
+          "path": "llm.llm.fp16.zip",
+          "size": 809092599,
+          "sha256": "7f2f20354d05c578ad6222ba5c839370745b4fa301c67c3a78aa786bd0051880"
+        },
+        {
+          "path": "llm.llm.fp32.zip",
+          "size": 1577090487,
+          "sha256": "347e85d357f76db9c302cb3e6fd548260f0902f674ea0240ac2c8d38e8db2b80"
+        },
+        {
+          "path": "llm.pt",
+          "size": 1242994835,
+          "sha256": "d198ce56636e1eb1c9d0cb0d6e3529de8fdfd3fd45075c346296b0d6dcfc54ea"
+        },
+        {
+          "path": "llm.text_encoder.fp16.zip",
+          "size": 205829319,
+          "sha256": "795341f3a259541b78dd03023dec6254e9a5bbb9347a84ae1e9a404759c9dff9"
+        },
+        {
+          "path": "llm.text_encoder.fp32.zip",
+          "size": 370650243,
+          "sha256": "3fa8eadba3e3313224b1547c25a8ec50a920e27d4e8792803c0886ccc5060887"
+        },
+        {
+          "path": "speech_tokenizer_v1.onnx",
+          "size": 522624269,
+          "sha256": "23b5a723ed9143aebfd9ffda14ac4c21231f31c35ef837b6a13bb9e5488abb1e"
+        },
+        {
+          "path": "spk2info.pt",
+          "size": 7772,
+          "sha256": "e3b1d62ca87cdcb25a9003fa0c8f2cba5c94f55b0d5f80f0b63ef8c22d919cfc"
+        }
+      ]
+    },
+    {
+      "name": "cosyvoice-300m-instruct",
+      "title": "CosyVoice-300M-Instruct 指令版",
+      "license": "apache-2.0",
+      "license_note": "Apache-2.0（FunAudioLLM CosyVoice 官方仓库）；上游模型卡未单独列许可，以官方仓库为准。",
+      "used_by": [
+        "cosyvoice2"
+      ],
+      "runtime_required": false,
+      "dest": "models/cosyvoice-300m-instruct",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-cosyvoice2",
+          "revision": "master",
+          "prefix": "cosyvoice-300m-instruct"
+        },
+        "upstream": {
+          "repo": "iic/CosyVoice-300M-Instruct",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "asset/dingding.png",
+          "size": 122824,
+          "sha256": "7f04815e2e676d31b089af6fa270135f3214f2193d5e0ad98b491d007d48f1c6"
+        },
+        {
+          "path": "campplus.onnx",
+          "size": 28303423,
+          "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73"
+        },
+        {
+          "path": "cosyvoice.yaml",
+          "size": 6421,
+          "sha256": "5475b9b2f788f3ddd3798898041197e076d20cb2ea783ef9638e6eed36ba16db"
+        },
+        {
+          "path": "flow.decoder.estimator.fp32.onnx",
+          "size": 328628196,
+          "sha256": "365de2edca52e85a45ce0ef5c7db3c36902c63c43aa1833ed9411daf6b68d174"
+        },
+        {
+          "path": "flow.encoder.fp16.zip",
+          "size": 62043033,
+          "sha256": "d4fd28115fe470f635708b1f5af5433d1bbce5ea47df51ddd287b08f6116ae33"
+        },
+        {
+          "path": "flow.encoder.fp32.zip",
+          "size": 103558995,
+          "sha256": "8666eb5e949804eae52911adbf7d91e4d7078c6ea5a3cb952e9f05a9defebb7a"
+        },
+        {
+          "path": "flow.pt",
+          "size": 419900943,
+          "sha256": "fd80b089444a95e52956c57cdf177d7f6017a5af13b8a697717628a1d2be6b55"
+        },
+        {
+          "path": "hift.pt",
+          "size": 81896716,
+          "sha256": "91e679b6ca1eff71187ffb4f3ab0444935594cdcc20a9bd12afad111ef8d6012"
+        },
+        {
+          "path": "llm.llm.fp16.zip",
+          "size": 809092599,
+          "sha256": "3dbf53af6d4f9559a7fceb9c747482f647b6bfdb0dd1fcf361e9283898deeefb"
+        },
+        {
+          "path": "llm.llm.fp32.zip",
+          "size": 1577090487,
+          "sha256": "0a4619a7789d98e3273fe273864b72afd7e1099f8a0bc7ee5ae0f1e7e5c7cb78"
+        },
+        {
+          "path": "llm.pt",
+          "size": 1242994771,
+          "sha256": "ef23893d68b93406eae04719a3b800488921e08b394624e9a5ba69bea3a59a13"
+        },
+        {
+          "path": "llm.text_encoder.fp16.zip",
+          "size": 205829319,
+          "sha256": "dbae1e8087f43ca22492722940de4de6e164048e97b10ad7eea34c4c54cab734"
+        },
+        {
+          "path": "llm.text_encoder.fp32.zip",
+          "size": 370650243,
+          "sha256": "a90aa60fd744b4155b1c9e1bff53efb2b3ed0e373c91191d4a7cd9d96d1fdf09"
+        },
+        {
+          "path": "speech_tokenizer_v1.onnx",
+          "size": 522624269,
+          "sha256": "23b5a723ed9143aebfd9ffda14ac4c21231f31c35ef837b6a13bb9e5488abb1e"
+        },
+        {
+          "path": "spk2info.pt",
+          "size": 7772,
+          "sha256": "e3b1d62ca87cdcb25a9003fa0c8f2cba5c94f55b0d5f80f0b63ef8c22d919cfc"
+        }
+      ]
+    },
+    {
+      "name": "f5-tts-base",
+      "title": "F5-TTS Base 与 v1 Base 权重集",
+      "license": "cc-by-nc-4.0",
+      "license_note": "CC-BY-NC-4.0（上游模型卡）；仅限非商业用途，禁止商业部署。",
+      "used_by": [
+        "f5-tts"
+      ],
+      "runtime_required": false,
+      "dest": "models/f5-tts-base",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-f5-tts",
+          "revision": "master",
+          "prefix": "f5-tts-base"
+        },
+        "upstream": {
+          "repo": "AI-ModelScope/F5-TTS",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "F5TTS_Base/model_1200000.pt",
+          "size": 1348767810,
+          "sha256": "c2f1bcbe1582a04468920abf227aa75f18faf57d24d5b141195eb4e55f39bc03"
+        },
+        {
+          "path": "F5TTS_Base/model_1200000.safetensors",
+          "size": 1348645281,
+          "sha256": "4180310f91d592cee4bc14998cd37c781f779cf105e8ca8744d9bd48ca7046ae"
+        },
+        {
+          "path": "F5TTS_Base/vocab.txt",
+          "size": 13800,
+          "sha256": "2a05f992e00af9b0bd3800a8d23e78d520dbd705284ed2eedb5f4bd29398fa3c"
+        },
+        {
+          "path": "F5TTS_Base_bigvgan/model_1250000.pt",
+          "size": 1348555394,
+          "sha256": "bdab3e92fc2b77447aa8c46aac77531d970822b191ca198e5ab94aef99265df9"
+        },
+        {
+          "path": "F5TTS_v1_Base/model_1250000.safetensors",
+          "size": 1348435761,
+          "sha256": "670900fd14e6c458b95da6e9ed317cdb20dbaf7a1c02ac06a05475a9d32b6a38"
+        },
+        {
+          "path": "F5TTS_v1_Base/vocab.txt",
+          "size": 13800,
+          "sha256": "2a05f992e00af9b0bd3800a8d23e78d520dbd705284ed2eedb5f4bd29398fa3c"
+        },
+        {
+          "path": "F5TTS_v1_Base_no_zero_init/model_1250000.safetensors",
+          "size": 1348435761,
+          "sha256": "790d5b83e2afea3cc879fabfed58b2b4da214c882ef34513adfed82684a4c47f"
+        }
+      ]
+    },
+    {
+      "name": "chatterbox-pt-br",
+      "title": "Chatterbox Multilingual 巴西葡萄牙语",
+      "license": "mit",
+      "license_note": "MIT（ResembleAI 上游仓库与模型卡）。",
+      "used_by": [
+        "chatterbox"
+      ],
+      "runtime_required": false,
+      "dest": "models/chatterbox-pt-br",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-chatterbox",
+          "revision": "master",
+          "prefix": "chatterbox-pt-br"
+        },
+        "upstream": {
+          "repo": "ResembleAI/Chatterbox-Multilingual-pt-br",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "grapheme_mtl_merged_expanded_v1.json",
+          "size": 69989,
+          "sha256": "69632f47220a788a52ce2661d096453c5655e9bf25289d89a8d832c46ee07dbf"
+        },
+        {
+          "path": "s3gen_v3.pt",
+          "size": 1056903694,
+          "sha256": "f7abce4b196dae2d08d9296cbebc6521b046079577643b42a19a03499d08721e"
+        },
+        {
+          "path": "s3gen_v3.safetensors",
+          "size": 1056381804,
+          "sha256": "4a46190f3dccc2230fbb3488a930bccc925862ee68f2662433dfcfe93ce6c2cb"
+        },
+        {
+          "path": "t3_pt_br.safetensors",
+          "size": 2143990296,
+          "sha256": "074aaf65255eb9cb960288f7cc72e09d3b5008f6e0b14868c0d4e5b0bd7cbb6c"
+        }
+      ]
+    },
+    {
+      "name": "chatterbox-es-mx-latam",
+      "title": "Chatterbox Multilingual 拉美西班牙语",
+      "license": "mit",
+      "license_note": "MIT（ResembleAI 上游仓库与模型卡）。",
+      "used_by": [
+        "chatterbox"
+      ],
+      "runtime_required": false,
+      "dest": "models/chatterbox-es-mx-latam",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-chatterbox",
+          "revision": "master",
+          "prefix": "chatterbox-es-mx-latam"
+        },
+        "upstream": {
+          "repo": "ResembleAI/Chatterbox-Multilingual-es-mx-latam",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "grapheme_mtl_merged_expanded_v1.json",
+          "size": 69989,
+          "sha256": "69632f47220a788a52ce2661d096453c5655e9bf25289d89a8d832c46ee07dbf"
+        },
+        {
+          "path": "s3gen_v3.pt",
+          "size": 1056903694,
+          "sha256": "f7abce4b196dae2d08d9296cbebc6521b046079577643b42a19a03499d08721e"
+        },
+        {
+          "path": "s3gen_v3.safetensors",
+          "size": 1056381804,
+          "sha256": "4a46190f3dccc2230fbb3488a930bccc925862ee68f2662433dfcfe93ce6c2cb"
+        },
+        {
+          "path": "t3_es_mx_latam.safetensors",
+          "size": 2143990280,
+          "sha256": "c66c4517f11c2b35a56e28615c0689deb864cbc411e329552223bbd0a6a063f8"
+        }
+      ]
+    },
+    {
+      "name": "chatterbox-es-es",
+      "title": "Chatterbox Multilingual 西班牙西班牙语",
+      "license": "mit",
+      "license_note": "MIT（ResembleAI 上游仓库与模型卡）。",
+      "used_by": [
+        "chatterbox"
+      ],
+      "runtime_required": false,
+      "dest": "models/chatterbox-es-es",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-chatterbox",
+          "revision": "master",
+          "prefix": "chatterbox-es-es"
+        },
+        "upstream": {
+          "repo": "ResembleAI/Chatterbox-Multilingual-es-es",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "grapheme_mtl_merged_expanded_v1.json",
+          "size": 69989,
+          "sha256": "69632f47220a788a52ce2661d096453c5655e9bf25289d89a8d832c46ee07dbf"
+        },
+        {
+          "path": "s3gen_v3.pt",
+          "size": 1056903694,
+          "sha256": "f7abce4b196dae2d08d9296cbebc6521b046079577643b42a19a03499d08721e"
+        },
+        {
+          "path": "s3gen_v3.safetensors",
+          "size": 1056381804,
+          "sha256": "4a46190f3dccc2230fbb3488a930bccc925862ee68f2662433dfcfe93ce6c2cb"
+        },
+        {
+          "path": "t3_es_es.safetensors",
+          "size": 2143990264,
+          "sha256": "d85844b13ea8cb45e95b8d84a55bcfeccb2d743035cf304ee3d778fc6be39546"
+        }
+      ]
+    },
+    {
+      "name": "chatterbox-pt-pt",
+      "title": "Chatterbox Multilingual 欧洲葡萄牙语",
+      "license": "mit",
+      "license_note": "MIT（ResembleAI 上游仓库与模型卡）。",
+      "used_by": [
+        "chatterbox"
+      ],
+      "runtime_required": false,
+      "dest": "models/chatterbox-pt-pt",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-chatterbox",
+          "revision": "master",
+          "prefix": "chatterbox-pt-pt"
+        },
+        "upstream": {
+          "repo": "ResembleAI/Chatterbox-Multilingual-pt-pt",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "grapheme_mtl_merged_expanded_v1.json",
+          "size": 69989,
+          "sha256": "69632f47220a788a52ce2661d096453c5655e9bf25289d89a8d832c46ee07dbf"
+        },
+        {
+          "path": "s3gen_v3.pt",
+          "size": 1056903694,
+          "sha256": "f7abce4b196dae2d08d9296cbebc6521b046079577643b42a19a03499d08721e"
+        },
+        {
+          "path": "s3gen_v3.safetensors",
+          "size": 1056381804,
+          "sha256": "4a46190f3dccc2230fbb3488a930bccc925862ee68f2662433dfcfe93ce6c2cb"
+        },
+        {
+          "path": "t3_pt_pt.safetensors",
+          "size": 2143990296,
+          "sha256": "547c6e734908621badc806f5b56d773f05271b4ae653ae448c5d068e94de12db"
+        }
+      ]
+    },
+    {
+      "name": "chatterbox-hi",
+      "title": "Chatterbox Multilingual 印地语",
+      "license": "mit",
+      "license_note": "MIT（ResembleAI 上游仓库与模型卡）。",
+      "used_by": [
+        "chatterbox"
+      ],
+      "runtime_required": false,
+      "dest": "models/chatterbox-hi",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-chatterbox",
+          "revision": "master",
+          "prefix": "chatterbox-hi"
+        },
+        "upstream": {
+          "repo": "ResembleAI/Chatterbox-Multilingual-hi",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "grapheme_mtl_merged_expanded_v1.json",
+          "size": 69989,
+          "sha256": "69632f47220a788a52ce2661d096453c5655e9bf25289d89a8d832c46ee07dbf"
+        },
+        {
+          "path": "s3gen_v3.pt",
+          "size": 1056903694,
+          "sha256": "f7abce4b196dae2d08d9296cbebc6521b046079577643b42a19a03499d08721e"
+        },
+        {
+          "path": "s3gen_v3.safetensors",
+          "size": 1056381804,
+          "sha256": "4a46190f3dccc2230fbb3488a930bccc925862ee68f2662433dfcfe93ce6c2cb"
+        },
+        {
+          "path": "t3_hi.safetensors",
+          "size": 2143990224,
+          "sha256": "89fd813802e2cf7350d609959cec4dae63dd58f445651b05009262d7e24780f9"
+        }
+      ]
+    },
+    {
+      "name": "drama-3",
+      "title": "Drama-3 语音模型（官方完整权重）",
+      "license": "other",
+      "license_note": "Fish Audio Community License（上游 license_name=fish-audio-research-license，license_link=LICENSE）；使用/分发前必须阅读 LICENSE，可能含非商业或附加条款。",
+      "used_by": [
+        "drama-3"
+      ],
+      "runtime_required": false,
+      "dest": "models/drama-3",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-drama-3",
+          "revision": "master",
+          "prefix": ""
+        },
+        "upstream": {
+          "repo": "fishaudio/drama-3",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "size": 7756,
+          "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+        },
+        {
+          "path": "codec.pth",
+          "size": 1871099728,
+          "sha256": "74fc41c5a7151c6f350af8bd7e5d6e3accfcc7f3dfbfac23afd35af07052bb2f"
+        },
+        {
+          "path": "config.json",
+          "size": 5534,
+          "sha256": "aea53f0f2b9a15023fc0f8eb0f42360663671c99814037bada6867d508010111"
+        },
+        {
+          "path": "model-00001-of-00015.safetensors",
+          "size": 2862881576,
+          "sha256": "a1b7af15210d2eda2d75a2cf976295f80e345855b745b109aa3ce49d26a44497"
+        },
+        {
+          "path": "model-00002-of-00015.safetensors",
+          "size": 2628610248,
+          "sha256": "a95e113c6f32f8fcb23ecb618cd4384fad6358f3c0ac31cfbf352daf5370db94"
+        },
+        {
+          "path": "model-00003-of-00015.safetensors",
+          "size": 2628610224,
+          "sha256": "a34d0952d6369f5c73e6ae06138ef96bc6a3af9bb259c4e41425a33706cf5b68"
+        },
+        {
+          "path": "model-00004-of-00015.safetensors",
+          "size": 2628611792,
+          "sha256": "13ac368d87441a18752e424e485b711a115ea1084e3a18ab13276e73eedef8b4"
+        },
+        {
+          "path": "model-00005-of-00015.safetensors",
+          "size": 2641525264,
+          "sha256": "c432fa0dac97471f0d625bc67eb94fe084ca2e5ecd8865f457b751479b50e363"
+        },
+        {
+          "path": "model-00006-of-00015.safetensors",
+          "size": 2628614896,
+          "sha256": "661a31433747fa9d029632a61350ea9eb105bf7276d013ff0901b6a939fb2dcb"
+        },
+        {
+          "path": "model-00007-of-00015.safetensors",
+          "size": 2628614880,
+          "sha256": "4a7574b5c238f424b37aa945a736da1994a26bd38b86bf3ec4abf524c0969cc8"
+        },
+        {
+          "path": "model-00008-of-00015.safetensors",
+          "size": 2628614888,
+          "sha256": "7fac6d1e899939eb03c9cf28a33b0bfd9c7a599298662f26d9a59d64c96d007f"
+        },
+        {
+          "path": "model-00009-of-00015.safetensors",
+          "size": 2641525264,
+          "sha256": "fcf1313744ea5978e363b2bb49c3b66748d886d79f3ec102f4346a462385de4b"
+        },
+        {
+          "path": "model-00010-of-00015.safetensors",
+          "size": 2628614896,
+          "sha256": "6db3f7cd9d49806ae4f17b6f6d17a0c8dd9686aee57728da1b50ec0c6139a629"
+        },
+        {
+          "path": "model-00011-of-00015.safetensors",
+          "size": 2628614880,
+          "sha256": "a9027ef4db30bb1875bd2bc93b80bae785c5943807efe63bf09834b66e49fc16"
+        },
+        {
+          "path": "model-00012-of-00015.safetensors",
+          "size": 2628614888,
+          "sha256": "c16fea955e973010064ff7bc907a6fa67821956e0de23f74807c31fb48339f3a"
+        },
+        {
+          "path": "model-00013-of-00015.safetensors",
+          "size": 2641525264,
+          "sha256": "64861c8e1ee13a0cbb5ec9431f402cee33edcbcbc744ff63091fe3a997f0da19"
+        },
+        {
+          "path": "model-00014-of-00015.safetensors",
+          "size": 3749111392,
+          "sha256": "ba5319475a6258984143b69af8380f166df8179af90378f2f4e02694cad87baf"
+        },
+        {
+          "path": "model-00015-of-00015.safetensors",
+          "size": 1409461016,
+          "sha256": "1e2ddf01c1be73fb19f3022c28e90d24e730c1bc759e5de78083afb39aab3fb7"
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 6880196,
+          "sha256": "a8e9aca4e9fddca51f03fad63f52c82c470e98e28b6b0b1b1562dbe6456b50bb"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 102779,
+          "sha256": "08aed9e321dc05275ac68cf883bfa96006b3fc09ff5cccadf262b6bce0873adb"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 20791070,
+          "sha256": "0e9b9db76b2f0389b04b6ef057a2ac3b89100b7e96f2dd7034d19580a09654d6"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 103580,
+          "sha256": "00e800279d8436c324b924e97872c7eacd2b19406aa0fe71eeb557b4cd53aa3e"
+        }
+      ]
+    },
+    {
+      "name": "qwen3-tts-12hz-1.7b-base",
+      "title": "Qwen3-TTS 12Hz 1.7B Base",
+      "license": "apache-2.0",
+      "license_note": "Apache-2.0（Qwen 官方模型卡）。",
+      "used_by": [
+        "qwen3-tts"
+      ],
+      "runtime_required": false,
+      "dest": "models/qwen3-tts-12hz-1.7b-base",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-qwen3-tts-12hz-1.7b-base",
+          "revision": "master",
+          "prefix": ""
+        },
+        "upstream": {
+          "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "config.json",
+          "size": 4494,
+          "sha256": "b4f01752d15a488abde3e1ab44723ae4f4b9e68a4037257b098b3737893cc1f9"
+        },
+        {
+          "path": "generation_config.json",
+          "size": 245,
+          "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+        },
+        {
+          "path": "merges.txt",
+          "size": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 3857413744,
+          "sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 127,
+          "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+        },
+        {
+          "path": "speech_tokenizer/config.json",
+          "size": 2336,
+          "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+        },
+        {
+          "path": "speech_tokenizer/model.safetensors",
+          "size": 682293092,
+          "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        },
+        {
+          "path": "speech_tokenizer/preprocessor_config.json",
+          "size": 234,
+          "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 7344,
+          "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      ]
+    },
+    {
+      "name": "qwen3-tts-12hz-1.7b-voicedesign",
+      "title": "Qwen3-TTS 12Hz 1.7B VoiceDesign",
+      "license": "apache-2.0",
+      "license_note": "Apache-2.0（Qwen 官方模型卡）。",
+      "used_by": [
+        "qwen3-tts"
+      ],
+      "runtime_required": false,
+      "dest": "models/qwen3-tts-12hz-1.7b-voicedesign",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-qwen3-tts-12hz-1.7b-voicedesign",
+          "revision": "master",
+          "prefix": ""
+        },
+        "upstream": {
+          "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "config.json",
+          "size": 4421,
+          "sha256": "aecd2cc4c1fe9edef1cb7ca7c401685a43879ad43f3f9e883f1c6760b61731e0"
+        },
+        {
+          "path": "generation_config.json",
+          "size": 245,
+          "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+        },
+        {
+          "path": "merges.txt",
+          "size": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 3833402552,
+          "sha256": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 127,
+          "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+        },
+        {
+          "path": "speech_tokenizer/config.json",
+          "size": 2336,
+          "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+        },
+        {
+          "path": "speech_tokenizer/model.safetensors",
+          "size": 682293092,
+          "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        },
+        {
+          "path": "speech_tokenizer/preprocessor_config.json",
+          "size": 234,
+          "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 7344,
+          "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      ]
+    },
+    {
+      "name": "qwen3-tts-12hz-1.7b-customvoice",
+      "title": "Qwen3-TTS 12Hz 1.7B CustomVoice",
+      "license": "apache-2.0",
+      "license_note": "Apache-2.0（Qwen 官方模型卡）。",
+      "used_by": [
+        "qwen3-tts"
+      ],
+      "runtime_required": false,
+      "dest": "models/qwen3-tts-12hz-1.7b-customvoice",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-qwen3-tts-12hz-1.7b-customvoice",
+          "revision": "master",
+          "prefix": ""
+        },
+        "upstream": {
+          "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "config.json",
+          "size": 4908,
+          "sha256": "17a07f527a1c25ea30b4e023a184482a23d3e279d697b1dc81b1bde498d29cf9"
+        },
+        {
+          "path": "generation_config.json",
+          "size": 245,
+          "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+        },
+        {
+          "path": "merges.txt",
+          "size": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 3833402552,
+          "sha256": "38b1d5971bdbd982b561cccec982669a53b0537c3cf5e9bd4778ed07bb2f5137"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 127,
+          "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+        },
+        {
+          "path": "speech_tokenizer/config.json",
+          "size": 2336,
+          "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+        },
+        {
+          "path": "speech_tokenizer/model.safetensors",
+          "size": 682293092,
+          "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        },
+        {
+          "path": "speech_tokenizer/preprocessor_config.json",
+          "size": 234,
+          "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 7344,
+          "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      ]
+    },
+    {
+      "name": "qwen3-tts-12hz-0.6b-base",
+      "title": "Qwen3-TTS 12Hz 0.6B Base",
+      "license": "apache-2.0",
+      "license_note": "Apache-2.0（Qwen 官方模型卡）。",
+      "used_by": [
+        "qwen3-tts"
+      ],
+      "runtime_required": false,
+      "dest": "models/qwen3-tts-12hz-0.6b-base",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-qwen3-tts-12hz-0.6b-base",
+          "revision": "master",
+          "prefix": ""
+        },
+        "upstream": {
+          "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "config.json",
+          "size": 4494,
+          "sha256": "2e714c787c8edb98b05432685cddb634add2de4d4e645f653d68251ef72ba011"
+        },
+        {
+          "path": "generation_config.json",
+          "size": 245,
+          "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+        },
+        {
+          "path": "merges.txt",
+          "size": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 1829344272,
+          "sha256": "180b3b10eb1c9f1b4db7806d5475bae3071c0243c299d49926bab1da3b6946f6"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 127,
+          "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+        },
+        {
+          "path": "speech_tokenizer/config.json",
+          "size": 2336,
+          "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+        },
+        {
+          "path": "speech_tokenizer/model.safetensors",
+          "size": 682293092,
+          "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        },
+        {
+          "path": "speech_tokenizer/preprocessor_config.json",
+          "size": 234,
+          "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 7344,
+          "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      ]
+    },
+    {
+      "name": "qwen3-tts-12hz-0.6b-customvoice",
+      "title": "Qwen3-TTS 12Hz 0.6B CustomVoice",
+      "license": "apache-2.0",
+      "license_note": "Apache-2.0（Qwen 官方模型卡）。",
+      "used_by": [
+        "qwen3-tts"
+      ],
+      "runtime_required": false,
+      "dest": "models/qwen3-tts-12hz-0.6b-customvoice",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-qwen3-tts-12hz-0.6b-customvoice",
+          "revision": "master",
+          "prefix": ""
+        },
+        "upstream": {
+          "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "config.json",
+          "size": 4908,
+          "sha256": "81aca2b6fac304944d8acf345272d8a9a727d5fc2e2e66b222ab4729340c7455"
+        },
+        {
+          "path": "generation_config.json",
+          "size": 245,
+          "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+        },
+        {
+          "path": "merges.txt",
+          "size": 1671839,
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 1811626576,
+          "sha256": "bc3c7e785eb961179c25450d1acff03f839e0002f2f3a5aeb67b5735c0fa2adb"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 127,
+          "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+        },
+        {
+          "path": "speech_tokenizer/config.json",
+          "size": 2336,
+          "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+        },
+        {
+          "path": "speech_tokenizer/model.safetensors",
+          "size": 682293092,
+          "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        },
+        {
+          "path": "speech_tokenizer/preprocessor_config.json",
+          "size": 234,
+          "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 7344,
+          "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      ]
+    },
+    {
+      "name": "qwen3-tts-tokenizer-12hz",
+      "title": "Qwen3-TTS Tokenizer 12Hz",
+      "license": "apache-2.0",
+      "license_note": "Apache-2.0（Qwen 官方模型卡）。",
+      "used_by": [
+        "qwen3-tts"
+      ],
+      "runtime_required": false,
+      "dest": "models/qwen3-tts-tokenizer-12hz",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-qwen3-tts-tokenizer-12hz",
+          "revision": "master",
+          "prefix": ""
+        },
+        "upstream": {
+          "repo": "Qwen/Qwen3-TTS-Tokenizer-12Hz",
+          "revision": "master"
+        }
+      },
+      "files": [
+        {
+          "path": "config.json",
+          "size": 2336,
+          "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 682293092,
+          "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 234,
+          "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+        }
+      ]
     }
   ]
 }

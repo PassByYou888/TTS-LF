@@ -51,8 +51,8 @@ All enabled engines are reachable through the Python service, LingoFuse IPC, the
 ## 6. Known limitations
 
 - `indextts2` remains disabled pending engine worker and environment integration; its model files and auxiliary files are published in ModelScope and covered by the runtime manifest.
-- Optional variant weights in the engine repositories (MeloTTS Korean, VoxCPM-0.5B, IndexTTS-1.5/2.5, GPT-SoVITS v2Pro/v3/v4/v5, Chatterbox upstream weights, CosyVoice2 ONNX components) are selectable through `optional_models` but are not wired into the runtime adapters.
-- The seven separate extended ModelScope survey models (CosyVoice3, OpenAudio S1 Mini, Fish Speech 1.5, F5-TTS, OpenVoiceV2, ChatTTS, Fish S2 Pro) are published as standalone model repositories but are not wired into the runtime adapters or listed in the manifest.
+- Optional variant weights in `optional_models` (26 groups, 220 files, about 128.1 GiB; including MeloTTS English, IndexTTS-1, CosyVoice-300M variants, F5-TTS Base, five more Chatterbox languages, Drama-3, and the Qwen3-TTS 12 Hz family in addition to the earlier seven groups) are selectable and verifiable through the downloader but are not wired into the runtime adapters.
+- Among the earlier standalone survey models, F5-TTS is now selectable through the `f5-tts-base` optional group; CosyVoice3, OpenAudio S1 Mini, Fish Speech 1.5, OpenVoiceV2, ChatTTS, and Fish S2 Pro remain standalone repositories outside the manifest and are not wired into the runtime adapters.
 - Only FPC runtime behavior is claimed for the Pascal demos. Delphi support is compile compatibility only.
 - Model check and hash checks are available through `scripts/download_all_tts_models.py --check-only --hash` or `download_models.py --check --hash`; run them after any manual filesystem change.
 
@@ -60,4 +60,5 @@ All enabled engines are reachable through the Python service, LingoFuse IPC, the
 
 - 2026-12-22: translated documentation and demo UI to English; re-ran the real U-disk service demos, refreshed screenshots and evidence, and verified the service/manifest/build gates. See `docs/BUILD_AND_RUN.md` §10 and the repository WorkLog for details.
 - 2026-12-22: added the beginner all-model downloader and centralized ModelScope link guide; published G2PWModel in the self-hosted GPT-SoVITS repository and verified 12/12 runtime model groups against the public ModelScope API and local files.
-- 2026-12-22 (later update): completed the self-hosted ModelScope repositories with the IndexTTS-2 auxiliary files and optional TTS variants; expanded `config/models.json` to 12 runtime groups (475 files) plus 7 optional groups (63 files), added `--include-optional` support to the downloaders, and verified all manifest paths, sizes, and SHA-256 values against the public ModelScope API.
+- 2026-12-22 (later update): completed the self-hosted ModelScope repositories with the IndexTTS-2 auxiliary files and the initial optional TTS variants; expanded `config/models.json` to 12 runtime groups (475 files) plus the initial 7 optional groups (63 files), added `--include-optional` support to the downloaders, and verified all manifest paths, sizes, and SHA-256 values against the public ModelScope API.
+- 2026-12-22 (extension batch): added 19 more optional groups (157 files, about 102.1 GiB) covering MeloTTS English, IndexTTS-1, CosyVoice-300M variants, F5-TTS Base, Chatterbox multilingual variants, Drama-3, and Qwen3-TTS; manifest is now 12 runtime groups (475 files) plus 26 optional groups (220 files, about 128.1 GiB).

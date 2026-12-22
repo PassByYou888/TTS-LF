@@ -15,7 +15,7 @@ The repository includes a Python downloader that reads [`config/models.json`](..
 - Windows x64.
 - Git.
 - Python 3.10 or newer for the downloader and service. Python 3.11 is used for the engine virtual environments.
-- At least 30 GB free disk space for all runtime model files (about 27.8 GiB). Optional variants add up to about 26.0 GiB if selected. A full installation with engine environments should reserve at least 70 GB.
+- At least 30 GB free disk space for all runtime model files (about 27.8 GiB). Optional variants add up to about 128.1 GiB if selected. A full installation with engine environments should reserve at least 180 GB.
 
 ### Step 2: Clone the repository
 
@@ -56,7 +56,7 @@ What this command does:
 4. Verifies every downloaded file's SHA-256 hash.
 5. Runs a final completeness check for all 12 runtime model groups.
 
-The current runtime manifest contains **475 files, about 27.8 GiB**. Optional variants (7 groups, 63 files, about 26.0 GiB) are listed under `optional_models` and are not downloaded by the default command. The downloader depends only on the Python standard library; it does not require the ModelScope Python package.
+The current runtime manifest contains **475 files, about 27.8 GiB**. Optional variants (26 groups, 220 files, about 128.1 GiB) are listed under `optional_models` and are not downloaded by the default command. The downloader depends only on the Python standard library; it does not require the ModelScope Python package.
 
 ### Step 6: Verify the local model tree
 
@@ -77,6 +77,7 @@ python -X utf8 scripts\download_all_tts_models.py --models kokoro
 python -X utf8 scripts\download_all_tts_models.py --models melotts-zh,bert-base-uncased
 python -X utf8 scripts\download_all_tts_models.py --models gpt-sovits,g2pw-model
 python -X utf8 scripts\download_all_tts_models.py --models melotts-korean
+python -X utf8 scripts\download_all_tts_models.py --models qwen3-tts-12hz-1.7b-base
 python -X utf8 scripts\download_all_tts_models.py --include-optional
 ```
 
@@ -104,7 +105,7 @@ The project hosts one public ModelScope repository per TTS engine. Every reposit
 - Engine status: enabled and verified.
 - Manifest model groups: `melotts-zh`, `bert-base-multilingual-uncased`, `bert-base-uncased`.
 - Runtime contents: Chinese MeloTTS checkpoint and config, plus the two BERT backbones; 14 manifest files in total, about 2.3 GB.
-- The repository also keeps the English, Japanese, Spanish, French, and Korean MeloTTS variants. Korean is selectable as optional group `melotts-korean` (2 manifest files, 198.2 MB, directory `models/melotts-korean`).
+- The repository also keeps the English, Japanese, Spanish, French, and Korean MeloTTS variants. Korean is selectable as optional group `melotts-korean` (2 manifest files, 198.2 MB, directory `models/melotts-korean`); the extension batch adds English optional groups `melotts-en-base` and `melotts-en-v2` (2 manifest files each, about 0.19 GiB each, directory `models/melotts-en-base` and `models/melotts-en-v2`).
 
 ### GPT-SoVITS
 
@@ -122,6 +123,7 @@ The project hosts one public ModelScope repository per TTS engine. Every reposit
 - Manifest model group: `cosyvoice2`.
 - Runtime contents: CosyVoice2-0.5B, 12 manifest files, about 3.8 GB.
 - Optional variant group `cosyvoice2-onnx` (3 files, about 746 MB) adds `config.json`, `flow.decoder.estimator.fp32.onnx`, and `speech_tokenizer_v2.batch.onnx` into `models/cosyvoice2`.
+- The extension batch adds optional groups `cosyvoice-300m` (14 files, 5.36 GiB), `cosyvoice-300m-sft` (15 files, 5.36 GiB), and `cosyvoice-300m-instruct` (15 files, 5.36 GiB), all Apache-2.0, in their own `models/<group>` directories.
 
 ### IndexTTS-2
 
@@ -130,7 +132,7 @@ The project hosts one public ModelScope repository per TTS engine. Every reposit
 - Manifest model groups: `indextts2`, `w2v-bert-2.0`.
 - Runtime contents: IndexTTS-2 main model plus the four `hf_cache/` auxiliary files (22 files, about 6.1 GB), and the runtime w2v-BERT 2.0 subset (3 files, about 2.2 GB).
 - Auxiliary files are now published in the self-hosted repository and included in the manifest: `hf_cache/semantic_codec_model.safetensors`, `hf_cache/campplus_cn_common.bin`, `hf_cache/bigvgan/config.json`, and `hf_cache/bigvgan/bigvgan_generator.pt`. The engine remains `enabled=false` pending worker and environment integration; no `indextts` worker exists in this repository yet, and `w2v-bert-2.0` will need to be staged under `models/indextts2/hf_cache/w2v-bert-2.0` when the engine is integrated.
-- Optional variants: `indextts-1.5` (7 files, about 3.4 GiB, Apache-2.0) and `indextts-2.5` (19 files, about 5.1 GiB, Bilibili model license for weights). The repository also mirrors the full seven-file `w2v-bert-2.0/` upstream tree.
+- Optional variants: `indextts-1.5` (7 files, about 3.4 GiB, Apache-2.0), `indextts-2.5` (19 files, about 5.1 GiB, Bilibili model license for weights), and the extension group `indextts-1` (7 files, about 2.88 GiB, Apache-2.0). The repository also mirrors the full seven-file `w2v-bert-2.0/` upstream tree.
 - License note: the `indextts2` auxiliary `semantic_codec_model.safetensors` from MaskGCT is CC-BY-NC-4.0 (non-commercial only); CAMPPlus is Apache-2.0 and BigVGAN is MIT.
 
 ### Spark-TTS
@@ -156,6 +158,7 @@ The project hosts one public ModelScope repository per TTS engine. Every reposit
 - Manifest model group: `chatterbox`.
 - Runtime contents: Chatterbox Multilingual, 8 manifest files, about 3.0 GB.
 - Optional variant group `chatterbox-original` (8 files, about 9.9 GiB, MIT) publishes the upstream English/multilingual raw weights in the separate directory `models/chatterbox-original`.
+- The extension batch adds five MIT-licensed multilingual optional groups: `chatterbox-pt-br`, `chatterbox-es-mx-latam`, `chatterbox-es-es`, `chatterbox-pt-pt`, and `chatterbox-hi` (4 files each, about 3.96 GiB each).
 - The repository also keeps `chatterbox-turbo/` and `chatterbox-zh-cmn/` variants that are not part of the default runtime manifest.
 
 ## 3. Complete runtime manifest coverage
@@ -186,11 +189,30 @@ Optional variant groups in `optional_models` (not downloaded by default):
 - `gpt-sovits-variants` → `PassByYou888/tts-lf-gpt-sovits` root
 - `chatterbox-original` → `PassByYou888/tts-lf-chatterbox` root
 - `cosyvoice2-onnx` → `PassByYou888/tts-lf-cosyvoice2` root
+- `melotts-en-base` → `PassByYou888/tts-lf-melotts` prefix `melotts-en-base`
+- `melotts-en-v2` → `PassByYou888/tts-lf-melotts` prefix `melotts-en-v2`
+- `indextts-1` → `PassByYou888/tts-lf-indextts2` prefix `indextts-1`
+- `cosyvoice-300m` → `PassByYou888/tts-lf-cosyvoice2` prefix `cosyvoice-300m`
+- `cosyvoice-300m-sft` → `PassByYou888/tts-lf-cosyvoice2` prefix `cosyvoice-300m-sft`
+- `cosyvoice-300m-instruct` → `PassByYou888/tts-lf-cosyvoice2` prefix `cosyvoice-300m-instruct`
+- `f5-tts-base` → `PassByYou888/tts-lf-f5-tts` prefix `f5-tts-base`
+- `chatterbox-pt-br` → `PassByYou888/tts-lf-chatterbox` prefix `chatterbox-pt-br`
+- `chatterbox-es-mx-latam` → `PassByYou888/tts-lf-chatterbox` prefix `chatterbox-es-mx-latam`
+- `chatterbox-es-es` → `PassByYou888/tts-lf-chatterbox` prefix `chatterbox-es-es`
+- `chatterbox-pt-pt` → `PassByYou888/tts-lf-chatterbox` prefix `chatterbox-pt-pt`
+- `chatterbox-hi` → `PassByYou888/tts-lf-chatterbox` prefix `chatterbox-hi`
+- `drama-3` → `PassByYou888/tts-lf-drama-3` root
+- `qwen3-tts-12hz-1.7b-base` → `PassByYou888/tts-lf-qwen3-tts-12hz-1.7b-base` root
+- `qwen3-tts-12hz-1.7b-voicedesign` → `PassByYou888/tts-lf-qwen3-tts-12hz-1.7b-voicedesign` root
+- `qwen3-tts-12hz-1.7b-customvoice` → `PassByYou888/tts-lf-qwen3-tts-12hz-1.7b-customvoice` root
+- `qwen3-tts-12hz-0.6b-base` → `PassByYou888/tts-lf-qwen3-tts-12hz-0.6b-base` root
+- `qwen3-tts-12hz-0.6b-customvoice` → `PassByYou888/tts-lf-qwen3-tts-12hz-0.6b-customvoice` root
+- `qwen3-tts-tokenizer-12hz` → `PassByYou888/tts-lf-qwen3-tts-tokenizer-12hz` root
 
 Verification performed on 2026-12-22:
 
 - All eight engine repositories returned public ModelScope API file listings and HTTP 206 byte-range responses for their largest weight files.
-- All 12 runtime manifest groups (475 files) and all 7 optional groups (63 files) matched the remote repository paths, byte sizes, and SHA-256 values with zero missing files and zero mismatches.
+- All 12 runtime manifest groups (475 files) and all 26 optional groups (220 files) matched the remote repository paths, byte sizes, and SHA-256 values with zero missing files and zero mismatches.
 - Local `--check --hash` against the prepared workspace reported 12/12 runtime model groups complete (475 files), zero missing files, and zero damaged files after adding the four IndexTTS-2 auxiliary files.
 - Optional groups are verified against the default self-hosted ModelScope repositories; upstream and hf-mirror fallbacks depend on each upstream repository's layout.
 
@@ -205,19 +227,38 @@ modelscope download --model PassByYou888/tts-lf-kokoro --local_dir <scratch-dir>
 
 The same repository download form applies to every engine link in section 2. Whole-repository downloads also contain model cards, README files, and optional variants. Optional groups listed in `optional_models` can be fetched with the Python downloader by name or with `--include-optional`; copy or verify only the files listed in `config/models.json` if you are assembling the tree manually.
 
-## 5. Extended model repositories for future integration
+## 5. Extended model repositories
 
-These seven modern TTS model repositories were uploaded to ModelScope and are publicly readable, but they are **not** part of either list of `config/models.json`, are not downloaded by `download_all_tts_models.py`, and have not passed runtime integration or GPU testing in TTS-LF:
+The 2026-12-22 extension batch adds new standalone repositories and extends existing engine repositories. The groups marked as optional are listed in `config/models.json` -> `optional_models` and can be selected by name or with `--include-optional`; none of them has passed TTS-LF runtime integration or GPU acceptance yet.
+
+New standalone TTS repositories from the extension batch:
+
+- `tts-lf-drama-3` — <https://www.modelscope.cn/models/PassByYou888/tts-lf-drama-3> — optional group `drama-3` (22 files, 38.65 GiB); Fish Audio Community License (`other`), read upstream LICENSE before use.
+- `tts-lf-qwen3-tts-12hz-1.7b-base` — <https://www.modelscope.cn/models/PassByYou888/tts-lf-qwen3-tts-12hz-1.7b-base> — optional group `qwen3-tts-12hz-1.7b-base` (10 files, 4.23 GiB), Apache-2.0.
+- `tts-lf-qwen3-tts-12hz-1.7b-voicedesign` — <https://www.modelscope.cn/models/PassByYou888/tts-lf-qwen3-tts-12hz-1.7b-voicedesign> — optional group `qwen3-tts-12hz-1.7b-voicedesign` (10 files, 4.21 GiB), Apache-2.0.
+- `tts-lf-qwen3-tts-12hz-1.7b-customvoice` — <https://www.modelscope.cn/models/PassByYou888/tts-lf-qwen3-tts-12hz-1.7b-customvoice> — optional group `qwen3-tts-12hz-1.7b-customvoice` (10 files, 4.21 GiB), Apache-2.0.
+- `tts-lf-qwen3-tts-12hz-0.6b-base` — <https://www.modelscope.cn/models/PassByYou888/tts-lf-qwen3-tts-12hz-0.6b-base> — optional group `qwen3-tts-12hz-0.6b-base` (10 files, 2.34 GiB), Apache-2.0.
+- `tts-lf-qwen3-tts-12hz-0.6b-customvoice` — <https://www.modelscope.cn/models/PassByYou888/tts-lf-qwen3-tts-12hz-0.6b-customvoice> — optional group `qwen3-tts-12hz-0.6b-customvoice` (10 files, 2.33 GiB), Apache-2.0.
+- `tts-lf-qwen3-tts-tokenizer-12hz` — <https://www.modelscope.cn/models/PassByYou888/tts-lf-qwen3-tts-tokenizer-12hz> — optional support group `qwen3-tts-tokenizer-12hz` (3 files, 0.64 GiB), Apache-2.0.
+
+Existing engine repositories extended by the batch:
+
+- `tts-lf-melotts` — prefixes `melotts-en-base`, `melotts-en-v2` (optional groups, MIT).
+- `tts-lf-indextts2` — prefix `indextts-1` (optional group, Apache-2.0).
+- `tts-lf-cosyvoice2` — prefixes `cosyvoice-300m`, `cosyvoice-300m-sft`, `cosyvoice-300m-instruct` (optional groups, Apache-2.0).
+- `tts-lf-f5-tts` — prefix `f5-tts-base` (optional group, CC-BY-NC-4.0, non-commercial only).
+- `tts-lf-chatterbox` — prefixes `chatterbox-pt-br`, `chatterbox-es-mx-latam`, `chatterbox-es-es`, `chatterbox-pt-pt`, `chatterbox-hi` (optional groups, MIT).
+
+The earlier standalone survey repositories remain public, but are still not part of either manifest list:
 
 - <https://www.modelscope.cn/models/PassByYou888/tts-lf-cosyvoice3>
 - <https://www.modelscope.cn/models/PassByYou888/tts-lf-openaudio-s1-mini>
 - <https://www.modelscope.cn/models/PassByYou888/tts-lf-fish-speech-1.5>
-- <https://www.modelscope.cn/models/PassByYou888/tts-lf-f5-tts>
 - <https://www.modelscope.cn/models/PassByYou888/tts-lf-openvoice-v2>
 - <https://www.modelscope.cn/models/PassByYou888/tts-lf-chattts>
 - <https://www.modelscope.cn/models/PassByYou888/tts-lf-s2-pro>
 
-Their licenses follow the upstream projects; several are non-commercial or research-only. Check the model card and upstream LICENSE before use.
+Their licenses follow the upstream projects; several are non-commercial or research-only. Check each model card and upstream LICENSE before use.
 
 ## 6. Legacy collection repository
 
