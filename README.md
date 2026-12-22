@@ -201,3 +201,21 @@ end;
 
 本仓库自有代码采用 Apache-2.0（`LICENSE`）。LingoFuse Python 绑定以 MIT 许可内置于 `vendor\lingofuse`（来自 `<lingofuse-root>\py\lingofuse`，未修改）；LingoFuse 原生 DLL 不随仓库分发。
 各 TTS 引擎与模型权重不入库，遵循各自上游许可（Apache-2.0 / MIT / CC-BY-NC-SA-4.0 / bilibili 模型使用许可等），详见 `THIRD_PARTY_NOTICES.md`、`docs\MODEL_DEPLOYMENT.md` 与 `config\models.json`。
+
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- 音频编解码与语音体系（S16）
+- 跨语言 RPC 与分布式体系（S07）
+- AI 体系（S17）
+
+## 代码量统计
+
+- 代码行（非空、非注释）：119,698 行
+- 物理行：150,972 行
+- 代码文件：625 个
+- 语言构成：Python 112,212 行（93.7%）；Pascal 5,163 行（4.3%）；Shell/Bat/PS 2,323 行（1.9%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
