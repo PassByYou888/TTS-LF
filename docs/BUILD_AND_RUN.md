@@ -297,7 +297,7 @@ Note: this is a claim of **Delphi 37.0 Win32/Win64 compile compatibility (L2)** 
 **Shared dependencies and compilation:**
 
 - Requires Lazarus 4.8 / FPC 3.2.2 (`<Lazarus>\lazbuild.exe`) and the 4 LingoFuse DLLs beside the executable; models, engine environments, and `TTS_LAB_ROOT` per sections 4–5.
-- The LPI search path includes `..\..\..\clients\pascal;..\Common;<workspace>\rootlink;<workspace>\rootlink\LingoFuse\pascal`, with output to `..\Binary\` (for example `<demos>\TTSPascal_Demo\Binary\`).
+- The LPI search path uses relative paths only: `..\..\..\clients\pascal;..\common` with output to `..\Binary\`. For a copied Q-style demo workspace, use `..\Common` and output to `..\Binary\<project>` / `..\Temp\dcu\<project>`. Rootlink and LingoFuse binding paths come from the FPC config or command-line `-Fu` when building outside this workspace.
 - Tested compilation (project copy under `<demos>\TTSPascal_Demo`):
 
 ```powershell
@@ -313,13 +313,13 @@ $env:TTS_LF_ROOT = '<tts-workspace>\app'
 $env:TTS_LF_PYTHON = '<Python>\python.exe'
 
 # Interactive mode: double-click the exe; auto mode: synthesize, capture, write result JSON/log, exit with code 0
-.\Binary\_1501_TTS_LF_Studio.exe --auto --endpoint=ipc:tts_lf --shot=.\Binary\1501_studio.png
-.\Binary\_1502_TTS_LF_Dubbing.exe --auto --endpoint=ipc:tts_lf --shot=.\Binary\1502_dubbing.png
+.\Binary\_1501_TTS_LF_Studio.exe --auto --endpoint=ipc:tts
+.\Binary\_1502_TTS_LF_Dubbing.exe --auto --endpoint=ipc:tts
 ```
 
 - Both demos embed `TTTSServiceManager`/`TTTSClient`: they can attach to a running LingoFuse service or start one automatically when `TTS_LF_ROOT` points to the right directory. The `1501` auto mode requests service shutdown when it finishes, making unattended tests deterministic.
 - Auto mode writes `_1501_TTS_LF_Studio_result.json` / `_1501_TTS_LF_Studio_run.log` or `_1502_TTS_LF_Dubbing_result.json` / `_1502_TTS_LF_Dubbing_run.log` beside the executable. Screenshots are captured with `PrintWindow(PW_RENDERFULLCONTENT)`, are 1280×840, contain no mouse cursor, and are stored as JPG (quality 50).
-- Measured on 2026-12-22 against the real local service (`<tts-workspace>\app`, endpoint `ipc:tts_lf`): `_1501_TTS_LF_Studio.exe` exit 0, Kokoro Chinese default voice #3, 3.496 s @24 kHz, synth 1.106 s, RTF 0.316, 62 real waveform peaks; `_1502_TTS_LF_Dubbing.exe` exit 0, 3/3 role segments (Kokoro ×2 + MeloTTS), total 9.978 s, average RTF 1.484. Evidence is under `source-data\demo\`.
+- Measured on 2026-12-23 against the real local service (`<tts-workspace>\app`, endpoint `ipc:tts`): `_1501_TTS_LF_Studio.exe` exit 0, Kokoro Chinese default voice #3, 3.492 s @24 kHz, synth 1.272 s, RTF 0.364, 62 real waveform peaks; `_1502_TTS_LF_Dubbing.exe` exit 0, 3/3 role segments (Kokoro ×2 + MeloTTS), total 10.057 s, average RTF 1.428. Evidence is under `source-data\demo\`.
 
 ## 8. Other scripts and behavior
 
@@ -344,7 +344,7 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'
 ## 10. Verified baseline (2026-12-21 / 2026-12-22, CUDA-capable GPU + Windows x64)
 
 - **Service Python:** 3.14.7; `tts_lf_service.py --selftest` returns `ok: true` for all 8 enabled engines.
-- **Kokoro:** 12-character Chinese prompt → 2.505 s @24 kHz, synth 0.709 s, RTF 0.283 (local deployment retest: 3.775 s @24 kHz, synth 1.118 s, RTF 0.296; Pascal real-service demo: 3.50 s, RTF 0.316).
+- **Kokoro:** 12-character Chinese prompt → 2.505 s @24 kHz, synth 0.709 s, RTF 0.283 (local deployment retest: 3.775 s @24 kHz, synth 1.118 s, RTF 0.296; Pascal real-service demo: 3.49 s, RTF 0.364).
 - **MeloTTS:** 19-character Chinese prompt → 3.804 s @44.1 kHz, synth 7.226 s, RTF 1.9 (clean upstream + patch + `bert_map`); local deployment retest: 3.707 s @44.1 kHz, synth 17.626 s, RTF 4.755.
 - **Chatterbox:** GPU CUDA test `ok: true`, 24 kHz, 3.12 s, synth 27.87 s, RTF 8.933.
 - **VoxCPM2:** GPU CUDA test `ok: true`, 48 kHz, 5.44 s, synth 38.505 s, RTF 7.078.
@@ -354,6 +354,6 @@ $env:TTS_LF_PYTHON = '<Python>\python.exe'
 - **CosyVoice2:** GPU CUDA test `ok: true`, 24 kHz, 3.24 s, synth 7.904 s, RTF 2.440 (cold-start wall 85.3 s).
 - **Python client smoke:** `tests\lf_client_smoke.py ipc:tts_lf <engine>` passed 8/8 against the local resident service; evidence in `source-data\lingofuse_smoke\` (`SMOKE_SUMMARY.txt`, `lf_smoke_<engine>.log`).
 - **Pascal self-test:** `_1500_TTS_CLI.exe --auto` starts the local service automatically through `TTS_LF_ROOT=<tts-workspace>\app` and passes 11/11 checks with exit 0 (Kokoro and MeloTTS output under `<tts-workspace>\out\`).
-- **Pascal LCL GUI demos:** `_1501_TTS_LF_Studio` exit 0 (Kokoro 3.496 s @24 kHz, RTF 0.316, 62 real waveform peaks); `_1502_TTS_LF_Dubbing` exit 0 (3/3 segments, total 9.978 s, average RTF 1.484); both capture 1280×840 screenshots; evidence in `source-data\demo\`, screenshots in `demos\screenshots\`.
+- **Pascal LCL GUI demos:** `_1501_TTS_LF_Studio` exit 0 (Kokoro 3.492 s @24 kHz, RTF 0.364, 62 real waveform peaks); `_1502_TTS_LF_Dubbing` exit 0 (3/3 segments, total 10.057 s, average RTF 1.428); both capture 1280×840 screenshots; evidence in `source-data\demo\`, screenshots in `demos\screenshots\`.
 - **Delphi compatibility:** Studio 37.0 `dcc32` / `dcc64` compile 6 TTS client units including `TTS.Facade` with exit 0 (L2, compile only).
 - **Model verification:** `download_models.py --check` reports 12/12 runtime model groups complete (475 files, about 27.8 GiB); the earlier self-hosted ModelScope collection `PassByYou888/tts-lf-models` (514 files, 32,814,147,198 B) uploaded with 510/510 SHA-256 matches; on 2026-12-22 it was split into 8 per-engine repositories plus 7 extended model repositories, with the public API verifying all 12 runtime groups and 43 optional groups file by file (including `g2pw-model`, the IndexTTS-2 `hf_cache/` auxiliary files, and the 2026-12-22 extension groups); `melotts-zh` and `kokoro` were pulled from the self-hosted repositories successfully.

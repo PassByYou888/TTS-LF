@@ -1,4 +1,4 @@
-09:46:35  service version=0.1.0 engines=8 default=kokoro
-09:46:37  synth start engine=kokoro voice=3 speed=1.00 chars=59
-09:46:44  synth ok engine=kokoro voice=3 audio=out/tts_kokoro_20261222_094637_001.wav duration=3.496 sample_rate=24000 synth=1.106 rtf=0.316 bytes=167836
-09:46:46  shot ok: Binary/_1501_TTS_LF_Studio_screen.png (True 1280x840)
+01:43:49  service version=0.1.0 engines=8 default=kokoro
+01:43:51  synth start engine=kokoro voice=3 speed=1.00 chars=59
+01:43:59  synth ok engine=kokoro voice=3 audio=out/tts_kokoro_20261223_014351_001.wav duration=3.492 sample_rate=24000 synth=1.272 rtf=0.364 bytes=167674
+01:44:00  shot ok: Binary/_1501_TTS_LF_Studio_screen.png (True 1280x840)

@@ -213,7 +213,7 @@ Build and run commands are in [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) �
 - **MeloTTS:** ~5.6 s of 44.1 kHz audio; CPU RTF about 1.8.
 - **GPU engines:** Chatterbox, VoxCPM2, Spark-TTS, GPT-SoVITS, CosyVoice2, and IndexTTS-2 pass self-test and client smoke on a CUDA-capable GPU; measured metrics are recorded in `docs/BUILD_AND_RUN.md` §10.
 - **Pascal CLI:** `_1500_TTS_CLI.exe --auto` passes 11/11 checks and automatically starts the service when `TTS_LF_ROOT` points to the service root.
-- **Pascal GUI demos:** both demos exit 0 against the real local service. `_1501_TTS_LF_Studio` synthesizes 3.496 s of 24 kHz audio (RTF 0.316, 62 waveform peaks). `_1502_TTS_LF_Dubbing` completes 3/3 lines (9.978 s total, average RTF 1.484). Fresh screenshots are 1280×840 and captured without a mouse cursor.
+- **Pascal GUI demos:** both demos exit 0 against the real local service. `_1501_TTS_LF_Studio` synthesizes 3.492 s of 24 kHz audio (RTF 0.364, 62 waveform peaks). `_1502_TTS_LF_Dubbing` completes 3/3 lines (10.057 s total, average RTF 1.428). Fresh screenshots are 1280×840 and captured without a mouse cursor.
 - **Delphi compatibility:** `dcc32` and `dcc64` compile the Pascal client units including `TTS.Facade` with exit code 0. This is a compile-compatibility claim only; runtime validation uses FPC 3.2.2.
 
 ---
