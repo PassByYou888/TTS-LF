@@ -3272,9 +3272,9 @@
     },
     {
       "name": "melotts-en-base",
-      "title": "MeloTTS English（基础版）",
+      "title": "MeloTTS English (Base)",
       "license": "mit",
-      "license_note": "MIT；上游模型卡明确允许商用与非商用。",
+      "license_note": "MIT; the upstream model card explicitly allows commercial and non-commercial use.",
       "used_by": [
         "melotts"
       ],
@@ -3308,7 +3308,7 @@
       "name": "melotts-en-v2",
       "title": "MeloTTS English v2",
       "license": "mit",
-      "license_note": "MIT；上游模型卡明确允许商用与非商用。",
+      "license_note": "MIT; the upstream model card explicitly allows commercial and non-commercial use.",
       "used_by": [
         "melotts"
       ],
@@ -3340,9 +3340,9 @@
     },
     {
       "name": "indextts-1",
-      "title": "IndexTTS-1（初代）",
+      "title": "IndexTTS-1 (first generation)",
       "license": "apache-2.0",
-      "license_note": "Apache-2.0（上游模型卡声明）。",
+      "license_note": "Apache-2.0 (declared by the upstream model card).",
       "used_by": [
         "indextts2"
       ],
@@ -3399,9 +3399,9 @@
     },
     {
       "name": "cosyvoice-300m",
-      "title": "CosyVoice-300M 基础版",
+      "title": "CosyVoice-300M Base",
       "license": "apache-2.0",
-      "license_note": "Apache-2.0（FunAudioLLM CosyVoice 官方仓库）；上游模型卡未单独列许可，以官方仓库为准。",
+      "license_note": "Apache-2.0 (FunAudioLLM CosyVoice official repository); the upstream model card does not list a separate license, so the official repository governs.",
       "used_by": [
         "cosyvoice2"
       ],
@@ -3493,9 +3493,9 @@
     },
     {
       "name": "cosyvoice-300m-sft",
-      "title": "CosyVoice-300M-SFT 微调版",
+      "title": "CosyVoice-300M-SFT",
       "license": "apache-2.0",
-      "license_note": "Apache-2.0（FunAudioLLM CosyVoice 官方仓库）；上游模型卡未单独列许可，以官方仓库为准。",
+      "license_note": "Apache-2.0 (FunAudioLLM CosyVoice official repository); the upstream model card does not list a separate license, so the official repository governs.",
       "used_by": [
         "cosyvoice2"
       ],
@@ -3592,9 +3592,9 @@
     },
     {
       "name": "cosyvoice-300m-instruct",
-      "title": "CosyVoice-300M-Instruct 指令版",
+      "title": "CosyVoice-300M-Instruct",
       "license": "apache-2.0",
-      "license_note": "Apache-2.0（FunAudioLLM CosyVoice 官方仓库）；上游模型卡未单独列许可，以官方仓库为准。",
+      "license_note": "Apache-2.0 (FunAudioLLM CosyVoice official repository); the upstream model card does not list a separate license, so the official repository governs.",
       "used_by": [
         "cosyvoice2"
       ],
@@ -3691,9 +3691,9 @@
     },
     {
       "name": "f5-tts-base",
-      "title": "F5-TTS Base 与 v1 Base 权重集",
+      "title": "F5-TTS Base and v1 Base weight bundle",
       "license": "cc-by-nc-4.0",
-      "license_note": "CC-BY-NC-4.0（上游模型卡）；仅限非商业用途，禁止商业部署。",
+      "license_note": "CC-BY-NC-4.0 (upstream model card); non-commercial use only; commercial deployment is prohibited.",
       "used_by": [
         "f5-tts"
       ],
@@ -3750,9 +3750,9 @@
     },
     {
       "name": "chatterbox-pt-br",
-      "title": "Chatterbox Multilingual 巴西葡萄牙语",
+      "title": "Chatterbox Multilingual Brazilian Portuguese",
       "license": "mit",
-      "license_note": "MIT（ResembleAI 上游仓库与模型卡）。",
+      "license_note": "MIT (ResembleAI upstream repository and model card).",
       "used_by": [
         "chatterbox"
       ],
@@ -3794,9 +3794,9 @@
     },
     {
       "name": "chatterbox-es-mx-latam",
-      "title": "Chatterbox Multilingual 拉美西班牙语",
+      "title": "Chatterbox Multilingual Latin American Spanish",
       "license": "mit",
-      "license_note": "MIT（ResembleAI 上游仓库与模型卡）。",
+      "license_note": "MIT (ResembleAI upstream repository and model card).",
       "used_by": [
         "chatterbox"
       ],
@@ -3838,9 +3838,9 @@
     },
     {
       "name": "chatterbox-es-es",
-      "title": "Chatterbox Multilingual 西班牙西班牙语",
+      "title": "Chatterbox Multilingual Spain Spanish",
       "license": "mit",
-      "license_note": "MIT（ResembleAI 上游仓库与模型卡）。",
+      "license_note": "MIT (ResembleAI upstream repository and model card).",
       "used_by": [
         "chatterbox"
       ],
@@ -3882,9 +3882,9 @@
     },
     {
       "name": "chatterbox-pt-pt",
-      "title": "Chatterbox Multilingual 欧洲葡萄牙语",
+      "title": "Chatterbox Multilingual European Portuguese",
       "license": "mit",
-      "license_note": "MIT（ResembleAI 上游仓库与模型卡）。",
+      "license_note": "MIT (ResembleAI upstream repository and model card).",
       "used_by": [
         "chatterbox"
       ],
@@ -3926,9 +3926,9 @@
     },
     {
       "name": "chatterbox-hi",
-      "title": "Chatterbox Multilingual 印地语",
+      "title": "Chatterbox Multilingual Hindi",
       "license": "mit",
-      "license_note": "MIT（ResembleAI 上游仓库与模型卡）。",
+      "license_note": "MIT (ResembleAI upstream repository and model card).",
       "used_by": [
         "chatterbox"
       ],
@@ -3970,9 +3970,9 @@
     },
     {
       "name": "drama-3",
-      "title": "Drama-3 语音模型（官方完整权重）",
+      "title": "Drama-3 speech model (official full weights)",
       "license": "other",
-      "license_note": "Fish Audio Community License（上游 license_name=fish-audio-research-license，license_link=LICENSE）；使用/分发前必须阅读 LICENSE，可能含非商业或附加条款。",
+      "license_note": "Fish Audio Community License (upstream license_name=fish-audio-research-license, license_link=LICENSE); read LICENSE before use or redistribution, as it may contain non-commercial or additional terms.",
       "used_by": [
         "drama-3"
       ],
@@ -4106,7 +4106,7 @@
       "name": "qwen3-tts-12hz-1.7b-base",
       "title": "Qwen3-TTS 12Hz 1.7B Base",
       "license": "apache-2.0",
-      "license_note": "Apache-2.0（Qwen 官方模型卡）。",
+      "license_note": "Apache-2.0 (Qwen official model card).",
       "used_by": [
         "qwen3-tts"
       ],
@@ -4180,7 +4180,7 @@
       "name": "qwen3-tts-12hz-1.7b-voicedesign",
       "title": "Qwen3-TTS 12Hz 1.7B VoiceDesign",
       "license": "apache-2.0",
-      "license_note": "Apache-2.0（Qwen 官方模型卡）。",
+      "license_note": "Apache-2.0 (Qwen official model card).",
       "used_by": [
         "qwen3-tts"
       ],
@@ -4254,7 +4254,7 @@
       "name": "qwen3-tts-12hz-1.7b-customvoice",
       "title": "Qwen3-TTS 12Hz 1.7B CustomVoice",
       "license": "apache-2.0",
-      "license_note": "Apache-2.0（Qwen 官方模型卡）。",
+      "license_note": "Apache-2.0 (Qwen official model card).",
       "used_by": [
         "qwen3-tts"
       ],
@@ -4328,7 +4328,7 @@
       "name": "qwen3-tts-12hz-0.6b-base",
       "title": "Qwen3-TTS 12Hz 0.6B Base",
       "license": "apache-2.0",
-      "license_note": "Apache-2.0（Qwen 官方模型卡）。",
+      "license_note": "Apache-2.0 (Qwen official model card).",
       "used_by": [
         "qwen3-tts"
       ],
@@ -4402,7 +4402,7 @@
       "name": "qwen3-tts-12hz-0.6b-customvoice",
       "title": "Qwen3-TTS 12Hz 0.6B CustomVoice",
       "license": "apache-2.0",
-      "license_note": "Apache-2.0（Qwen 官方模型卡）。",
+      "license_note": "Apache-2.0 (Qwen official model card).",
       "used_by": [
         "qwen3-tts"
       ],
@@ -4476,7 +4476,7 @@
       "name": "qwen3-tts-tokenizer-12hz",
       "title": "Qwen3-TTS Tokenizer 12Hz",
       "license": "apache-2.0",
-      "license_note": "Apache-2.0（Qwen 官方模型卡）。",
+      "license_note": "Apache-2.0 (Qwen official model card).",
       "used_by": [
         "qwen3-tts"
       ],
@@ -4508,6 +4508,2186 @@
           "path": "preprocessor_config.json",
           "size": 234,
           "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+        }
+      ]
+    },
+    {
+      "name": "melotts-en",
+      "title": "MeloTTS English (optional variant)",
+      "license": "MIT",
+      "license_note": "Upstream: myshell-ai/MeloTTS-English (MIT). Optional variant, not enabled by default.",
+      "used_by": [
+        "melotts"
+      ],
+      "runtime_required": false,
+      "dest": "models/melotts-en",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-melotts",
+          "revision": "master",
+          "prefix": "melotts-en"
+        }
+      },
+      "files": [
+        {
+          "path": "checkpoint.pth",
+          "size": 207602918,
+          "sha256": "959433dc1c6df618922560b4b7bc8c7af0a4b7ceaea267480c5d9ae8a3cfe536"
+        },
+        {
+          "path": "config.json",
+          "size": 3409,
+          "sha256": "66db2f9d3fba6e94e7f430668188130129c0428a5a1646bcd8bd453a966e778a"
+        }
+      ]
+    },
+    {
+      "name": "melotts-es",
+      "title": "MeloTTS Spanish (optional variant)",
+      "license": "MIT",
+      "license_note": "Upstream: myshell-ai/MeloTTS-Spanish (MIT). Optional variant, not enabled by default.",
+      "used_by": [
+        "melotts"
+      ],
+      "runtime_required": false,
+      "dest": "models/melotts-es",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-melotts",
+          "revision": "master",
+          "prefix": "melotts-es"
+        }
+      },
+      "files": [
+        {
+          "path": "checkpoint.pth",
+          "size": 207860748,
+          "sha256": "9077a7e7e5fd8e42f3f922641c401f1936971c08465a3e7ccb19d57a659e72ae"
+        },
+        {
+          "path": "config.json",
+          "size": 3431,
+          "sha256": "54488d922a2983f4d6a7f57158cc5f2714ea117994e1b22147a8579791554221"
+        }
+      ]
+    },
+    {
+      "name": "melotts-fr",
+      "title": "MeloTTS French (optional variant)",
+      "license": "MIT",
+      "license_note": "Upstream: myshell-ai/MeloTTS-French (MIT). Optional variant, not enabled by default.",
+      "used_by": [
+        "melotts"
+      ],
+      "runtime_required": false,
+      "dest": "models/melotts-fr",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-melotts",
+          "revision": "master",
+          "prefix": "melotts-fr"
+        }
+      },
+      "files": [
+        {
+          "path": "checkpoint.pth",
+          "size": 207860748,
+          "sha256": "fdf967d514f91582e451c482cab655e5d736821c3ba87ede8bb0625709642b29"
+        },
+        {
+          "path": "config.json",
+          "size": 3405,
+          "sha256": "361e84109451acb2f0331c2c9f3c5437e9a502380bbf8741b02545e41b062139"
+        }
+      ]
+    },
+    {
+      "name": "melotts-ja",
+      "title": "MeloTTS Japanese (optional variant)",
+      "license": "MIT",
+      "license_note": "Upstream: myshell-ai/MeloTTS-Japanese (MIT). Optional variant, not enabled by default.",
+      "used_by": [
+        "melotts"
+      ],
+      "runtime_required": false,
+      "dest": "models/melotts-ja",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-melotts",
+          "revision": "master",
+          "prefix": "melotts-ja"
+        }
+      },
+      "files": [
+        {
+          "path": "checkpoint.pth",
+          "size": 207860748,
+          "sha256": "96ae783e6ec0177aa810e2a645aec5d136a6f4992fdea26ee92b7b04d9688ad0"
+        },
+        {
+          "path": "config.json",
+          "size": 3431,
+          "sha256": "207def0d31bf7623e20f4a5e690f217747661bf495319c0139303122b6debcc3"
+        }
+      ]
+    },
+    {
+      "name": "kokoro-v1.0",
+      "title": "Kokoro v1.0 PyTorch weights (optional variant)",
+      "license": "Apache-2.0",
+      "license_note": "Upstream: hexgrad/Kokoro-82M (Apache-2.0). Optional variant, not enabled by default.",
+      "used_by": [
+        "kokoro"
+      ],
+      "runtime_required": false,
+      "dest": "models/kokoro-v1.0",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-kokoro",
+          "revision": "master",
+          "prefix": "kokoro-v1.0"
+        }
+      },
+      "files": [
+        {
+          "path": "config.json",
+          "size": 2351,
+          "sha256": "5abb01e2403b072bf03d04fde160443e209d7a0dad49a423be15196b9b43c17f"
+        },
+        {
+          "path": "kokoro-v1_0.pth",
+          "size": 327212226,
+          "sha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4"
+        },
+        {
+          "path": "voices/af_alloy.pt",
+          "size": 523425,
+          "sha256": "6d877149dd8b348fbad12e5845b7e43d975390e9f3b68a811d1d86168bef5aa3"
+        },
+        {
+          "path": "voices/af_aoede.pt",
+          "size": 523425,
+          "sha256": "c03bd1a4c3716c2d8eaa3d50022f62d5c31cfbd6e15933a00b17fefe13841cc4"
+        },
+        {
+          "path": "voices/af_bella.pt",
+          "size": 523425,
+          "sha256": "8cb64e02fcc8de0327a8e13817e49c76c945ecf0052ceac97d3081480e8e48d6"
+        },
+        {
+          "path": "voices/af_heart.pt",
+          "size": 523425,
+          "sha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff"
+        },
+        {
+          "path": "voices/af_jessica.pt",
+          "size": 523435,
+          "sha256": "cdfdccb8cc975aa34ee6b89642963b0064237675de0e41a30ae64cc958dd4e87"
+        },
+        {
+          "path": "voices/af_kore.pt",
+          "size": 523420,
+          "sha256": "8bfbc512321c3db49dff984ac675fa5ac7eaed5a96cc31104d3a9080e179d69d"
+        },
+        {
+          "path": "voices/af_nicole.pt",
+          "size": 523430,
+          "sha256": "c5561808bcf5250fe8c5f5de32caf2d94f27e57e95befdb098c5c85991d4c5da"
+        },
+        {
+          "path": "voices/af_nova.pt",
+          "size": 523420,
+          "sha256": "e0233676ddc21908c37a1f102f6b88a59e4e5c1bd764983616eb9eda629dbcd2"
+        },
+        {
+          "path": "voices/af_river.pt",
+          "size": 523425,
+          "sha256": "e149459bd9c084416b74756b9bd3418256a8b839088abb07d463730c369dab8f"
+        },
+        {
+          "path": "voices/af_sarah.pt",
+          "size": 523425,
+          "sha256": "49bd364ea3be9eb3e9685e8f9a15448c4883112a7c0ff7ab139fa4088b08cef9"
+        },
+        {
+          "path": "voices/af_sky.pt",
+          "size": 523351,
+          "sha256": "c799548aed06e0cb0d655a85a01b48e7f10484d71663f9a3045a5b9362e8512c"
+        },
+        {
+          "path": "voices/am_adam.pt",
+          "size": 523420,
+          "sha256": "ced7e284aba12472891be1da3ab34db84cc05cc02b5889535796dbf2d8b0cb34"
+        },
+        {
+          "path": "voices/am_echo.pt",
+          "size": 523420,
+          "sha256": "8bcfdc852bc985fb45c396c561e571ffb9183930071f962f1b50df5c97b161e8"
+        },
+        {
+          "path": "voices/am_eric.pt",
+          "size": 523420,
+          "sha256": "ada66f0eefff34ec921b1d7474d7ac8bec00cd863c170f1c534916e9b8212aae"
+        },
+        {
+          "path": "voices/am_fenrir.pt",
+          "size": 523430,
+          "sha256": "98e507eca1db08230ae3b6232d59c10aec9630022d19accac4f5d12fcec3c37a"
+        },
+        {
+          "path": "voices/am_liam.pt",
+          "size": 523420,
+          "sha256": "c82550757ddb31308b97f30040dda8c2d609a9e2de6135848d0a948368138518"
+        },
+        {
+          "path": "voices/am_michael.pt",
+          "size": 523435,
+          "sha256": "9a443b79a4b22489a5b0ab7c651a0bcd1a30bef675c28333f06971abbd47bd37"
+        },
+        {
+          "path": "voices/am_onyx.pt",
+          "size": 523420,
+          "sha256": "e8452be16cd0f6da7b4579eaf7b1e4506e92524882053d86d72b96b9a7fed584"
+        },
+        {
+          "path": "voices/am_puck.pt",
+          "size": 523420,
+          "sha256": "dd1d8973f4ce4b7d8ae407c77a435f485dabc052081b80ea75c4f30b84f36223"
+        },
+        {
+          "path": "voices/am_santa.pt",
+          "size": 523425,
+          "sha256": "7f2f7582fa2b1f160e90aafe6d0b442a685e773608b6667e545d743b073e97a7"
+        },
+        {
+          "path": "voices/bf_alice.pt",
+          "size": 523425,
+          "sha256": "d292651b6af6c0d81705c2580dcb4463fccc0ff7b8d618a471dbb4e45655b3f3"
+        },
+        {
+          "path": "voices/bf_emma.pt",
+          "size": 523420,
+          "sha256": "d0a423deabf4a52b4f49318c51742c54e21bb89bbbe9a12141e7758ddb5da701"
+        },
+        {
+          "path": "voices/bf_isabella.pt",
+          "size": 523440,
+          "sha256": "cdd4c37003805104d1d08fb1e05855c8fb2c68de24ca6e71f264a30aaa59eefd"
+        },
+        {
+          "path": "voices/bf_lily.pt",
+          "size": 523420,
+          "sha256": "6e09c2e481e2d53004d7e5ae7d3a325369e130a6f45c35a6002de75084be9285"
+        },
+        {
+          "path": "voices/bm_daniel.pt",
+          "size": 523430,
+          "sha256": "fc3fce4e9c12ed4dbc8fa9680cfe51ee190a96444ce7c3ad647549a30823fc5d"
+        },
+        {
+          "path": "voices/bm_fable.pt",
+          "size": 523425,
+          "sha256": "d44935f3135257a9064df99f007fc1342ff1aa767552b4a4fa4c3b2e6e59079c"
+        },
+        {
+          "path": "voices/bm_george.pt",
+          "size": 523430,
+          "sha256": "f1bc812213dc59774769e5c80004b13eeb79bd78130b11b2d7f934542dab811b"
+        },
+        {
+          "path": "voices/bm_lewis.pt",
+          "size": 523425,
+          "sha256": "b5204750dcba01029d2ac9cec17aec3b20a6d64073c579d694a23cb40effbd0e"
+        },
+        {
+          "path": "voices/ef_dora.pt",
+          "size": 523420,
+          "sha256": "d9d69b0f8a2b87a345f269d89639f89dfbd1a6c9da0c498ae36dd34afcf35530"
+        },
+        {
+          "path": "voices/em_alex.pt",
+          "size": 523420,
+          "sha256": "5eac53f767c3f31a081918ba531969aea850bed18fe56419b804d642c6973431"
+        },
+        {
+          "path": "voices/em_santa.pt",
+          "size": 523430,
+          "sha256": "aa8620cb96cec705823efca0d956a63e158e09ad41aca934d354b7f0778f63cb"
+        },
+        {
+          "path": "voices/ff_siwis.pt",
+          "size": 523425,
+          "sha256": "8073bf2d2c4b9543a90f2f0fd2144de4ed157e2d4b79ddeb0d5123066171fbc9"
+        },
+        {
+          "path": "voices/hf_alpha.pt",
+          "size": 523425,
+          "sha256": "06906fe05746d13a79c5c01e21fd7233b05027221a933c9ada650f5aafc8f044"
+        },
+        {
+          "path": "voices/hf_beta.pt",
+          "size": 523420,
+          "sha256": "63c0a1a6272e98d43f4511bba40e30dd9c8ceaf5f39af869509b9f51a71c503e"
+        },
+        {
+          "path": "voices/hm_omega.pt",
+          "size": 523425,
+          "sha256": "b55f02a8e8483fffe0afa566e7d22ed8013acf47ad4f6bbee2795a840155703e"
+        },
+        {
+          "path": "voices/hm_psi.pt",
+          "size": 523351,
+          "sha256": "2f0f055cea4f1083f4ef127ece48d71606347f6557dbb961c0ca5740a2da485b"
+        },
+        {
+          "path": "voices/if_sara.pt",
+          "size": 523425,
+          "sha256": "6c0b253b955fe32f1a1a86006aebe83d050ea95afd0e7be15182f087deedbf55"
+        },
+        {
+          "path": "voices/im_nicola.pt",
+          "size": 523341,
+          "sha256": "234ed06648649f9bd874b37508ea17560b9c993ef85b4ddb3e3a71e062bd2c12"
+        },
+        {
+          "path": "voices/jf_alpha.pt",
+          "size": 523425,
+          "sha256": "1bf4c9dc69e45ee46183b071f4db766349aac5592acbcfeaf051018048a5d787"
+        },
+        {
+          "path": "voices/jf_gongitsune.pt",
+          "size": 523351,
+          "sha256": "1b171917f18f351e65f2bf9657700cd6bfec4e65589c297525b9cf3c20105770"
+        },
+        {
+          "path": "voices/jf_nezumi.pt",
+          "size": 523420,
+          "sha256": "d83f007a7f01783b77014561a7d493d327a0210e143440e91c9b697590d27661"
+        },
+        {
+          "path": "voices/jf_tebukuro.pt",
+          "size": 523435,
+          "sha256": "0d6917904438aec85f73a6fa1f7ac2be6481aae47c697834936930a91796c576"
+        },
+        {
+          "path": "voices/jm_kumo.pt",
+          "size": 523425,
+          "sha256": "98340afd68b1cee84fe0cd95528cfa6d4b39e416aa75a9df64049d52c8b55896"
+        },
+        {
+          "path": "voices/pf_dora.pt",
+          "size": 523425,
+          "sha256": "07e4ff987c5d5a8c3995efd15cc4f0db7c4c15e881b198d8ab7f67ecf51f5eb7"
+        },
+        {
+          "path": "voices/pm_alex.pt",
+          "size": 523425,
+          "sha256": "cf0ba8c573c2480fc54123683a35cf1e2ae130428e441eb91f9149bdb188a526"
+        },
+        {
+          "path": "voices/pm_santa.pt",
+          "size": 523430,
+          "sha256": "d42103169c5c872abbafb9129133af7e942bb9d272c3cc3b95c203e7d7198c29"
+        },
+        {
+          "path": "voices/zf_xiaobei.pt",
+          "size": 523435,
+          "sha256": "9b76be63dab4f4f96962030acc0126a9aee9728608fbbe115e2b58a2bd504df6"
+        },
+        {
+          "path": "voices/zf_xiaoni.pt",
+          "size": 523430,
+          "sha256": "95b49f169bf1640f4f43c25e13daa39f7b98d15d00823e83ef5c14b3ced59e49"
+        },
+        {
+          "path": "voices/zf_xiaoxiao.pt",
+          "size": 523440,
+          "sha256": "cfaf6f2ded1ee56f1ff94fcd2b0e6cdf32e5b794bdc05b44e7439d44aef5887c"
+        },
+        {
+          "path": "voices/zf_xiaoyi.pt",
+          "size": 523430,
+          "sha256": "b5235dbaeef85a4c613bf78af9a88ff63c25bac5f26ba77e36186d8b7ebf05e2"
+        },
+        {
+          "path": "voices/zm_yunjian.pt",
+          "size": 523435,
+          "sha256": "76cbf8bad35901d011d9628a2fdceb7b4f1f127e7a3269cb393b3941eb7fc417"
+        },
+        {
+          "path": "voices/zm_yunxi.pt",
+          "size": 523425,
+          "sha256": "dbe6e1ce7c3dbaf2f5667432947b638b1c6831ccbe154c4610dbcc44f431e27b"
+        },
+        {
+          "path": "voices/zm_yunxia.pt",
+          "size": 523430,
+          "sha256": "bb2b03b08e84d64e1214440ce3b624987fac177f2eeb5bab8571799a3d980acd"
+        },
+        {
+          "path": "voices/zm_yunyang.pt",
+          "size": 523435,
+          "sha256": "5238ac22e0c7f8b6cdd2eddd6e444b8a700b73c4674d9a047d59a94ff96379a2"
+        }
+      ]
+    },
+    {
+      "name": "kokoro-zh-pth",
+      "title": "Kokoro zh-pth PyTorch weights (optional variant)",
+      "license": "Apache-2.0",
+      "license_note": "Upstream Kokoro-82M-v1.1-zh PyTorch weights (Apache-2.0). Optional variant, not enabled by default.",
+      "used_by": [
+        "kokoro"
+      ],
+      "runtime_required": false,
+      "dest": "models/kokoro-zh-pth",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-kokoro",
+          "revision": "master",
+          "prefix": "kokoro-zh-pth"
+        }
+      },
+      "files": [
+        {
+          "path": "config.json",
+          "size": 3228,
+          "sha256": "bc333efa5ce4ceff433c8c8e5d027a1eca0166001e4e4a62bea2d26ff7a46890"
+        },
+        {
+          "path": "kokoro-v1_1-zh.pth",
+          "size": 327247856,
+          "sha256": "b1d8410fa44dfb5c15471fd6c4225ea6b4e9ac7fa03c98e8bea47a9928476e2b"
+        },
+        {
+          "path": "voices/af_maple.pt",
+          "size": 523425,
+          "sha256": "f1211a6b94795d843cb7957568ccf2208e6ce76d2fbb36c7279b24e1be9b862f"
+        },
+        {
+          "path": "voices/af_sol.pt",
+          "size": 523351,
+          "sha256": "7d24aad751d7f62618506264c1cf3436276901447d85f1209231e9be29da4261"
+        },
+        {
+          "path": "voices/bf_vale.pt",
+          "size": 523420,
+          "sha256": "e66bc4578345d490985ce73c49464e6f6a9e7c58586b99a9ae14c988ae14e01f"
+        },
+        {
+          "path": "voices/zf_001.pt",
+          "size": 523331,
+          "sha256": "9bdc9a87e13e9bb1ea3e7803259c2ecbfebaeeb2ff80b5d0c76df1a464c1c962"
+        },
+        {
+          "path": "voices/zf_002.pt",
+          "size": 523331,
+          "sha256": "2c8cf221ff2e0915fc807cac5f233f42798ee8e2bd58bc5ad0259fd95e405a26"
+        },
+        {
+          "path": "voices/zf_003.pt",
+          "size": 523331,
+          "sha256": "ac28a59eefaa7e37b2aabffc792d40081392aa89d679b579859debf5209441a1"
+        },
+        {
+          "path": "voices/zf_004.pt",
+          "size": 523331,
+          "sha256": "6d50c3a87071a11d703d9d4ff7dd1f77fe6b8c5c3a9e60e81bc848816c0e959f"
+        },
+        {
+          "path": "voices/zf_005.pt",
+          "size": 523331,
+          "sha256": "64d656103a908954496676529f4e8dee783afd4c8dccd1a9042cd8dbe05e39f4"
+        },
+        {
+          "path": "voices/zf_006.pt",
+          "size": 523331,
+          "sha256": "ef341ad2c4ec5dab3bf32daa0a70b8779c5aba10a9e18f57e5b6b29c7ec93d37"
+        },
+        {
+          "path": "voices/zf_007.pt",
+          "size": 523331,
+          "sha256": "52a966710a29b50d9d11df15b5572c28062d2edf89585fe2c14abe281e2e49a8"
+        },
+        {
+          "path": "voices/zf_008.pt",
+          "size": 523331,
+          "sha256": "361c1da6b087284a66c803d413225a09d57334ab515a93d5e16a2d553d9941f6"
+        },
+        {
+          "path": "voices/zf_017.pt",
+          "size": 523331,
+          "sha256": "e507bb858a75f0518f08918827740530a656a008e3c057435a17b3a95f267624"
+        },
+        {
+          "path": "voices/zf_018.pt",
+          "size": 523331,
+          "sha256": "e91abc6581fb0fe75a50059ec43ea702c0beef7356727d2d62698e0c58dbd9de"
+        },
+        {
+          "path": "voices/zf_019.pt",
+          "size": 523331,
+          "sha256": "f766b0f90d6c05cd8a87d76a3c46e60c39bee7fa9513fa4d5258b9d1976e8f81"
+        },
+        {
+          "path": "voices/zf_021.pt",
+          "size": 523331,
+          "sha256": "165d873e726d09cefa4340024a539811a6bb7c971f83bf2aae0ef4f95e97c292"
+        },
+        {
+          "path": "voices/zf_022.pt",
+          "size": 523331,
+          "sha256": "9f2691ee6103fd68f2d109ad80236955354c64103216a2e2211e059a5010fd1d"
+        },
+        {
+          "path": "voices/zf_023.pt",
+          "size": 523331,
+          "sha256": "41bc8ec1656034c5e9b8eff5401621df79f62d02aae67ac0d9dc23f81c16616e"
+        },
+        {
+          "path": "voices/zf_024.pt",
+          "size": 523331,
+          "sha256": "56e3f7a15d8d4c49c601c8f1695822ee1024f3e9099b61003ab5d2c0dcb95afc"
+        },
+        {
+          "path": "voices/zf_026.pt",
+          "size": 523331,
+          "sha256": "84797c09de6d1e68704c0795af415a0f59efa42b22446df50838beed9f0308ea"
+        },
+        {
+          "path": "voices/zf_027.pt",
+          "size": 523331,
+          "sha256": "6ebfe562e6402a58b50b1fd0e026a216950c038871bb386facaec10fd156caa7"
+        },
+        {
+          "path": "voices/zf_028.pt",
+          "size": 523331,
+          "sha256": "fc72e247048665f8633089d6827cd1aa460ec3feb98bf4b47ac053da9036bbc8"
+        },
+        {
+          "path": "voices/zf_032.pt",
+          "size": 523331,
+          "sha256": "226ba4218b4337a1157eaaf31f2a78e6e89c5dac69bef5a4686045f80e607280"
+        },
+        {
+          "path": "voices/zf_036.pt",
+          "size": 523331,
+          "sha256": "da570e76064fa127272682899bda676dc39ac44d6a368302124256ddbd7ab011"
+        },
+        {
+          "path": "voices/zf_038.pt",
+          "size": 523331,
+          "sha256": "067843a37247588b5e55de0bbc2e1c9e2f4cb4b8fc89ee6aff800e5bf7d1f038"
+        },
+        {
+          "path": "voices/zf_039.pt",
+          "size": 523331,
+          "sha256": "b2d4b88445679882edaf7b74bcefe424e53dc2824c79a77a0d98904098886886"
+        },
+        {
+          "path": "voices/zf_040.pt",
+          "size": 523331,
+          "sha256": "b8985324579c2717f7bee61709fa52d0c9749cf51476980b0bd6081a4c3a455b"
+        },
+        {
+          "path": "voices/zf_042.pt",
+          "size": 523331,
+          "sha256": "68f16707c8c90ca79323ccfd6c1be1555a181c419ad0d3d465951585ac99ecdf"
+        },
+        {
+          "path": "voices/zf_043.pt",
+          "size": 523331,
+          "sha256": "f13f57f684b05e204817d6803b82654564fcb3a0da83a04b3dd0e913f99edfc5"
+        },
+        {
+          "path": "voices/zf_044.pt",
+          "size": 523331,
+          "sha256": "41523a18272dcc6b76dfcae481394a6639fa66bbca5b89e8ab66fc69956d4c46"
+        },
+        {
+          "path": "voices/zf_046.pt",
+          "size": 523331,
+          "sha256": "1f3389c0135d07bf8b04f7a0833956fa1aef35b457e62307b4885ceb4b9602cf"
+        },
+        {
+          "path": "voices/zf_047.pt",
+          "size": 523331,
+          "sha256": "123554ef3d840d2ff612473aeaef8183f9145b30786963b87f913fbbff943462"
+        },
+        {
+          "path": "voices/zf_048.pt",
+          "size": 523331,
+          "sha256": "ba33ae91d6cd00720185ff56afd117bb2685d95def74ea385fa91dea16170e46"
+        },
+        {
+          "path": "voices/zf_049.pt",
+          "size": 523331,
+          "sha256": "57e31c0b581cbaa9faf24713b46e196961fbe0751625af1da54ec8563d5aaf5b"
+        },
+        {
+          "path": "voices/zf_051.pt",
+          "size": 523331,
+          "sha256": "1d81d9b1ca12c7e42ca6574cdce12b783829c806cc0d4f71cbc628629c4b6f94"
+        },
+        {
+          "path": "voices/zf_059.pt",
+          "size": 523331,
+          "sha256": "6df5c9b26f9dffa9b500af5a26da9027f7ceccb40aaba2db69d4dd1fc98af55c"
+        },
+        {
+          "path": "voices/zf_060.pt",
+          "size": 523331,
+          "sha256": "1927c285a38bf816d0ad4e4afe4a1e43806aa85d285795bfd83ebd20e5e12d72"
+        },
+        {
+          "path": "voices/zf_067.pt",
+          "size": 523331,
+          "sha256": "09be635ac4e28824679bf42196860b8e086b60da1e5faa8095919f5a71de0af0"
+        },
+        {
+          "path": "voices/zf_070.pt",
+          "size": 523331,
+          "sha256": "e23b173ccff20bcfd73c24b726c35f83c23285dc6adde7cc00df82422c9794b8"
+        },
+        {
+          "path": "voices/zf_071.pt",
+          "size": 523331,
+          "sha256": "74b074bc00fc501cce07ce927774058f0d6bf1ffc92fe3466db8f282c7a92dec"
+        },
+        {
+          "path": "voices/zf_072.pt",
+          "size": 523331,
+          "sha256": "89bb17115014ca7684b7af79636923347276d95e5e9de4fdd7587f64d399f4af"
+        },
+        {
+          "path": "voices/zf_073.pt",
+          "size": 523331,
+          "sha256": "679d5d07730c73064325a052528d972c2aeb95b4de71c4be226095dc8323499a"
+        },
+        {
+          "path": "voices/zf_074.pt",
+          "size": 523331,
+          "sha256": "1482c9127b643419be55a2e1d4c9eac5c1c78a43dfb9ef410b5087e92dd7a81b"
+        },
+        {
+          "path": "voices/zf_075.pt",
+          "size": 523331,
+          "sha256": "3768c0341a5b6538178ebd1503f7dfb7f49c7fd632a87b3ee26641cbeb3a8e72"
+        },
+        {
+          "path": "voices/zf_076.pt",
+          "size": 523331,
+          "sha256": "f2d4ca998662851856819fffdfeb51ca0e4450979b4385564538ae16f60fc7d6"
+        },
+        {
+          "path": "voices/zf_077.pt",
+          "size": 523331,
+          "sha256": "11913b6362ebfcfc1ef4abc5225a4910dbe1514dbaf6c590c17565c673692936"
+        },
+        {
+          "path": "voices/zf_078.pt",
+          "size": 523331,
+          "sha256": "432c8fcfeef375ee6776bb258e239b2e6576dd26464f0b1bba96dc805d54b0ce"
+        },
+        {
+          "path": "voices/zf_079.pt",
+          "size": 523331,
+          "sha256": "7f06b7376412ecda12a11c570aad191ea808a1d560f8d0ed04972eed7df85d51"
+        },
+        {
+          "path": "voices/zf_083.pt",
+          "size": 523331,
+          "sha256": "a6704e1d8a635413db4b8930b850f00a32a9634ec04c365b818f08f4af9d81a2"
+        },
+        {
+          "path": "voices/zf_084.pt",
+          "size": 523331,
+          "sha256": "fc3d2313613fb6184f4d43682bf0f05d2ee03b4931e024d31385d6124b9a6981"
+        },
+        {
+          "path": "voices/zf_085.pt",
+          "size": 523331,
+          "sha256": "970391ef3cbb9b5ff7d425d82b92792b37445ed0e2fb8424ff6727850d555d47"
+        },
+        {
+          "path": "voices/zf_086.pt",
+          "size": 523331,
+          "sha256": "5031f48caf3439e1a09bfc8b780dcf0436f922d0b809c61030fe93743ff2f970"
+        },
+        {
+          "path": "voices/zf_087.pt",
+          "size": 523331,
+          "sha256": "4fc2f64237cd27090b32865d588e355e5200e9540d998c2e63e4c903f818af5b"
+        },
+        {
+          "path": "voices/zf_088.pt",
+          "size": 523331,
+          "sha256": "beb8f5ccf5d8b3ac81054607f70ff0e7427ba33f4e46a15a83fa212daa23f75b"
+        },
+        {
+          "path": "voices/zf_090.pt",
+          "size": 523331,
+          "sha256": "12ebd5657f3ee10c5178342150aada32e6e13314b10aabead1a754c2106357d6"
+        },
+        {
+          "path": "voices/zf_092.pt",
+          "size": 523331,
+          "sha256": "4ed499ee18151986731caa7aca8de9ebf8e6830b49f4d86234fc48367549c405"
+        },
+        {
+          "path": "voices/zf_093.pt",
+          "size": 523331,
+          "sha256": "b3ea3bac5d7d0aafa8bccfb65840bf12749985b40001e5939be6acb530e16e3d"
+        },
+        {
+          "path": "voices/zf_094.pt",
+          "size": 523331,
+          "sha256": "c8ca9d1762d7f2f8c94717e3e4db803eccf695f96621ef7063ac8e92b81e30c1"
+        },
+        {
+          "path": "voices/zf_099.pt",
+          "size": 523331,
+          "sha256": "a75a131bf9e523bf62d9cdb15d933ad6700223e767def29cec60a9a4a564a111"
+        },
+        {
+          "path": "voices/zm_009.pt",
+          "size": 523331,
+          "sha256": "eff75f26089f9f986b547985a420f901661057a951088ac7c7d8473a8d6327bd"
+        },
+        {
+          "path": "voices/zm_010.pt",
+          "size": 523331,
+          "sha256": "d2eeba86192eee269f600ca6821038034abd017532a1fe68ff7b0e86c2983b2a"
+        },
+        {
+          "path": "voices/zm_011.pt",
+          "size": 523331,
+          "sha256": "978f00b0485869b2461249235429352767c661b0eeef65c37ae393a5c1531f46"
+        },
+        {
+          "path": "voices/zm_012.pt",
+          "size": 523331,
+          "sha256": "3a94386850fc6e115e298c50583ea8b38eabe415a138fca756cf4f14ca63c1b4"
+        },
+        {
+          "path": "voices/zm_013.pt",
+          "size": 523331,
+          "sha256": "ef528a5444ab0001bb32c8149ddf44a53412af615f81e050f95d5b05fd10c34a"
+        },
+        {
+          "path": "voices/zm_014.pt",
+          "size": 523331,
+          "sha256": "9eacf15e6b9b073e44f7e62f7ed8582ad774da6cbaaa5dd707839e8af3ba6855"
+        },
+        {
+          "path": "voices/zm_015.pt",
+          "size": 523331,
+          "sha256": "ad69ea6143d656dec64997412c7cc60d3fd9e6f7bc27b5bdafebc6bcf3c70a68"
+        },
+        {
+          "path": "voices/zm_016.pt",
+          "size": 523331,
+          "sha256": "b476a1b4923a270d91fdd6444252ecd6d48f0d7b3357623bfb3ca8a74bd3c1d7"
+        },
+        {
+          "path": "voices/zm_020.pt",
+          "size": 523331,
+          "sha256": "18fcd9dae42bd075603858f41400ef83775e6d3aef22c7a28fd375e8ce2e65e6"
+        },
+        {
+          "path": "voices/zm_025.pt",
+          "size": 523331,
+          "sha256": "c0ab4469fc22196e72966f3ca19b98f115413ff3e8708f8db1c2b24dd0e36009"
+        },
+        {
+          "path": "voices/zm_029.pt",
+          "size": 523331,
+          "sha256": "7971f59786831f25bcc0359479b38e9e1ee942e95fef676105bb6f5fa95c8b87"
+        },
+        {
+          "path": "voices/zm_030.pt",
+          "size": 523331,
+          "sha256": "832ac1c238ee2aed8bd1b600d77fcf87f5fcd32877956e15b1ac90fa309fe816"
+        },
+        {
+          "path": "voices/zm_031.pt",
+          "size": 523331,
+          "sha256": "32f5b8849bfb4fb872747f3db975a87cc1e1100d77240e20aa2d2635030960d7"
+        },
+        {
+          "path": "voices/zm_033.pt",
+          "size": 523331,
+          "sha256": "d1c3a847b7eb620b7843755dc1b4c1aa71bff0dc5953b75166b8ff549f464813"
+        },
+        {
+          "path": "voices/zm_034.pt",
+          "size": 523331,
+          "sha256": "27322ba44d29c8ea3b45525c0f1ab566495b62541c53598cc36bbef30c4bd9f6"
+        },
+        {
+          "path": "voices/zm_035.pt",
+          "size": 523331,
+          "sha256": "42d34b43ed7895e61182ad7ee492cd5357595862927c45a385dd516874bfd325"
+        },
+        {
+          "path": "voices/zm_037.pt",
+          "size": 523331,
+          "sha256": "53ae2f9302fe363d0efc6b3a6ecad9818097864fdbf1905ee7bfb23ee26558d7"
+        },
+        {
+          "path": "voices/zm_041.pt",
+          "size": 523331,
+          "sha256": "304f7904d16c98ff281bd9b84e65afbf348fd7cc5c31b4d3dbeb5ca49a0e72ea"
+        },
+        {
+          "path": "voices/zm_045.pt",
+          "size": 523331,
+          "sha256": "adf8382d07e442084824ace7b270e30e3ef1fcaab211fdea39aa28ddcfcdf418"
+        },
+        {
+          "path": "voices/zm_050.pt",
+          "size": 523331,
+          "sha256": "249b62d7c821a6e85886ac44f5d025c7ee4f06c9078d1b4b1881d72bb05976db"
+        },
+        {
+          "path": "voices/zm_052.pt",
+          "size": 523331,
+          "sha256": "4b77761e0cd849d4564f2a89f0038b8f326188e6274112e5398394a08d55ea03"
+        },
+        {
+          "path": "voices/zm_053.pt",
+          "size": 523331,
+          "sha256": "97a8602a888460f5f36687f24f9ce756dd27ee0c397d369caf12642d72bff236"
+        },
+        {
+          "path": "voices/zm_054.pt",
+          "size": 523331,
+          "sha256": "77e63d75fecd5d62f6afe9b0d02d926aab885da580c9b2f746ad0a1ca6dfe4da"
+        },
+        {
+          "path": "voices/zm_055.pt",
+          "size": 523331,
+          "sha256": "005f02169758ee6e06c5bbb46aa55c2df7de82d6b19a5dc3202ef426bb9c70e2"
+        },
+        {
+          "path": "voices/zm_056.pt",
+          "size": 523331,
+          "sha256": "bb52dbee51d98e8d866e9fbeebaf9c4ddbf7d64d3817089007838cb39ac0d4b1"
+        },
+        {
+          "path": "voices/zm_057.pt",
+          "size": 523331,
+          "sha256": "69d22f1c1eacb46763a86cbdf034c2419272eb3910b91b125126a28181c37dbb"
+        },
+        {
+          "path": "voices/zm_058.pt",
+          "size": 523331,
+          "sha256": "32d9927c34862a3958db9821d8b98080ba414db2028c62c79a70cbb031dd8002"
+        },
+        {
+          "path": "voices/zm_061.pt",
+          "size": 523331,
+          "sha256": "700357029a04e1fd5c5c5ca19b17e1fcf69e4d9c0b89a63087c727b6acf3f2d8"
+        },
+        {
+          "path": "voices/zm_062.pt",
+          "size": 523331,
+          "sha256": "23b8aed3f2e7beb99021c805a8a7f1433e961c249064ce65d742ec521925a0a8"
+        },
+        {
+          "path": "voices/zm_063.pt",
+          "size": 523331,
+          "sha256": "1eaedbed50c05c1985245a24f17f37b2434fd0484c6153e2368b49537e621861"
+        },
+        {
+          "path": "voices/zm_064.pt",
+          "size": 523331,
+          "sha256": "9843edf998c4132dcb169e676f005e6fb7bd6acbc74edc1f45e6ba2983080146"
+        },
+        {
+          "path": "voices/zm_065.pt",
+          "size": 523331,
+          "sha256": "f5cb71bd118db8a5ea666fbdcd252295b99333cd9555fa474639c60f5d8ea81d"
+        },
+        {
+          "path": "voices/zm_066.pt",
+          "size": 523331,
+          "sha256": "d31a30364ce81a5d5ede86d2454ad20567f0347bbf15ff693183758088f0ff87"
+        },
+        {
+          "path": "voices/zm_068.pt",
+          "size": 523331,
+          "sha256": "6871e60ac844592b66cae5cf2884386eb9fd781cb9f286573b85285cb614d2ec"
+        },
+        {
+          "path": "voices/zm_069.pt",
+          "size": 523331,
+          "sha256": "2963421499a9bdfa1cd92e008ef69fc3abfb89b7a6df5bed317439885018f1bb"
+        },
+        {
+          "path": "voices/zm_080.pt",
+          "size": 523331,
+          "sha256": "86d9123ba4334604c2634a1100fa81d6f7de8e7b744825cdb63234a0aedab509"
+        },
+        {
+          "path": "voices/zm_081.pt",
+          "size": 523331,
+          "sha256": "f61112efaf0af8f3a8964c103907fea4578c9de11532352b5b5a0d95656714c5"
+        },
+        {
+          "path": "voices/zm_082.pt",
+          "size": 523331,
+          "sha256": "290e476e4f302f5a4949adbdc0d222137d0ae761cdf0f43762c03971e4a28bbd"
+        },
+        {
+          "path": "voices/zm_089.pt",
+          "size": 523331,
+          "sha256": "d0331d46b0d6a3696c64578a642f8ed972667a642df10417a39735782ede9a02"
+        },
+        {
+          "path": "voices/zm_091.pt",
+          "size": 523331,
+          "sha256": "aed734a70cd220d44443fe3aac65453ed659083e812f8d4399b745f40c8bfc84"
+        },
+        {
+          "path": "voices/zm_095.pt",
+          "size": 523331,
+          "sha256": "8d09acf405a9ab5bf5257615062573c647f6ef2f489e8309eb6ec83942582dcf"
+        },
+        {
+          "path": "voices/zm_096.pt",
+          "size": 523331,
+          "sha256": "c46f5a04c5c6f28d18d83daa2963e5e3a92acf9cf439d0fb9557da2fbf6d3665"
+        },
+        {
+          "path": "voices/zm_097.pt",
+          "size": 523331,
+          "sha256": "6aea50d6b97366e8515ae5eb5ac288e1ccf8d51a090b2bd6396f8292289cbd89"
+        },
+        {
+          "path": "voices/zm_098.pt",
+          "size": 523331,
+          "sha256": "2640971337534dac0c8870d35d00d62deb7ff84688b1a8e6fc6eadc3d4ea8a55"
+        },
+        {
+          "path": "voices/zm_100.pt",
+          "size": 523336,
+          "sha256": "6691550544b08fbbeaca51d35dd94659e776375b1a0fe61c31691d175d8856e7"
+        }
+      ]
+    },
+    {
+      "name": "kokoro-zh-v1.1",
+      "title": "Kokoro zh-v1.1 PyTorch weights (optional variant)",
+      "license": "Apache-2.0",
+      "license_note": "Upstream Kokoro-82M-v1.1-zh PyTorch weights (Apache-2.0). Optional variant, not enabled by default.",
+      "used_by": [
+        "kokoro"
+      ],
+      "runtime_required": false,
+      "dest": "models/kokoro-zh-v1.1",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-kokoro",
+          "revision": "master",
+          "prefix": "kokoro-zh-v1.1"
+        }
+      },
+      "files": [
+        {
+          "path": "config.json",
+          "size": 3228,
+          "sha256": "bc333efa5ce4ceff433c8c8e5d027a1eca0166001e4e4a62bea2d26ff7a46890"
+        },
+        {
+          "path": "kokoro-v1_1-zh.pth",
+          "size": 327247856,
+          "sha256": "b1d8410fa44dfb5c15471fd6c4225ea6b4e9ac7fa03c98e8bea47a9928476e2b"
+        },
+        {
+          "path": "voices/af_maple.pt",
+          "size": 523425,
+          "sha256": "f1211a6b94795d843cb7957568ccf2208e6ce76d2fbb36c7279b24e1be9b862f"
+        },
+        {
+          "path": "voices/af_sol.pt",
+          "size": 523351,
+          "sha256": "7d24aad751d7f62618506264c1cf3436276901447d85f1209231e9be29da4261"
+        },
+        {
+          "path": "voices/bf_vale.pt",
+          "size": 523420,
+          "sha256": "e66bc4578345d490985ce73c49464e6f6a9e7c58586b99a9ae14c988ae14e01f"
+        },
+        {
+          "path": "voices/zf_001.pt",
+          "size": 523331,
+          "sha256": "9bdc9a87e13e9bb1ea3e7803259c2ecbfebaeeb2ff80b5d0c76df1a464c1c962"
+        },
+        {
+          "path": "voices/zf_002.pt",
+          "size": 523331,
+          "sha256": "2c8cf221ff2e0915fc807cac5f233f42798ee8e2bd58bc5ad0259fd95e405a26"
+        },
+        {
+          "path": "voices/zf_003.pt",
+          "size": 523331,
+          "sha256": "ac28a59eefaa7e37b2aabffc792d40081392aa89d679b579859debf5209441a1"
+        },
+        {
+          "path": "voices/zf_004.pt",
+          "size": 523331,
+          "sha256": "6d50c3a87071a11d703d9d4ff7dd1f77fe6b8c5c3a9e60e81bc848816c0e959f"
+        },
+        {
+          "path": "voices/zf_005.pt",
+          "size": 523331,
+          "sha256": "64d656103a908954496676529f4e8dee783afd4c8dccd1a9042cd8dbe05e39f4"
+        },
+        {
+          "path": "voices/zf_006.pt",
+          "size": 523331,
+          "sha256": "ef341ad2c4ec5dab3bf32daa0a70b8779c5aba10a9e18f57e5b6b29c7ec93d37"
+        },
+        {
+          "path": "voices/zf_007.pt",
+          "size": 523331,
+          "sha256": "52a966710a29b50d9d11df15b5572c28062d2edf89585fe2c14abe281e2e49a8"
+        },
+        {
+          "path": "voices/zf_008.pt",
+          "size": 523331,
+          "sha256": "361c1da6b087284a66c803d413225a09d57334ab515a93d5e16a2d553d9941f6"
+        },
+        {
+          "path": "voices/zf_017.pt",
+          "size": 523331,
+          "sha256": "e507bb858a75f0518f08918827740530a656a008e3c057435a17b3a95f267624"
+        },
+        {
+          "path": "voices/zf_018.pt",
+          "size": 523331,
+          "sha256": "e91abc6581fb0fe75a50059ec43ea702c0beef7356727d2d62698e0c58dbd9de"
+        },
+        {
+          "path": "voices/zf_019.pt",
+          "size": 523331,
+          "sha256": "f766b0f90d6c05cd8a87d76a3c46e60c39bee7fa9513fa4d5258b9d1976e8f81"
+        },
+        {
+          "path": "voices/zf_021.pt",
+          "size": 523331,
+          "sha256": "165d873e726d09cefa4340024a539811a6bb7c971f83bf2aae0ef4f95e97c292"
+        },
+        {
+          "path": "voices/zf_022.pt",
+          "size": 523331,
+          "sha256": "9f2691ee6103fd68f2d109ad80236955354c64103216a2e2211e059a5010fd1d"
+        },
+        {
+          "path": "voices/zf_023.pt",
+          "size": 523331,
+          "sha256": "41bc8ec1656034c5e9b8eff5401621df79f62d02aae67ac0d9dc23f81c16616e"
+        },
+        {
+          "path": "voices/zf_024.pt",
+          "size": 523331,
+          "sha256": "56e3f7a15d8d4c49c601c8f1695822ee1024f3e9099b61003ab5d2c0dcb95afc"
+        },
+        {
+          "path": "voices/zf_026.pt",
+          "size": 523331,
+          "sha256": "84797c09de6d1e68704c0795af415a0f59efa42b22446df50838beed9f0308ea"
+        },
+        {
+          "path": "voices/zf_027.pt",
+          "size": 523331,
+          "sha256": "6ebfe562e6402a58b50b1fd0e026a216950c038871bb386facaec10fd156caa7"
+        },
+        {
+          "path": "voices/zf_028.pt",
+          "size": 523331,
+          "sha256": "fc72e247048665f8633089d6827cd1aa460ec3feb98bf4b47ac053da9036bbc8"
+        },
+        {
+          "path": "voices/zf_032.pt",
+          "size": 523331,
+          "sha256": "226ba4218b4337a1157eaaf31f2a78e6e89c5dac69bef5a4686045f80e607280"
+        },
+        {
+          "path": "voices/zf_036.pt",
+          "size": 523331,
+          "sha256": "da570e76064fa127272682899bda676dc39ac44d6a368302124256ddbd7ab011"
+        },
+        {
+          "path": "voices/zf_038.pt",
+          "size": 523331,
+          "sha256": "067843a37247588b5e55de0bbc2e1c9e2f4cb4b8fc89ee6aff800e5bf7d1f038"
+        },
+        {
+          "path": "voices/zf_039.pt",
+          "size": 523331,
+          "sha256": "b2d4b88445679882edaf7b74bcefe424e53dc2824c79a77a0d98904098886886"
+        },
+        {
+          "path": "voices/zf_040.pt",
+          "size": 523331,
+          "sha256": "b8985324579c2717f7bee61709fa52d0c9749cf51476980b0bd6081a4c3a455b"
+        },
+        {
+          "path": "voices/zf_042.pt",
+          "size": 523331,
+          "sha256": "68f16707c8c90ca79323ccfd6c1be1555a181c419ad0d3d465951585ac99ecdf"
+        },
+        {
+          "path": "voices/zf_043.pt",
+          "size": 523331,
+          "sha256": "f13f57f684b05e204817d6803b82654564fcb3a0da83a04b3dd0e913f99edfc5"
+        },
+        {
+          "path": "voices/zf_044.pt",
+          "size": 523331,
+          "sha256": "41523a18272dcc6b76dfcae481394a6639fa66bbca5b89e8ab66fc69956d4c46"
+        },
+        {
+          "path": "voices/zf_046.pt",
+          "size": 523331,
+          "sha256": "1f3389c0135d07bf8b04f7a0833956fa1aef35b457e62307b4885ceb4b9602cf"
+        },
+        {
+          "path": "voices/zf_047.pt",
+          "size": 523331,
+          "sha256": "123554ef3d840d2ff612473aeaef8183f9145b30786963b87f913fbbff943462"
+        },
+        {
+          "path": "voices/zf_048.pt",
+          "size": 523331,
+          "sha256": "ba33ae91d6cd00720185ff56afd117bb2685d95def74ea385fa91dea16170e46"
+        },
+        {
+          "path": "voices/zf_049.pt",
+          "size": 523331,
+          "sha256": "57e31c0b581cbaa9faf24713b46e196961fbe0751625af1da54ec8563d5aaf5b"
+        },
+        {
+          "path": "voices/zf_051.pt",
+          "size": 523331,
+          "sha256": "1d81d9b1ca12c7e42ca6574cdce12b783829c806cc0d4f71cbc628629c4b6f94"
+        },
+        {
+          "path": "voices/zf_059.pt",
+          "size": 523331,
+          "sha256": "6df5c9b26f9dffa9b500af5a26da9027f7ceccb40aaba2db69d4dd1fc98af55c"
+        },
+        {
+          "path": "voices/zf_060.pt",
+          "size": 523331,
+          "sha256": "1927c285a38bf816d0ad4e4afe4a1e43806aa85d285795bfd83ebd20e5e12d72"
+        },
+        {
+          "path": "voices/zf_067.pt",
+          "size": 523331,
+          "sha256": "09be635ac4e28824679bf42196860b8e086b60da1e5faa8095919f5a71de0af0"
+        },
+        {
+          "path": "voices/zf_070.pt",
+          "size": 523331,
+          "sha256": "e23b173ccff20bcfd73c24b726c35f83c23285dc6adde7cc00df82422c9794b8"
+        },
+        {
+          "path": "voices/zf_071.pt",
+          "size": 523331,
+          "sha256": "74b074bc00fc501cce07ce927774058f0d6bf1ffc92fe3466db8f282c7a92dec"
+        },
+        {
+          "path": "voices/zf_072.pt",
+          "size": 523331,
+          "sha256": "89bb17115014ca7684b7af79636923347276d95e5e9de4fdd7587f64d399f4af"
+        },
+        {
+          "path": "voices/zf_073.pt",
+          "size": 523331,
+          "sha256": "679d5d07730c73064325a052528d972c2aeb95b4de71c4be226095dc8323499a"
+        },
+        {
+          "path": "voices/zf_074.pt",
+          "size": 523331,
+          "sha256": "1482c9127b643419be55a2e1d4c9eac5c1c78a43dfb9ef410b5087e92dd7a81b"
+        },
+        {
+          "path": "voices/zf_075.pt",
+          "size": 523331,
+          "sha256": "3768c0341a5b6538178ebd1503f7dfb7f49c7fd632a87b3ee26641cbeb3a8e72"
+        },
+        {
+          "path": "voices/zf_076.pt",
+          "size": 523331,
+          "sha256": "f2d4ca998662851856819fffdfeb51ca0e4450979b4385564538ae16f60fc7d6"
+        },
+        {
+          "path": "voices/zf_077.pt",
+          "size": 523331,
+          "sha256": "11913b6362ebfcfc1ef4abc5225a4910dbe1514dbaf6c590c17565c673692936"
+        },
+        {
+          "path": "voices/zf_078.pt",
+          "size": 523331,
+          "sha256": "432c8fcfeef375ee6776bb258e239b2e6576dd26464f0b1bba96dc805d54b0ce"
+        },
+        {
+          "path": "voices/zf_079.pt",
+          "size": 523331,
+          "sha256": "7f06b7376412ecda12a11c570aad191ea808a1d560f8d0ed04972eed7df85d51"
+        },
+        {
+          "path": "voices/zf_083.pt",
+          "size": 523331,
+          "sha256": "a6704e1d8a635413db4b8930b850f00a32a9634ec04c365b818f08f4af9d81a2"
+        },
+        {
+          "path": "voices/zf_084.pt",
+          "size": 523331,
+          "sha256": "fc3d2313613fb6184f4d43682bf0f05d2ee03b4931e024d31385d6124b9a6981"
+        },
+        {
+          "path": "voices/zf_085.pt",
+          "size": 523331,
+          "sha256": "970391ef3cbb9b5ff7d425d82b92792b37445ed0e2fb8424ff6727850d555d47"
+        },
+        {
+          "path": "voices/zf_086.pt",
+          "size": 523331,
+          "sha256": "5031f48caf3439e1a09bfc8b780dcf0436f922d0b809c61030fe93743ff2f970"
+        },
+        {
+          "path": "voices/zf_087.pt",
+          "size": 523331,
+          "sha256": "4fc2f64237cd27090b32865d588e355e5200e9540d998c2e63e4c903f818af5b"
+        },
+        {
+          "path": "voices/zf_088.pt",
+          "size": 523331,
+          "sha256": "beb8f5ccf5d8b3ac81054607f70ff0e7427ba33f4e46a15a83fa212daa23f75b"
+        },
+        {
+          "path": "voices/zf_090.pt",
+          "size": 523331,
+          "sha256": "12ebd5657f3ee10c5178342150aada32e6e13314b10aabead1a754c2106357d6"
+        },
+        {
+          "path": "voices/zf_092.pt",
+          "size": 523331,
+          "sha256": "4ed499ee18151986731caa7aca8de9ebf8e6830b49f4d86234fc48367549c405"
+        },
+        {
+          "path": "voices/zf_093.pt",
+          "size": 523331,
+          "sha256": "b3ea3bac5d7d0aafa8bccfb65840bf12749985b40001e5939be6acb530e16e3d"
+        },
+        {
+          "path": "voices/zf_094.pt",
+          "size": 523331,
+          "sha256": "c8ca9d1762d7f2f8c94717e3e4db803eccf695f96621ef7063ac8e92b81e30c1"
+        },
+        {
+          "path": "voices/zf_099.pt",
+          "size": 523331,
+          "sha256": "a75a131bf9e523bf62d9cdb15d933ad6700223e767def29cec60a9a4a564a111"
+        },
+        {
+          "path": "voices/zm_009.pt",
+          "size": 523331,
+          "sha256": "eff75f26089f9f986b547985a420f901661057a951088ac7c7d8473a8d6327bd"
+        },
+        {
+          "path": "voices/zm_010.pt",
+          "size": 523331,
+          "sha256": "d2eeba86192eee269f600ca6821038034abd017532a1fe68ff7b0e86c2983b2a"
+        },
+        {
+          "path": "voices/zm_011.pt",
+          "size": 523331,
+          "sha256": "978f00b0485869b2461249235429352767c661b0eeef65c37ae393a5c1531f46"
+        },
+        {
+          "path": "voices/zm_012.pt",
+          "size": 523331,
+          "sha256": "3a94386850fc6e115e298c50583ea8b38eabe415a138fca756cf4f14ca63c1b4"
+        },
+        {
+          "path": "voices/zm_013.pt",
+          "size": 523331,
+          "sha256": "ef528a5444ab0001bb32c8149ddf44a53412af615f81e050f95d5b05fd10c34a"
+        },
+        {
+          "path": "voices/zm_014.pt",
+          "size": 523331,
+          "sha256": "9eacf15e6b9b073e44f7e62f7ed8582ad774da6cbaaa5dd707839e8af3ba6855"
+        },
+        {
+          "path": "voices/zm_015.pt",
+          "size": 523331,
+          "sha256": "ad69ea6143d656dec64997412c7cc60d3fd9e6f7bc27b5bdafebc6bcf3c70a68"
+        },
+        {
+          "path": "voices/zm_016.pt",
+          "size": 523331,
+          "sha256": "b476a1b4923a270d91fdd6444252ecd6d48f0d7b3357623bfb3ca8a74bd3c1d7"
+        },
+        {
+          "path": "voices/zm_020.pt",
+          "size": 523331,
+          "sha256": "18fcd9dae42bd075603858f41400ef83775e6d3aef22c7a28fd375e8ce2e65e6"
+        },
+        {
+          "path": "voices/zm_025.pt",
+          "size": 523331,
+          "sha256": "c0ab4469fc22196e72966f3ca19b98f115413ff3e8708f8db1c2b24dd0e36009"
+        },
+        {
+          "path": "voices/zm_029.pt",
+          "size": 523331,
+          "sha256": "7971f59786831f25bcc0359479b38e9e1ee942e95fef676105bb6f5fa95c8b87"
+        },
+        {
+          "path": "voices/zm_030.pt",
+          "size": 523331,
+          "sha256": "832ac1c238ee2aed8bd1b600d77fcf87f5fcd32877956e15b1ac90fa309fe816"
+        },
+        {
+          "path": "voices/zm_031.pt",
+          "size": 523331,
+          "sha256": "32f5b8849bfb4fb872747f3db975a87cc1e1100d77240e20aa2d2635030960d7"
+        },
+        {
+          "path": "voices/zm_033.pt",
+          "size": 523331,
+          "sha256": "d1c3a847b7eb620b7843755dc1b4c1aa71bff0dc5953b75166b8ff549f464813"
+        },
+        {
+          "path": "voices/zm_034.pt",
+          "size": 523331,
+          "sha256": "27322ba44d29c8ea3b45525c0f1ab566495b62541c53598cc36bbef30c4bd9f6"
+        },
+        {
+          "path": "voices/zm_035.pt",
+          "size": 523331,
+          "sha256": "42d34b43ed7895e61182ad7ee492cd5357595862927c45a385dd516874bfd325"
+        },
+        {
+          "path": "voices/zm_037.pt",
+          "size": 523331,
+          "sha256": "53ae2f9302fe363d0efc6b3a6ecad9818097864fdbf1905ee7bfb23ee26558d7"
+        },
+        {
+          "path": "voices/zm_041.pt",
+          "size": 523331,
+          "sha256": "304f7904d16c98ff281bd9b84e65afbf348fd7cc5c31b4d3dbeb5ca49a0e72ea"
+        },
+        {
+          "path": "voices/zm_045.pt",
+          "size": 523331,
+          "sha256": "adf8382d07e442084824ace7b270e30e3ef1fcaab211fdea39aa28ddcfcdf418"
+        },
+        {
+          "path": "voices/zm_050.pt",
+          "size": 523331,
+          "sha256": "249b62d7c821a6e85886ac44f5d025c7ee4f06c9078d1b4b1881d72bb05976db"
+        },
+        {
+          "path": "voices/zm_052.pt",
+          "size": 523331,
+          "sha256": "4b77761e0cd849d4564f2a89f0038b8f326188e6274112e5398394a08d55ea03"
+        },
+        {
+          "path": "voices/zm_053.pt",
+          "size": 523331,
+          "sha256": "97a8602a888460f5f36687f24f9ce756dd27ee0c397d369caf12642d72bff236"
+        },
+        {
+          "path": "voices/zm_054.pt",
+          "size": 523331,
+          "sha256": "77e63d75fecd5d62f6afe9b0d02d926aab885da580c9b2f746ad0a1ca6dfe4da"
+        },
+        {
+          "path": "voices/zm_055.pt",
+          "size": 523331,
+          "sha256": "005f02169758ee6e06c5bbb46aa55c2df7de82d6b19a5dc3202ef426bb9c70e2"
+        },
+        {
+          "path": "voices/zm_056.pt",
+          "size": 523331,
+          "sha256": "bb52dbee51d98e8d866e9fbeebaf9c4ddbf7d64d3817089007838cb39ac0d4b1"
+        },
+        {
+          "path": "voices/zm_057.pt",
+          "size": 523331,
+          "sha256": "69d22f1c1eacb46763a86cbdf034c2419272eb3910b91b125126a28181c37dbb"
+        },
+        {
+          "path": "voices/zm_058.pt",
+          "size": 523331,
+          "sha256": "32d9927c34862a3958db9821d8b98080ba414db2028c62c79a70cbb031dd8002"
+        },
+        {
+          "path": "voices/zm_061.pt",
+          "size": 523331,
+          "sha256": "700357029a04e1fd5c5c5ca19b17e1fcf69e4d9c0b89a63087c727b6acf3f2d8"
+        },
+        {
+          "path": "voices/zm_062.pt",
+          "size": 523331,
+          "sha256": "23b8aed3f2e7beb99021c805a8a7f1433e961c249064ce65d742ec521925a0a8"
+        },
+        {
+          "path": "voices/zm_063.pt",
+          "size": 523331,
+          "sha256": "1eaedbed50c05c1985245a24f17f37b2434fd0484c6153e2368b49537e621861"
+        },
+        {
+          "path": "voices/zm_064.pt",
+          "size": 523331,
+          "sha256": "9843edf998c4132dcb169e676f005e6fb7bd6acbc74edc1f45e6ba2983080146"
+        },
+        {
+          "path": "voices/zm_065.pt",
+          "size": 523331,
+          "sha256": "f5cb71bd118db8a5ea666fbdcd252295b99333cd9555fa474639c60f5d8ea81d"
+        },
+        {
+          "path": "voices/zm_066.pt",
+          "size": 523331,
+          "sha256": "d31a30364ce81a5d5ede86d2454ad20567f0347bbf15ff693183758088f0ff87"
+        },
+        {
+          "path": "voices/zm_068.pt",
+          "size": 523331,
+          "sha256": "6871e60ac844592b66cae5cf2884386eb9fd781cb9f286573b85285cb614d2ec"
+        },
+        {
+          "path": "voices/zm_069.pt",
+          "size": 523331,
+          "sha256": "2963421499a9bdfa1cd92e008ef69fc3abfb89b7a6df5bed317439885018f1bb"
+        },
+        {
+          "path": "voices/zm_080.pt",
+          "size": 523331,
+          "sha256": "86d9123ba4334604c2634a1100fa81d6f7de8e7b744825cdb63234a0aedab509"
+        },
+        {
+          "path": "voices/zm_081.pt",
+          "size": 523331,
+          "sha256": "f61112efaf0af8f3a8964c103907fea4578c9de11532352b5b5a0d95656714c5"
+        },
+        {
+          "path": "voices/zm_082.pt",
+          "size": 523331,
+          "sha256": "290e476e4f302f5a4949adbdc0d222137d0ae761cdf0f43762c03971e4a28bbd"
+        },
+        {
+          "path": "voices/zm_089.pt",
+          "size": 523331,
+          "sha256": "d0331d46b0d6a3696c64578a642f8ed972667a642df10417a39735782ede9a02"
+        },
+        {
+          "path": "voices/zm_091.pt",
+          "size": 523331,
+          "sha256": "aed734a70cd220d44443fe3aac65453ed659083e812f8d4399b745f40c8bfc84"
+        },
+        {
+          "path": "voices/zm_095.pt",
+          "size": 523331,
+          "sha256": "8d09acf405a9ab5bf5257615062573c647f6ef2f489e8309eb6ec83942582dcf"
+        },
+        {
+          "path": "voices/zm_096.pt",
+          "size": 523331,
+          "sha256": "c46f5a04c5c6f28d18d83daa2963e5e3a92acf9cf439d0fb9557da2fbf6d3665"
+        },
+        {
+          "path": "voices/zm_097.pt",
+          "size": 523331,
+          "sha256": "6aea50d6b97366e8515ae5eb5ac288e1ccf8d51a090b2bd6396f8292289cbd89"
+        },
+        {
+          "path": "voices/zm_098.pt",
+          "size": 523331,
+          "sha256": "2640971337534dac0c8870d35d00d62deb7ff84688b1a8e6fc6eadc3d4ea8a55"
+        },
+        {
+          "path": "voices/zm_100.pt",
+          "size": 523336,
+          "sha256": "6691550544b08fbbeaca51d35dd94659e776375b1a0fe61c31691d175d8856e7"
+        }
+      ]
+    },
+    {
+      "name": "voxcpm1.5",
+      "title": "VoxCPM 1.5 weights (optional variant)",
+      "license": "Apache-2.0",
+      "license_note": "Upstream: OpenBMB/VoxCPM1.5 (Apache-2.0). Optional variant, not enabled by default.",
+      "used_by": [
+        "voxcpm2"
+      ],
+      "runtime_required": false,
+      "dest": "models/voxcpm1.5",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-voxcpm2",
+          "revision": "master",
+          "prefix": "voxcpm1.5"
+        }
+      },
+      "files": [
+        {
+          "path": "audiovae.pth",
+          "size": 346023712,
+          "sha256": "8160987a7f10acd4c49b72a9a3e974c0b5c1c786538cd4bcaac5f2df388c0f14"
+        },
+        {
+          "path": "config.json",
+          "size": 2831,
+          "sha256": "2459071497a422bf25fb0f47ff8bd30181dbf62ef7903b293bcff59a615eda26"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 1603516600,
+          "sha256": "7e97ee2cd2ca891662f7da368921df08368a616410afe67461253e4dcd3823cc"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 1632,
+          "sha256": "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 3676778,
+          "sha256": "63443666e076f48a575030d4861e5bdbf64b71632b48e75d4e867c46dd980aa5"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 4952,
+          "sha256": "466575c55f0cf49530666c2e46ed14f26237dbd227ba7f4bb3bbec93df90edfc"
+        }
+      ]
+    },
+    {
+      "name": "chatterbox-turbo",
+      "title": "Chatterbox Turbo weights (optional variant)",
+      "license": "MIT",
+      "license_note": "Upstream Chatterbox Turbo variant (MIT). Optional variant, not enabled by default.",
+      "used_by": [
+        "chatterbox"
+      ],
+      "runtime_required": false,
+      "dest": "models/chatterbox-turbo",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-chatterbox",
+          "revision": "master",
+          "prefix": "chatterbox-turbo"
+        }
+      },
+      "files": [
+        {
+          "path": "added_tokens.json",
+          "size": 418,
+          "sha256": "72e4ab6acb0d9309ac3df4b526ae5fd80a2da5bc5ab7bb02d85096a374f69193"
+        },
+        {
+          "path": "conds.pt",
+          "size": 169454,
+          "sha256": "b1852099306fd6a7814eb9d0bd10186caba7249596cc23868f78a0eefbfa5033"
+        },
+        {
+          "path": "merges.txt",
+          "size": 456318,
+          "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
+        {
+          "path": "s3gen.safetensors",
+          "size": 1056484620,
+          "sha256": "2b78103c654207393955e4900aac14a12de8ef25f4b09424f1ef91941f161d4e"
+        },
+        {
+          "path": "s3gen_meanflow.safetensors",
+          "size": 1064875036,
+          "sha256": "d65cb687a2ed581ee6cc297e919ffefa63386944f42364ae13b78a594945514f"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 470,
+          "sha256": "92ba8063bf40aa163eadebbfe0de07c2aebe44cf0d4a9e8726580b0781fd2640"
+        },
+        {
+          "path": "t3_turbo_v1.safetensors",
+          "size": 1915480052,
+          "sha256": "fcf1f8c1d651bb7e3acd69ee5be269b4ac10c02980b7708213d598bc9f7cdf87"
+        },
+        {
+          "path": "t3_turbo_v1.yaml",
+          "size": 8457,
+          "sha256": "57623237f5072148a138a47fd93da1241bc5069fd0df7f1850c00053391c50de"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 3878,
+          "sha256": "bca16a2ac1ddbd78b8d6228f0031884cc74b6ea54b967d6f6d2ebae9ccde23e6"
+        },
+        {
+          "path": "ve.safetensors",
+          "size": 5695784,
+          "sha256": "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c"
+        },
+        {
+          "path": "vocab.json",
+          "size": 999186,
+          "sha256": "f6bd25a65e4e63ca31360e9fb11c7e4f9a391a78385d640acd814092dd6eee4f"
+        }
+      ]
+    },
+    {
+      "name": "chatterbox-zh-cmn",
+      "title": "Chatterbox Mandarin weights (optional variant)",
+      "license": "MIT",
+      "license_note": "Upstream Chatterbox Mandarin variant (MIT). Optional variant, not enabled by default.",
+      "used_by": [
+        "chatterbox"
+      ],
+      "runtime_required": false,
+      "dest": "models/chatterbox-zh-cmn",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-chatterbox",
+          "revision": "master",
+          "prefix": "chatterbox-zh-cmn"
+        }
+      },
+      "files": [
+        {
+          "path": "conds.pt",
+          "size": 73006,
+          "sha256": "b305f24ad6d6385b042e6b054fb3808f838539d7969433931ee7d8ef484266f2"
+        },
+        {
+          "path": "grapheme_mtl_merged_expanded_v1.json",
+          "size": 69989,
+          "sha256": "69632f47220a788a52ce2661d096453c5655e9bf25289d89a8d832c46ee07dbf"
+        },
+        {
+          "path": "s3gen_v3.pt",
+          "size": 1056903694,
+          "sha256": "f7abce4b196dae2d08d9296cbebc6521b046079577643b42a19a03499d08721e"
+        },
+        {
+          "path": "s3gen_v3.safetensors",
+          "size": 1056381804,
+          "sha256": "4a46190f3dccc2230fbb3488a930bccc925862ee68f2662433dfcfe93ce6c2cb"
+        },
+        {
+          "path": "t3_zh_cmn.safetensors",
+          "size": 2143989880,
+          "sha256": "659d2ab081d6ab709fa1f712fb2b084e29471d53c106765566f53db960048cc9"
+        },
+        {
+          "path": "ve.pt",
+          "size": 5698626,
+          "sha256": "4b16d836bc598509860f6fa068165a8bb5e9ac84f05582dfcf278a5a372879f1"
+        }
+      ]
+    },
+    {
+      "name": "cosyvoice3",
+      "title": "Fun-CosyVoice3-0.5B (standalone extended model)",
+      "license": "Apache-2.0",
+      "license_note": "Upstream: FunAudioLLM/Fun-CosyVoice3-0.5B-2512 (Apache-2.0). Standalone model assets; runtime adapter not yet implemented.",
+      "used_by": [
+        "extended:cosyvoice3"
+      ],
+      "runtime_required": false,
+      "dest": "models/extended/cosyvoice3",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-cosyvoice3",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "files": [
+        {
+          "path": "CosyVoice-BlankEN/config.json",
+          "size": 659,
+          "sha256": "168aa1bd401abc3bc262ba15ba4e499627a8b4e006e9d050b47c22de20660185"
+        },
+        {
+          "path": "CosyVoice-BlankEN/generation_config.json",
+          "size": 242,
+          "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+        },
+        {
+          "path": "CosyVoice-BlankEN/merges.txt",
+          "size": 1402109,
+          "sha256": "ac8ff86a72bee70828fbc1119bc4398c6f3a9a6e490d7b0dbe917be025478bd0"
+        },
+        {
+          "path": "CosyVoice-BlankEN/model.safetensors",
+          "size": 988097824,
+          "sha256": "130282af0dfa9fe5840737cc49a0d339d06075f83c5a315c3372c9a0740d0b96"
+        },
+        {
+          "path": "CosyVoice-BlankEN/tokenizer_config.json",
+          "size": 1287,
+          "sha256": "482bd979881423375ca5414e4e0d94cd7c5349dbb17fffd46b4d36d71e62a1bc"
+        },
+        {
+          "path": "CosyVoice-BlankEN/vocab.json",
+          "size": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        {
+          "path": "campplus.onnx",
+          "size": 28303423,
+          "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73"
+        },
+        {
+          "path": "config.json",
+          "size": 2,
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "path": "cosyvoice3.yaml",
+          "size": 6934,
+          "sha256": "f5a6b2c6f05139d0f18861a1fe506f751e787026b77c05f7e8fef9f8a4405965"
+        },
+        {
+          "path": "flow.decoder.estimator.fp32.onnx",
+          "size": 1326216933,
+          "sha256": "9b51b9533a55937762b262bf2cf9c6220ce40760f76d6532cb16a6a6d84059a8"
+        },
+        {
+          "path": "flow.pt",
+          "size": 1329116148,
+          "sha256": "a6fab32a7825e5b0bc855ddd948f8db9370b0a786fbc249caa4595e95b608e4b"
+        },
+        {
+          "path": "hift.pt",
+          "size": 83202622,
+          "sha256": "b279d7641eb97ae55b3b540cfba4f953c26492a2df758328a89a4d007ab87a65"
+        },
+        {
+          "path": "llm.pt",
+          "size": 2024669519,
+          "sha256": "69f43bd545131c30e98947fb360ea8b4dc9916d8e83dded7757c7ea4f5a24970"
+        },
+        {
+          "path": "llm.rl.pt",
+          "size": 2024682701,
+          "sha256": "74d34b01a80c7154670ae75ac372d1b1712c78bceae9f467eb9f1f6f61ec764f"
+        },
+        {
+          "path": "speech_tokenizer_v3.batch.onnx",
+          "size": 969451579,
+          "sha256": "b156b8a7bbff436585e153f4637b9a368009005ac66efa108a6c8bfb34e5ee43"
+        },
+        {
+          "path": "speech_tokenizer_v3.onnx",
+          "size": 969451503,
+          "sha256": "23236a74175dbdda47afc66dbadd5bcb41303c467a57c261cb8539ad9db9208d"
+        }
+      ]
+    },
+    {
+      "name": "openaudio-s1-mini",
+      "title": "OpenAudio S1 Mini (standalone extended model)",
+      "license": "CC-BY-NC-SA-4.0",
+      "license_note": "Upstream: OpenAudio S1 Mini. CC-BY-NC-SA-4.0, non-commercial only. Standalone model assets; runtime adapter not yet implemented.",
+      "used_by": [
+        "extended:openaudio-s1-mini"
+      ],
+      "runtime_required": false,
+      "dest": "models/extended/openaudio-s1-mini",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-openaudio-s1-mini",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "files": [
+        {
+          "path": "codec.pth",
+          "size": 1871099728,
+          "sha256": "74fc41c5a7151c6f350af8bd7e5d6e3accfcc7f3dfbfac23afd35af07052bb2f"
+        },
+        {
+          "path": "config.json",
+          "size": 844,
+          "sha256": "0e46c32fd452751d48a553283e16a30819ea7321b32b9bf9e4a8b9c9cc02fa50"
+        },
+        {
+          "path": "model.pth",
+          "size": 1735122974,
+          "sha256": "9e59be7dc6714040dce3cde1f41e730c2f0daa5339785b1cd3b60041208c35e6"
+        },
+        {
+          "path": "special_tokens.json",
+          "size": 126275,
+          "sha256": "efc4b254afdf5c3898dc26bd2b7791a9cae993747d92a3176cf9ce4ccfe40526"
+        },
+        {
+          "path": "tokenizer.tiktoken",
+          "size": 2561218,
+          "sha256": "b2b1b8dfb5cc5f024bafc373121c6aba3f66f9a5a0269e243470a1de16a33186"
+        }
+      ]
+    },
+    {
+      "name": "fish-speech-1.5",
+      "title": "Fish Speech 1.5 (standalone extended model)",
+      "license": "CC-BY-NC-SA-4.0",
+      "license_note": "Upstream: Fish Speech 1.5. CC-BY-NC-SA-4.0, non-commercial only. Standalone model assets; runtime adapter not yet implemented.",
+      "used_by": [
+        "extended:fish-speech-1.5"
+      ],
+      "runtime_required": false,
+      "dest": "models/extended/fish-speech-1.5",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-fish-speech-1.5",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "files": [
+        {
+          "path": "config.json",
+          "size": 697,
+          "sha256": "a664db2371b8d3eb1e8caba60b3c4e13c6b82f1192df3f7fa8089141124e521b"
+        },
+        {
+          "path": "firefly-gan-vq-fsq-8x1024-21hz-generator.pth",
+          "size": 188518579,
+          "sha256": "01b81dbf753224a156c3fe139b88bf0b9a0f54b11bee864f95e66511c3ccd754"
+        },
+        {
+          "path": "model.pth",
+          "size": 1275908030,
+          "sha256": "918dc960372cc1b77bbafb14c48ef7a1634ecf75d4eb85b78607223b780d6001"
+        },
+        {
+          "path": "special_tokens.json",
+          "size": 30964,
+          "sha256": "4f6b025025ef68186422ce5646a4a7c1bf34f22a61c5bf78c5d501e425932dc4"
+        },
+        {
+          "path": "tokenizer.tiktoken",
+          "size": 1698810,
+          "sha256": "065011318f0534795a6479fb9640d05ae308eae6a4b590c7c48f71e472bc8dbc"
+        }
+      ]
+    },
+    {
+      "name": "f5-tts",
+      "title": "F5-TTS Emilia-ZH-EN (standalone extended model)",
+      "license": "CC-BY-NC-4.0",
+      "license_note": "Upstream: F5-TTS Emilia-ZH-EN. CC-BY-NC-4.0, non-commercial only. Standalone model assets; runtime adapter not yet implemented.",
+      "used_by": [
+        "extended:f5-tts"
+      ],
+      "runtime_required": false,
+      "dest": "models/extended/f5-tts",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-f5-tts",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "files": [
+        {
+          "path": "model_1250000.safetensors",
+          "size": 1348435761,
+          "sha256": "670900fd14e6c458b95da6e9ed317cdb20dbaf7a1c02ac06a05475a9d32b6a38"
+        },
+        {
+          "path": "vocab.txt",
+          "size": 11255,
+          "sha256": "4e173934be56219eb38759fa8d4c48132d5a34454f0c44abce409bcf6a07ec46"
+        }
+      ]
+    },
+    {
+      "name": "openvoice-v2",
+      "title": "OpenVoice V2 (standalone extended model)",
+      "license": "MIT",
+      "license_note": "Upstream: OpenVoice V2 (MIT). Standalone model assets; runtime adapter not yet implemented.",
+      "used_by": [
+        "extended:openvoice-v2"
+      ],
+      "runtime_required": false,
+      "dest": "models/extended/openvoice-v2",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-openvoice-v2",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "files": [
+        {
+          "path": "base_speakers/ses/en-au.pth",
+          "size": 1701,
+          "sha256": "5e9782233deef51fc5289d05ad4dd4ce12b196e282eccf6b6db6256bbd02daaa"
+        },
+        {
+          "path": "base_speakers/ses/en-br.pth",
+          "size": 1701,
+          "sha256": "2bf5a88025cfd10473b25d65d5c0e608338ce4533059c5f9a3383e69c812d389"
+        },
+        {
+          "path": "base_speakers/ses/en-default.pth",
+          "size": 1783,
+          "sha256": "e4139de3bc2ea162f45a5a5f9559b710686c9689749b5ab8945ee5e2a082d154"
+        },
+        {
+          "path": "base_speakers/ses/en-india.pth",
+          "size": 1701,
+          "sha256": "ad03d946757e95fe9e13239aa4b11071d98f22316f604f34b1a0b4bdf41cda48"
+        },
+        {
+          "path": "base_speakers/ses/en-newest.pth",
+          "size": 1692,
+          "sha256": "6a3798229b1114f0e9cc137b33211809def7dda5a8a9398d5a112c0b42699177"
+        },
+        {
+          "path": "base_speakers/ses/en-us.pth",
+          "size": 1701,
+          "sha256": "0d092d4af0815a4bfbc6105b65621ab68dc4c61b2f55044d8a66968a34947c32"
+        },
+        {
+          "path": "base_speakers/ses/es.pth",
+          "size": 1692,
+          "sha256": "b8cece8853fb75b9f5217a1f5cda9807bac92a3e4c4547fc651e404d05deff63"
+        },
+        {
+          "path": "base_speakers/ses/fr.pth",
+          "size": 1692,
+          "sha256": "8a01f6d30a73efa368c288a542a522a2bcdd4e2ec5589d8646b307cf8e2ad9ae"
+        },
+        {
+          "path": "base_speakers/ses/jp.pth",
+          "size": 1692,
+          "sha256": "7b645ff428de4a57a22122318968f1e6127ac81fda2e2aa66062deccd3864416"
+        },
+        {
+          "path": "base_speakers/ses/kr.pth",
+          "size": 1692,
+          "sha256": "f501479d6072741a396725bec79144653e9f4a5381b85901e29683aa169795df"
+        },
+        {
+          "path": "base_speakers/ses/zh.pth",
+          "size": 1692,
+          "sha256": "2b353de562700c13faacf096ecfc0adcafd26e6704a9feef572be1279714e031"
+        },
+        {
+          "path": "converter/checkpoint.pth",
+          "size": 131320490,
+          "sha256": "9652c27e92b6b2a91632590ac9962ef7ae2b712e5c5b7f4c34ec55ee2b37ab9e"
+        },
+        {
+          "path": "converter/config.json",
+          "size": 838,
+          "sha256": "9dfff60350b8c63f2c664efd92a61b2516efb22671466960f0e5dfebd881fa47"
+        }
+      ]
+    },
+    {
+      "name": "chattts",
+      "title": "ChatTTS (standalone extended model)",
+      "license": "CC-BY-NC-4.0",
+      "license_note": "Upstream ChatTTS model weights: CC-BY-NC-4.0; upstream code: AGPL-3.0. Non-commercial model use only. Standalone model assets; runtime adapter not yet implemented.",
+      "used_by": [
+        "extended:chattts"
+      ],
+      "runtime_required": false,
+      "dest": "models/extended/chattts",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-chattts",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "files": [
+        {
+          "path": "asset/DVAE.pt",
+          "size": 27749823,
+          "sha256": "613cb128adf89188c93ea5880ea0b798e66b1fe6186d0c535d99bcd87bfd6976"
+        },
+        {
+          "path": "asset/DVAE.safetensors",
+          "size": 60359112,
+          "sha256": "1d0b044a8368c0513100a2eca98456b289e6be6a18b7a63be1bcaa315ea874d9"
+        },
+        {
+          "path": "asset/DVAE_full.pt",
+          "size": 60402442,
+          "sha256": "553eb75763511e23f3e5f86303e2163c5ca775489d637fb635d979c8ae58bbe5"
+        },
+        {
+          "path": "asset/Decoder.pt",
+          "size": 103718156,
+          "sha256": "9964e36e840f0e3a748c5f716fe6de6490d2135a5f5155f4a642d51860e2ec38"
+        },
+        {
+          "path": "asset/Decoder.safetensors",
+          "size": 103694920,
+          "sha256": "77aa55e0a977949c4733df3c6f876fa85860d3298cba63295a7bc6901729d4e0"
+        },
+        {
+          "path": "asset/Embed.safetensors",
+          "size": 145598536,
+          "sha256": "2ff0be7134934155741b643b74e32fb6bf3eec41257984459b2ed60cdb4c48b0"
+        },
+        {
+          "path": "asset/GPT.pt",
+          "size": 900746442,
+          "sha256": "d7d4ee6461ea097a2be23eb40d73fb94ad3b3d39cb64fbb50cb3357fd466cadb"
+        },
+        {
+          "path": "asset/Vocos.pt",
+          "size": 54363119,
+          "sha256": "09a670eda1c08b740013679c7a90ebb7f1a97646ea7673069a6838e6b51d6c58"
+        },
+        {
+          "path": "asset/Vocos.safetensors",
+          "size": 54348240,
+          "sha256": "07e5561491cce41f7f90cfdb94b2ff263ff5742c3d89339db99b17ad82cc3f44"
+        },
+        {
+          "path": "asset/gpt/config.json",
+          "size": 762,
+          "sha256": "0aaa1ecd96c49ad4f473459eb1982fa7ad79fa5de08cde2781bf6ad1f9a0c236"
+        },
+        {
+          "path": "asset/gpt/model.safetensors",
+          "size": 853423872,
+          "sha256": "cd0806fd971f52f6a22c923ec64982b305e817bcc41ca83417fcf9141b984a0f"
+        },
+        {
+          "path": "asset/spk_stat.pt",
+          "size": 4257,
+          "sha256": "3228d8a4cbbf349d107a1b76d2f47820865bd3c9928c4bdfe1cefd5c7071105f"
+        },
+        {
+          "path": "asset/tokenizer.pt",
+          "size": 336680,
+          "sha256": "e911ae7c6a7c27953433f35c44227a67838fe229a1f428503bdb6cd3d1bcc69c"
+        },
+        {
+          "path": "asset/tokenizer/special_tokens_map.json",
+          "size": 7847,
+          "sha256": "bd0ac9d9bb1657996b5c5fbcaa7d80f8de530d01a283da97f89deae5b1b8d011"
+        },
+        {
+          "path": "asset/tokenizer/tokenizer.json",
+          "size": 448604,
+          "sha256": "843838a64e121e23e774cc75874c6fe862198d9f7dd43747914633a8fd89c20e"
+        },
+        {
+          "path": "asset/tokenizer/tokenizer_config.json",
+          "size": 11028,
+          "sha256": "43e9d658b554fa5ee8d8e1d763349323bfef1ed7a89c0794220ab8861387d421"
+        },
+        {
+          "path": "config/decoder.yaml",
+          "size": 117,
+          "sha256": "0890ab719716b0ad8abcb9eba0a9bf52c59c2e45ddedbbbb5ed514ff87bff369"
+        },
+        {
+          "path": "config/dvae.yaml",
+          "size": 143,
+          "sha256": "1b3a5aa0c6a314f766d4432ab36f84e882e29561648d837f71c04c7bea494fc6"
+        },
+        {
+          "path": "config/gpt.yaml",
+          "size": 346,
+          "sha256": "0c3c7277b674094bdd00b63b18b18aa3156502101dbd03c7f802e0fcf26cff51"
+        },
+        {
+          "path": "config/path.yaml",
+          "size": 309,
+          "sha256": "79829705c2d2a29b3f55e3b3f228bb81875e4e265211595fb50a73eb6434684b"
+        },
+        {
+          "path": "config/vocos.yaml",
+          "size": 460,
+          "sha256": "1ca837ce790dd8b55bdd5a16c6af8f813926b9c9b48f2a4da305e7e9ff0c9b0c"
+        }
+      ]
+    },
+    {
+      "name": "s2-pro",
+      "title": "Fish Audio S2 Pro (standalone extended model)",
+      "license": "other",
+      "license_note": "Upstream: Fish Audio S2 Pro. Fish Audio Research License: free for research/non-commercial use; commercial use requires authorization. Standalone model assets; runtime adapter not yet implemented.",
+      "used_by": [
+        "extended:s2-pro"
+      ],
+      "runtime_required": false,
+      "dest": "models/extended/s2-pro",
+      "sources": {
+        "modelscope": {
+          "repo": "PassByYou888/tts-lf-s2-pro",
+          "revision": "master",
+          "prefix": ""
+        }
+      },
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "size": 4116,
+          "sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5"
+        },
+        {
+          "path": "codec.pth",
+          "size": 1871099728,
+          "sha256": "74fc41c5a7151c6f350af8bd7e5d6e3accfcc7f3dfbfac23afd35af07052bb2f"
+        },
+        {
+          "path": "config.json",
+          "size": 1863,
+          "sha256": "261b519a2a9576710fc8533a77297fae007f0e7b3aa28a217f8352b7f32fe993"
+        },
+        {
+          "path": "model-00001-of-00002.safetensors",
+          "size": 4986872984,
+          "sha256": "c4218e8ac93be83b35eee30b4f94cb2e9b5ecff40f3e21611438d2f4f8804aad"
+        },
+        {
+          "path": "model-00002-of-00002.safetensors",
+          "size": 4136876104,
+          "sha256": "76738d23465deaac431433232c0762908cc99a6eddc3d49f67307d92680827be"
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 32686,
+          "sha256": "c8cb9974d3d17663a95dba1d6c3ea531fc42d377c0dff946f3a01a0ec48d45a3"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 101864,
+          "sha256": "c2ff18fde6e43b7408435bc8ed079af74531befba549358a97cbc59ce606bc6b"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 12217872,
+          "sha256": "f24e08099d45a8adf3f52f5f0b03276e433bb9d689bb15fcbcc48ce58744588b"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 860832,
+          "sha256": "b8d149343ae425b0da67e6708686aceb51be7815d9792f265fc12ff04d5e9856"
         }
       ]
     }

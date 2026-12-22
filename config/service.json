@@ -154,21 +154,37 @@
     "indextts2": {
       "title": "IndexTTS-2 (bilibili index-tts, emotion/duration-controllable cloning)",
       "upstream": "https://github.com/index-tts/index-tts",
-      "license": "Apache-2.0",
+      "license": "Bilibili IndexTTS Model License (weights); Apache-2.0 (code)",
       "adapter": "indextts",
-      "enabled": false,
+      "enabled": true,
       "python": "${TTS_LAB_ROOT}/envs/indextts/Scripts/python.exe",
       "repo_dir": "${TTS_LAB_ROOT}/repos/index-tts",
       "model_dir": "${TTS_LAB_ROOT}/models/indextts2",
       "required_files": [
         "gpt.pth",
-        "s2mel.pth"
+        "s2mel.pth",
+        "bpe.model",
+        "hf_cache/semantic_codec_model.safetensors",
+        "hf_cache/campplus_cn_common.bin",
+        "hf_cache/bigvgan/config.json",
+        "hf_cache/bigvgan/bigvgan_generator.pt"
       ],
       "languages": [
         "zh",
         "en"
       ],
-      "notes": "Models (main weights, hf_cache auxiliary files, and w2v-bert 2.0) published and included in the manifest; engine worker/environment integration pending"
+      "notes": "Tested locally on GPU (CUDA GPU, torch 2.6.0+cu124): selftest and LingoFuse smoke pass; weights under Bilibili IndexTTS Model License",
+      "device": "cuda",
+      "use_fp16": false,
+      "default_prompt": "${TTS_LAB_ROOT}/repos/CosyVoice/asset/cross_lingual_prompt.wav",
+      "default_voice": "default",
+      "voices": [
+        {
+          "id": "default",
+          "name": "Default reference voice"
+        }
+      ],
+      "call_timeout_s": 900
     },
     "spark-tts": {
       "title": "Spark-TTS-0.5B (SparkAudio, Qwen2.5 backbone)",
