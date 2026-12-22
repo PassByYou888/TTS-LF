@@ -7,6 +7,8 @@
 
 The repository is **English-first**: documentation, demo interfaces, filenames, and developer-facing messages are in English. Synthesis itself is language-aware and supports Chinese, English, and the additional languages exposed by each engine.
 
+---
+
 ## 1. Status and scope
 
 **Current status (2026-12-22):** 8 engines are registered; **7 are enabled and verified** end-to-end through the Python service, LingoFuse, the Python client, and the Pascal client:
@@ -27,6 +29,8 @@ The repository is **English-first**: documentation, demo interfaces, filenames, 
 - LingoFuse native runtime DLLs (`LingoFuse64.dll`, `z_ipc_64.dll`, `mimalloc64.dll`, `mimalloc-redirect.dll`). Python bindings are vendored under `vendor/lingofuse`; native DLLs must be copied to `deploy/` from a LingoFuse distribution or local build.
 - Engine virtual environments and generated WAV files.
 
+---
+
 ## 2. Repository layout
 
 - `tts_lf_service.py` — service entry point (Python standard library runtime; Python 3.10+).
@@ -44,6 +48,8 @@ The repository is **English-first**: documentation, demo interfaces, filenames, 
 - `scripts/` — runtime copy, engine source setup, model download, and service helpers.
 - `source-data/` — verification evidence (demo results/logs, client smoke logs, Delphi compile logs, service selftest outputs).
 - `docs/` — `BUILD_AND_RUN.md`, `MODEL_DEPLOYMENT.md`, `API.md`, and `TTS_OPEN_SOURCE_SURVEY.md`.
+
+---
 
 ## 3. Quick start
 
@@ -97,6 +103,8 @@ python -X utf8 tests\lf_client_smoke.py ipc:tts kokoro
 
 The Python client smoke test sends `tts.info`, `tts.list_engines`, `tts.list_voices`, and `tts.synthesize`, verifies the response, then sends `tts.bye`. For Chinese synthesis, pass Chinese text or run the selftest with any engine whose `languages` list includes `zh`; the protocol is UTF-8 throughout.
 
+---
+
 ## 4. Service API and Pascal client
 
 The service exposes UTF-8 JSON over LingoFuse. The main API calls are:
@@ -145,6 +153,8 @@ end;
 
 Full request/response fields, error codes, worker protocol, and configuration keys are in [`docs/API.md`](docs/API.md).
 
+---
+
 ## 5. Two GUI demos
 
 Both demos are LCL applications with large, readable UI text, real synthesis through `TTTSClient`, real WAV playback, and live result panels. They are designed for application-layer users who want to see and hear the result immediately.
@@ -167,6 +177,8 @@ Screenshot: `demos/screenshots/1502_tts_lf_dubbing.jpg`.
 
 Build and run commands are in [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) §7.3.
 
+---
+
 ## 6. Verification summary
 
 - **Python service:** 7 enabled engines pass `tts_lf_service.py --selftest --engine <id>` with `ok: true`.
@@ -178,6 +190,8 @@ Build and run commands are in [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) �
 - **Pascal GUI demos:** both demos exit 0 against the real local service. `_1501_TTS_LF_Studio` synthesizes 3.496 s of 24 kHz audio (RTF 0.316, 62 waveform peaks). `_1502_TTS_LF_Dubbing` completes 3/3 lines (9.978 s total, average RTF 1.484). Fresh screenshots are 1280×840 and captured without a mouse cursor.
 - **Delphi compatibility:** `dcc32` and `dcc64` compile the Pascal client units including `TTS.Facade` with exit code 0. This is a compile-compatibility claim only; runtime validation uses FPC 3.2.2.
 
+---
+
 ## 7. Limitations and notes
 
 - `indextts2` remains disabled; its missing auxiliary files are not in the published model set.
@@ -186,9 +200,13 @@ Build and run commands are in [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) �
 - `spark-tts` weights are published under **CC-BY-NC-SA-4.0 (non-commercial only)**; `indextts2` weights follow Bilibili's separate model license. Check `THIRD_PARTY_NOTICES.md` before commercial use.
 - Demo screenshots are taken from the real running application. They contain no cursor or internal host information.
 
+---
+
 ## 8. License
 
 TTS-LF original code and documentation are licensed under Apache-2.0. Third-party engines, bindings, and model weights retain their own licenses; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+---
 
 ## 9. Documentation
 
@@ -198,6 +216,14 @@ TTS-LF original code and documentation are licensed under Apache-2.0. Third-part
 - [`docs/TTS_OPEN_SOURCE_SURVEY.md`](docs/TTS_OPEN_SOURCE_SURVEY.md) — upstream project survey and selection rationale.
 - [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md) — engine-by-engine verification matrix and platform notes.
 
+---
+
+## Dependencies
+
+- This repository is a standalone project and declares no mandatory dependency on other repositories in the family; toolchains, third-party components, models and other build/runtime requirements are described in the corresponding sections above.
+
+---
+
 ## 10. Technology systems
 
 Grouped by project source-files:
@@ -206,6 +232,8 @@ Grouped by project source-files:
 - Cross-language RPC and distributed systems (S07)
 - AI systems (S17)
 
+---
+
 ## 11. Code statistics
 
 - Code lines (non-empty, non-comment): 119,698
@@ -213,6 +241,8 @@ Grouped by project source-files:
 - Code files: 625
 - Language breakdown: Python 112,212 lines (93.7%); Pascal 5,163 lines (4.3%); Shell/Bat/PS 2,323 lines (1.9%)
 - Counting method: code lines are non-empty, non-comment lines; binaries, forms, and project description files are excluded.
+
+---
 
 ## 12. Hypothetical AI regeneration cost estimate
 
@@ -226,6 +256,8 @@ Grouped by project source-files:
 - Claude (Claude Sonnet 5.5/5.6): ~CNY 1,466 (USD 207)
 - GPT (GPT-6.2 Sol): ~CNY 1,466 (USD 207)
 
+---
+
 ## 13. Screenshots
 
 
@@ -238,3 +270,9 @@ Real screenshots from the running LCL demos (1280×840, no mouse cursor).
 `_1502_TTS_LF_Dubbing` — Dubbing Studio:
 
 ![TTS-LF Dubbing Studio](demos/screenshots/1502_tts_lf_dubbing.jpg)
+
+---
+
+## About the author
+
+**Lao Zhang (QQ: 600585)** — independent developer (PassByYou888), maintaining the Z-family open-source projects. Projects and feedback: <https://github.com/PassByYou888>.
