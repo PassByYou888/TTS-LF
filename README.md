@@ -11,7 +11,7 @@ The repository is **English-first**: documentation, demo interfaces, filenames, 
 
 ## 1. Status and scope
 
-**Current status (2026-12-22):** 8 engines are registered; **7 are enabled and verified** end-to-end through the Python service, LingoFuse, the Python client, and the Pascal client:
+**Current status (2026-12-23):** 8 engines are registered and **all 8 are enabled and verified** through the Python service and LingoFuse; Kokoro and MeloTTS are additionally verified through the Pascal CLI and both LCL GUI demos:
 
 - `kokoro` — Kokoro-82M v1.1 via sherpa-onnx ONNX (CPU)
 - `melotts` — MeloTTS Chinese/English via PyTorch (CPU)
@@ -20,8 +20,9 @@ The repository is **English-first**: documentation, demo interfaces, filenames, 
 - `spark-tts` — Spark-TTS-0.5B
 - `gpt-sovits` — GPT-SoVITS v2
 - `cosyvoice2` — CosyVoice2-0.5B zero-shot cloning
+- `indextts2` — IndexTTS-2 (Bilibili IndexTTS-2, zero-shot and emotion-controllable cloning)
 
-`indextts2` is registered but disabled by default: its main weights, the four `hf_cache/` auxiliary files, and w2v-BERT 2.0 are now published and included in the manifest, while the engine worker and environment integration are still pending.
+`indextts2` is enabled and verified locally on a CUDA GPU: the upstream source is vendored under `engines/index-tts/`, the service adapter is `src/ttslf/workers/indextts.py`, and the Python 3.11 environment is documented in `requirements/engine-indextts2-py311.txt`. The worker stages `models/w2v-bert-2.0` under `models/indextts2/hf_cache/w2v-bert-2.0` automatically at startup. All eight engine repositories, the standalone extended repositories, and their optional groups are listed in `config/models.json` and served from the project ModelScope profile.
 
 **What is not stored in this repository:**
 
@@ -74,7 +75,7 @@ python -X utf8 tts_lf_service.py --engines
 
 ### 3.3 Prepare models and engine environments
 
-The complete runtime model set is about 27.8 GiB (12 model groups, 475 files). Optional variant weights (26 groups, 220 files, about 128.1 GiB) are listed under `optional_models` in `config/models.json` and are downloaded only when selected by name or with `--include-optional`. Models are stored outside Git and are downloaded from the project's own ModelScope repositories by default. The ModelScope profile is <https://www.modelscope.cn/models/PassByYou888>.
+The complete runtime model set is about 27.8 GiB (12 model groups, 475 files). Optional variant weights (43 groups, 588 files, about 167.1 GiB) are listed under `optional_models` in `config/models.json` and are downloaded only when selected by name or with `--include-optional`. Models are stored outside Git and are downloaded from the project's own ModelScope repositories by default. The ModelScope profile is <https://www.modelscope.cn/models/PassByYou888>.
 
 First-time users can use the one-command Python downloader. It needs only the Python standard library, downloads all missing runtime models, resumes interrupted downloads, verifies SHA-256 hashes, and checks the complete tree:
 
@@ -186,7 +187,7 @@ Both demos are LCL applications with large, readable UI text, real synthesis thr
 
 ### 5.1 `_1501_TTS_LF_Studio` — TTS-LF Voice Studio
 
-**Purpose:** single-block synthesis with one-click engine switching across all seven engines, voice selection, speed control, real waveform preview, duration/sample-rate/RTF metrics, playback, and output-folder navigation.
+**Purpose:** single-block synthesis with one-click engine switching across seven featured engine cards, voice selection, speed control, real waveform preview, duration/sample-rate/RTF metrics, playback, and output-folder navigation.
 
 **Click path:** open the program → enter text in the script area → click an engine card such as **Kokoro** → click **Voice** to cycle through available voices → drag **Speed** → click **Synthesize** → click **Audition Voice** on the right → click **Open Folder**.
 
@@ -206,11 +207,11 @@ Build and run commands are in [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) �
 
 ## 6. Verification summary
 
-- **Python service:** 7 enabled engines pass `tts_lf_service.py --selftest --engine <id>` with `ok: true`.
-- **Python client smoke:** 7/7 engines pass `tests/lf_client_smoke.py`; evidence is in `source-data/lingofuse_smoke/`.
+- **Python service:** 8 enabled engines pass `tts_lf_service.py --selftest --engine <id>` with `ok: true`.
+- **Python client smoke:** 8/8 engines pass `tests/lf_client_smoke.py`; evidence is in `source-data/lingofuse_smoke/`.
 - **Kokoro:** ~4.8 s of 24 kHz audio from a typical short prompt; inference RTF about 0.30.
 - **MeloTTS:** ~5.6 s of 44.1 kHz audio; CPU RTF about 1.8.
-- **GPU engines:** Chatterbox, VoxCPM2, Spark-TTS, GPT-SoVITS, and CosyVoice2 pass self-test and client smoke on a CUDA-capable GPU; measured metrics are recorded in `docs/BUILD_AND_RUN.md` §10.
+- **GPU engines:** Chatterbox, VoxCPM2, Spark-TTS, GPT-SoVITS, CosyVoice2, and IndexTTS-2 pass self-test and client smoke on a CUDA-capable GPU; measured metrics are recorded in `docs/BUILD_AND_RUN.md` §10.
 - **Pascal CLI:** `_1500_TTS_CLI.exe --auto` passes 11/11 checks and automatically starts the service when `TTS_LF_ROOT` points to the service root.
 - **Pascal GUI demos:** both demos exit 0 against the real local service. `_1501_TTS_LF_Studio` synthesizes 3.496 s of 24 kHz audio (RTF 0.316, 62 waveform peaks). `_1502_TTS_LF_Dubbing` completes 3/3 lines (9.978 s total, average RTF 1.484). Fresh screenshots are 1280×840 and captured without a mouse cursor.
 - **Delphi compatibility:** `dcc32` and `dcc64` compile the Pascal client units including `TTS.Facade` with exit code 0. This is a compile-compatibility claim only; runtime validation uses FPC 3.2.2.
@@ -219,11 +220,12 @@ Build and run commands are in [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) �
 
 ## 7. Limitations and notes
 
-- `indextts2` remains disabled pending engine worker and environment integration; its main weights, the four `hf_cache/` auxiliary files, and w2v-BERT 2.0 are now published in ModelScope and included in the runtime manifest.
+- `indextts2` is enabled and GPU-verified on a CUDA GPU (Python 3.11, torch 2.6.0+cu124); its main weights, four `hf_cache/` auxiliary files, and w2v-BERT 2.0 are published in ModelScope and included in the runtime manifest. The worker stages `w2v-bert-2.0` under the expected `hf_cache/` path at startup.
 - GPT-SoVITS Chinese synthesis uses the `g2pw-model` manifest group (G2PWModel, 607.8 MB), published in `PassByYou888/tts-lf-gpt-sovits` and downloaded automatically by the model downloader.
-- Optional variant weights are listed under `optional_models` in `config/models.json` (26 groups, 220 files, about 128.1 GiB): the earlier seven groups (MeloTTS Korean, VoxCPM-0.5B, IndexTTS-1.5/2.5, GPT-SoVITS v2Pro/v3/v4/v5, Chatterbox upstream weights, and CosyVoice2 ONNX components) plus the 2026-12-22 extension groups: MeloTTS English base/v2, IndexTTS-1, CosyVoice-300M/SFT/Instruct, F5-TTS Base, five more Chatterbox multilingual variants (pt-BR, es-MX-LatAm, es-ES, pt-PT, hi), Drama-3, and the Qwen3-TTS 12 Hz family (1.7B Base/VoiceDesign/CustomVoice, 0.6B Base/CustomVoice, Tokenizer-12Hz). They are selectable with the downloader but are not enabled by default and have not been integrated into runtime workers.
-- The extended ModelScope repositories listed in [`docs/MODELSCOPE_DOWNLOAD_LINKS.md`](docs/MODELSCOPE_DOWNLOAD_LINKS.md) are grouped by integration state: Drama-3, Qwen3-TTS, F5-TTS, additional MeloTTS/Chatterbox/CosyVoice2/IndexTTS variants are available as optional manifest groups, while CosyVoice3, OpenAudio S1 Mini, Fish Speech 1.5, OpenVoiceV2, ChatTTS, and Fish S2 Pro remain standalone survey repositories outside the manifest.
-- The seven enabled engines were verified in the current Windows x64 environment; other platforms may require rebuilding runtime DLLs and engine environments.
+- Optional variant weights are listed under `optional_models` in `config/models.json` (43 groups, 588 files, about 167.1 GiB): the earlier seven groups (MeloTTS Korean, VoxCPM-0.5B, IndexTTS-1.5/2.5, GPT-SoVITS v2Pro/v3/v4/v5, Chatterbox upstream weights, and CosyVoice2 ONNX components), the 2026-12-22 extension groups (MeloTTS English base/v2, IndexTTS-1, CosyVoice-300M/SFT/Instruct, F5-TTS Base, five Chatterbox multilingual variants, Drama-3, and the Qwen3-TTS 12 Hz family), and the 2026-12-23 completion groups (MeloTTS English/Spanish/French/Japanese, Kokoro v1.0/zh-pth/zh-v1.1, VoxCPM1.5, Chatterbox Turbo and Mandarin, plus the standalone extended models CosyVoice3, OpenAudio S1 Mini, Fish Speech 1.5, F5-TTS Emilia-ZH-EN, OpenVoiceV2, ChatTTS, and Fish S2 Pro). They are selectable with the downloader, are skipped by default, and have not been integrated into runtime workers.
+- ModelScope repository integration is complete: all 43 optional groups and all 12 runtime groups are listed in `config/models.json` with self-hosted repositories and per-file hashes; the standalone extended models are downloaded into `models/extended/<name>` and are documented in [`docs/MODELSCOPE_DOWNLOAD_LINKS.md`](docs/MODELSCOPE_DOWNLOAD_LINKS.md).
+- GPU memory note: all engines are loaded lazily and retained by the service. On the 24 GB CUDA GPU, seven resident workers used about 20.6 GiB and loading all eight together exceeded VRAM. Use a 32 GB+ GPU for all eight resident engines, or run memory-heavy engines in separate service configurations when GPU memory is limited.
+- The eight enabled engines were verified in the current Windows x64 environment; other platforms may require rebuilding runtime DLLs and engine environments.
 - `spark-tts` weights are published under **CC-BY-NC-SA-4.0 (non-commercial only)**; the optional `f5-tts-base` group is **CC-BY-NC-4.0 (non-commercial only)**; `indextts2` / IndexTTS-2.5 weights follow Bilibili's separate model license; the IndexTTS-2 `hf_cache/semantic_codec_model.safetensors` auxiliary file is **CC-BY-NC-4.0 (non-commercial only)**; and optional `drama-3` uses the Fish Audio Community License (read its upstream LICENSE before any use). Check `THIRD_PARTY_NOTICES.md` before commercial use.
 - Demo screenshots are taken from the real running application. They contain no cursor or internal host information.
 
