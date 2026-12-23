@@ -49,7 +49,7 @@ The repository is **English-first**: documentation, demo interfaces, filenames, 
 - `requirements/` — pinned pip freeze files for each engine environment.
 - `scripts/` — runtime copy, engine source setup, model download, and service helpers.
 - `source-data/` — verification evidence (demo results/logs, client smoke logs, Delphi compile logs, service selftest outputs).
-- `docs/` — `BUILD_AND_RUN.md`, `MODEL_DEPLOYMENT.md`, `MODELSCOPE_DOWNLOAD_LINKS.md`, `API.md`, and `TTS_OPEN_SOURCE_SURVEY.md`.
+- `docs/` — `BUILD_AND_RUN.md`, `EXTRACT_SINGLE_ENGINE.md`, `MODEL_DEPLOYMENT.md`, `MODELSCOPE_DOWNLOAD_LINKS.md`, `API.md`, and `TTS_OPEN_SOURCE_SURVEY.md`.
 
 ---
 
@@ -128,6 +128,23 @@ python -X utf8 tests\lf_client_smoke.py ipc:tts kokoro
 ```
 
 The Python client smoke test sends `tts.info`, `tts.list_engines`, `tts.list_voices`, and `tts.synthesize`, verifies the response, then sends `tts.bye`. For Chinese synthesis, pass Chinese text or run the selftest with any engine whose `languages` list includes `zh`; the protocol is UTF-8 throughout.
+
+### 3.5 Use only one engine (single-engine extraction)
+
+If you want to deploy only one of the engines instead of the full multi-engine checkout, extract it with the canonical command. The extractor keeps the shared Python service shell and only the selected engine adapter, source, dependency freeze, engine configuration, filtered model manifest, and license files. Other engines are removed; models and virtual environments stay in `TTS_LAB_ROOT`.
+
+```powershell
+# 1. List the extractable engine IDs and their source requirements
+python -X utf8 scripts\extract_engine.py --list
+
+# 2. Extract one engine into a new or empty folder
+python -X utf8 scripts\extract_engine.py --engine melotts --out <new-empty-folder>
+
+# 3. Optional: give the extracted service its own endpoint when several run locally
+python -X utf8 scripts\extract_engine.py --engine melotts --out <new-empty-folder> --endpoint ipc:tts_melotts
+```
+
+Open the generated `README.md` in the extracted folder and follow its six-step acceptance line. The LingoFuse App, endpoint contract, and JSON API stay unchanged, so Pascal or other LingoFuse clients only need the matching endpoint. Full rules, engine specifics, and maintenance guidance are in [`docs/EXTRACT_SINGLE_ENGINE.md`](docs/EXTRACT_SINGLE_ENGINE.md).
 
 ---
 
@@ -240,6 +257,7 @@ TTS-LF original code and documentation are licensed under Apache-2.0. Third-part
 ## 9. Documentation
 
 - [`docs/BUILD_AND_RUN.md`](docs/BUILD_AND_RUN.md) — full build, environment, runtime, CLI, Delphi, and GUI demo instructions.
+- [`docs/EXTRACT_SINGLE_ENGINE.md`](docs/EXTRACT_SINGLE_ENGINE.md) — one-command single-engine extraction rules, engine list, six-step acceptance line, and endpoint sharing.
 - [`docs/MODELSCOPE_DOWNLOAD_LINKS.md`](docs/MODELSCOPE_DOWNLOAD_LINKS.md) — every ModelScope repository link, the beginner download walkthrough, and troubleshooting.
 - [`docs/MODEL_DEPLOYMENT.md`](docs/MODEL_DEPLOYMENT.md) — model manifest, ModelScope repositories, licenses, and checksum procedures.
 - [`docs/API.md`](docs/API.md) — protocol, error codes, Pascal/Python clients, and configuration reference.
