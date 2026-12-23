@@ -29,3 +29,25 @@ discover 'demo' begin
   output   = '..\..\Binary';
   intdir   = '..\..\..\Temp\dcu\${project}';
 end
+
+discover '..\..\demos\pascal' begin
+  depth    = 2;
+  kinds    = lpi;
+  missing  = generate;
+  existing = keep;
+  kind     = lcl;
+  unitpath = '.', '..\..\demos\pascal\common';
+  output   = '..\..\demos\pascal\Binary';
+  intdir   = '..\..\demos\pascal\Temp\dcu\${project}';
+end
+
+discover '..\..\source-data\delphi_compile' begin
+  depth     = 1;
+  kinds     = dproj;
+  missing   = generate;
+  existing  = keep;
+  kind      = console;
+  unitpath  = '..\..\clients\pascal', '..\..\source-data\delphi_compile';
+  output    = '..\..\source-data\delphi_compile\Binary';
+  intdir    = '..\Temp\dcu\${project}';
+end
