@@ -45,6 +45,9 @@ var
 
 type
   TTTSDubbingForm = class(TForm)
+    FMemo1: TMemo;
+    FMemo2: TMemo;
+    FMemo3: TMemo;
   private
     FMemos: array[0..2] of TMemo;
     FTimer: TTimer;
@@ -116,6 +119,8 @@ type
   end;
 
 implementation
+
+{$R *.lfm}
 
 const
   C_PANEL = TColor($002E1B16);
@@ -238,14 +243,9 @@ var
   i: Integer;
 begin
   inherited Create(AOwner);
-  BorderStyle := bsNone;
-  Position := poScreenCenter;
-  ClientWidth := 1280;
-  ClientHeight := 840;
-  Color := TColor($00120C0B);
-  DoubleBuffered := True;
-  KeyPreview := True;
-  Caption := 'Dubbing Studio';
+  FMemos[0] := FMemo1;
+  FMemos[1] := FMemo2;
+  FMemos[2] := FMemo3;
   FAuto := HasCmd('auto');
   FShotPath := CmdValue('shot', '');
   FEndpoint := CmdValue('endpoint', TTS_DEFAULT_ENDPOINT);
@@ -307,23 +307,6 @@ begin
   RFolderRight := MakeRect(1048, 706, 1224, 764);
   RCloseBtn := MakeRect(1224, 20, 1256, 52);
   RMinBtn := MakeRect(1186, 20, 1218, 52);
-
-  for i := 0 to 2 do
-    begin
-      FMemos[i] := TMemo.Create(Self);
-      FMemos[i].Parent := Self;
-      FMemos[i].BoundsRect := MakeRect(RCard[i].Left + 86, RCard[i].Top + 44,
-        RCard[i].Right - 86, RCard[i].Top + 102);
-      FMemos[i].BorderStyle := bsNone;
-      FMemos[i].Color := TColor($00120C0B);
-      FMemos[i].Font.Name := 'Microsoft YaHei UI';
-      FMemos[i].Font.Size := 13;
-      FMemos[i].Font.Color := C_TEXT;
-      FMemos[i].WordWrap := True;
-      FMemos[i].ScrollBars := ssNone;
-      FMemos[i].WantReturns := True;
-      FMemos[i].WantTabs := False;
-    end;
 
   FTimer := TTimer.Create(Self);
   FTimer.Enabled := False;

@@ -42,8 +42,8 @@ type
   end;
 
   TTTSStudioForm = class(TForm)
-  private
     FMemo: TMemo;
+  private
     FTimer: TTimer;
     FWorker: TStudioSynthThread;
     FMgr: TTTSServiceManager;
@@ -121,6 +121,8 @@ type
   end;
 
 implementation
+
+{$R *.lfm}
 
 const
   C_BG_TOP = TColor($00180C07);
@@ -227,14 +229,6 @@ end;
 constructor TTTSStudioForm.Create(AOwner: TComponent);
 begin
   inherited Create(AOwner);
-  BorderStyle := bsNone;
-  Position := poScreenCenter;
-  ClientWidth := 1280;
-  ClientHeight := 840;
-  Color := C_BG_BOT;
-  DoubleBuffered := True;
-  KeyPreview := True;
-  Caption := 'TTS-LF Voice Studio';
   FAuto := HasCmd('auto');
   FShotPath := CmdValue('shot', '');
   FSelectedEngine := 0;
@@ -301,20 +295,7 @@ begin
   RCloseBtn := MakeRect(1224, 20, 1256, 52);
   RMinBtn := MakeRect(1186, 20, 1218, 52);
 
-  FMemo := TMemo.Create(Self);
-  FMemo.Parent := Self;
-  FMemo.BoundsRect := MakeRect(74, 160, 744, 272);
-  FMemo.BorderStyle := bsNone;
-  FMemo.Color := TColorOf(9, 15, 29);
-  FMemo.Font.Name := 'Microsoft YaHei UI';
-  FMemo.Font.Size := 14;
-  FMemo.Font.Color := C_TEXT;
-  FMemo.WordWrap := True;
-  FMemo.ScrollBars := ssNone;
-  FMemo.WantReturns := True;
-  FMemo.WantTabs := False;
   FMemo.OnChange := @DoMemoChange;
-
   FTimer := TTimer.Create(Self);
   FTimer.Enabled := False;
   FTimer.Interval := 120;

@@ -1,0 +1,62 @@
+object TTSDubbingForm: TTTSDubbingForm
+  Left = 351
+  Height = 840
+  Top = 250
+  Width = 1280
+  BorderStyle = bsNone
+  Caption = 'Dubbing Studio'
+  ClientHeight = 840
+  ClientWidth = 1280
+  Color = 919300
+  KeyPreview = True
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  object FMemo1: TMemo
+    Left = 142
+    Height = 58
+    Top = 202
+    Width = 532
+    BorderStyle = bsNone
+    Color = 1182731
+    Font.Color = 16775419
+    Font.Height = -17
+    Font.Name = 'Microsoft YaHei UI'
+    Lines.Strings = (
+      'FMemo1'
+    )
+    ParentFont = False
+    TabOrder = 0
+  end
+  object FMemo2: TMemo
+    Left = 142
+    Height = 58
+    Top = 352
+    Width = 532
+    BorderStyle = bsNone
+    Color = 1182731
+    Font.Color = 16775419
+    Font.Height = -17
+    Font.Name = 'Microsoft YaHei UI'
+    Lines.Strings = (
+      'FMemo2'
+    )
+    ParentFont = False
+    TabOrder = 1
+  end
+  object FMemo3: TMemo
+    Left = 142
+    Height = 58
+    Top = 502
+    Width = 532
+    BorderStyle = bsNone
+    Color = 1182731
+    Font.Color = 16775419
+    Font.Height = -17
+    Font.Name = 'Microsoft YaHei UI'
+    Lines.Strings = (
+      'FMemo3'
+    )
+    ParentFont = False
+    TabOrder = 2
+  end
+end

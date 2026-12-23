@@ -1,0 +1,30 @@
+object TTSStudioForm: TTTSStudioForm
+  Left = 351
+  Height = 840
+  Top = 250
+  Width = 1280
+  BorderStyle = bsNone
+  Caption = 'TTS-LF Voice Studio'
+  ClientHeight = 840
+  ClientWidth = 1280
+  Color = clBlack
+  KeyPreview = True
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  object FMemo: TMemo
+    Left = 74
+    Height = 112
+    Top = 160
+    Width = 670
+    BorderStyle = bsNone
+    Color = 1904393
+    Font.Color = 16775408
+    Font.Height = -19
+    Font.Name = 'Microsoft YaHei UI'
+    Lines.Strings = (
+      'FMemo'
+    )
+    ParentFont = False
+    TabOrder = 0
+  end
+end
