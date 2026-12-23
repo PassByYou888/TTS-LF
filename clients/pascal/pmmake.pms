@@ -1,0 +1,31 @@
+# ===========================================================================
+# TTS-LF Pascal client/demo build script (Pascal Make / pmmake)
+#
+#   pmmake clients\pascal\pmmake.pms
+#   pmmake clients\pascal\pmmake.pms --build --mode=Release
+#
+# Covers the FPC CLI demo (tts_demo_cli.lpr -> .lpi) and the Delphi compile
+# smoke project (TTSDelphiCompileTest.dpr -> .dproj).  All paths are relative
+# to this script's folder, so the repository stays relocatable.
+# ===========================================================================
+
+defaults begin
+  kind        = console;
+  optimize    = 2;
+  debuginfo   = off;
+  modes       = Debug, Release;
+  defaultmode = Release;
+  emitpaths   = on;
+  scan        = off;
+end
+
+discover 'demo' begin
+  depth    = 1;
+  kinds    = both;
+  missing  = generate;
+  existing = correct;
+  kind     = console;
+  unitpath = '.';
+  output   = '..\..\Binary';
+  intdir   = '..\..\..\Temp\dcu\${project}';
+end

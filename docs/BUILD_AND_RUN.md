@@ -232,6 +232,8 @@ To stop the service through Pascal, use `ShutdownService`; on the Python side on
 
 ### 7.1 FPC 3.2.2 (runtime verified, L1)
 
+Pascal Make entry point: `pmmake clients\pascal\pmmake.pms --build --mode=Release` (omit `--build` to only generate or correct project files). It generates or corrects `clients\pascal\demo\tts_demo_cli.lpi` and `clients\pascal\demo\TTSDelphiCompileTest.dproj`; the Lazarus/FPC LPI build is verified, while the Delphi project still requires the external Z-core unit paths.
+
 The tested project lives at `<demos>\TTSPascal_Demo`; its `Common` directory is a copy of the 8 Pascal units in `clients\pascal\` (6 TTS client units plus LingoFuse import/helpers). `_1500_TTS_CLI\tts_demo_cli.lpr` matches the repository's `clients\pascal\demo\tts_demo_cli.lpr`. To compile directly in the repository:
 
 ```powershell

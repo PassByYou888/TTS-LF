@@ -170,6 +170,7 @@ Pascal clients use `clients/pascal/`:
 - `TTS.Client.pas` — `TTTSClient`: `Connect`, `Info`, `Health`, `ListEngines`, `ListVoices`, `Synthesize`, `Ping`, `Bye`, `ShutdownService`.
 - `TTS.Service.Manager.pas` — `TTTSServiceManager`: attach to an existing service or start `tts_lf_service.py` automatically. Script discovery order is `TTS_LF_ROOT`, then four levels above the executable, then the development repository.
 - `TTS.Facade.pas` — high-level `TTTSFacade` wrapper intended for application code that does not need LingoFuse details.
+- Pascal Make: `pmmake clients\pascal\pmmake.pms --build --mode=Release` generates or corrects `clients/pascal/demo/tts_demo_cli.lpi` and `clients/pascal/demo/TTSDelphiCompileTest.dproj` and builds the FPC/Lazarus project. The FPC/Lazarus path is verified; the Delphi project still needs the external Z-core unit paths.
 
 Minimal usage:
 
