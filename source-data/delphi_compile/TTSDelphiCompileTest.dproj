@@ -37,7 +37,7 @@
     <PropertyGroup Condition="'$(Base)'!=''">
         <DCC_DcuOutput>..\Temp\dcu\TTSDelphiCompileTest</DCC_DcuOutput>
         <DCC_ExeOutput>Binary</DCC_ExeOutput>
-        <DCC_UnitSearchPath>..\..\clients\pascal;.;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_UnitSearchPath>..\..\clients\pascal;..\..\clients\pascal\zcore;.;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
         <DCC_Namespace>System;System.Win;Xml;Data;Datasnap;Web;Soap;Winapi;$(DCC_Namespace)</DCC_Namespace>
         <DCC_E>false</DCC_E>
         <DCC_F>false</DCC_F>

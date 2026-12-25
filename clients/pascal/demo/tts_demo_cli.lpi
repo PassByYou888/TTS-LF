@@ -20,7 +20,7 @@
                     </Target>
                     <SearchPaths>
                         <IncludeFiles Value="$(ProjOutDir)"/>
-                        <OtherUnitFiles Value=".."/>
+                        <OtherUnitFiles Value="..;..\zcore"/>
                         <UnitOutputDirectory Value="..\..\..\Temp\dcu\tts_demo_cli"/>
                     </SearchPaths>
                     <CodeGeneration>
@@ -50,7 +50,7 @@
                     </Target>
                     <SearchPaths>
                         <IncludeFiles Value="$(ProjOutDir)"/>
-                        <OtherUnitFiles Value=".."/>
+                        <OtherUnitFiles Value="..;..\zcore"/>
                         <UnitOutputDirectory Value="..\..\..\Temp\dcu\tts_demo_cli"/>
                     </SearchPaths>
                     <CodeGeneration>
@@ -90,7 +90,7 @@
         </Target>
         <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value=".."/>
+            <OtherUnitFiles Value="..;..\zcore"/>
             <UnitOutputDirectory Value="..\..\..\Temp\dcu\tts_demo_cli"/>
         </SearchPaths>
         <CodeGeneration>

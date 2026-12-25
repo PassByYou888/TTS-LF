@@ -232,7 +232,7 @@ To stop the service through Pascal, use `ShutdownService`; on the Python side on
 
 ### 7.1 FPC 3.2.2 (runtime verified, L1)
 
-Pascal Make entry point: `pmmake clients\pascal\pmmake.pms --build --mode=Release` (omit `--build` to only generate or correct project files). It generates or corrects `clients\pascal\demo\tts_demo_cli.lpi` and `clients\pascal\demo\TTSDelphiCompileTest.dproj`; the Lazarus/FPC LPI build is verified, while the Delphi project still requires the external Z-core unit paths.
+Pascal Make entry point: `pmmake clients\pascal\pmmake.pms --build --mode=Release` (omit `--build` to only generate or correct project files). It generates or corrects `clients\pascal\demo\tts_demo_cli.lpi` and `clients\pascal\demo\TTSDelphiCompileTest.dproj`; the Lazarus/FPC LPI build is verified; the complete Z core units are bundled in `clients\pascal\zcore` and referenced by the generated projects, so no external Z core path is needed.
 
 The tested project lives at `<demos>\TTSPascal_Demo`; its `Common` directory is a copy of the 8 Pascal units in `clients\pascal\` (6 TTS client units plus LingoFuse import/helpers). `_1500_TTS_CLI\tts_demo_cli.lpr` matches the repository's `clients\pascal\demo\tts_demo_cli.lpr`. To compile directly in the repository:
 
@@ -243,7 +243,7 @@ New-Item -ItemType Directory -Force -Path .\Temp\dcu, .\Binary | Out-Null
 # -Fu paths: clients\pascal, LingoFuse Pascal binding directory (for example <workspace>\rootlink\LingoFuse\pascal)
 & '<Lazarus>\fpc\3.2.2\bin\x86_64-win64\fpc.exe' -Mdelphi `
   -Fu"<repos>\TTS-LF\clients\pascal" `
-  -Fu'<workspace>\rootlink' `
+  -Fu'<repos>\TTS-LF\clients\pascal\zcore' `
   -Fu'<workspace>\rootlink\LingoFuse\pascal' `
   -FU"<repos>\TTS-LF\Temp\dcu" `
   -o"<repos>\TTS-LF\Binary\tts_demo_cli.exe" `

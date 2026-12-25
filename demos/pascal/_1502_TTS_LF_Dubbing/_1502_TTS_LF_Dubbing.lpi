@@ -51,7 +51,7 @@
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir)"/>
-      <OtherUnitFiles Value="..\..\..\clients\pascal;..\common"/>
+      <OtherUnitFiles Value="..\..\..\clients\pascal;..\common;..\..\..\clients\pascal\zcore"/>
       <UnitOutputDirectory Value="..\Temp\dcu\_1502_TTS_LF_Dubbing"/>
     </SearchPaths>
     <Parsing>
