@@ -2,9 +2,9 @@
 
 > **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/capability/tts-studio.html](https://zpascal.net/capability/tts-studio.html) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/TTS-LF/issues)
 
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
 
 > **Development philosophy: human-centered, amplified by AI.** All of Lao Zhang's projects follow this principle: without AI, people can still take over and continue development. For example, you can take this repository's code and continue development entirely without AI, using the source code, documentation, and conventional engineering workflows. AI is an accelerator, not a gate to taking over the project.
-
 
 [TTS-LF](https://gitee.com/passbyyou888/TTS-LF) is a local, offline-friendly multi-engine text-to-speech service for Windows x64. It exposes a UTF-8 JSON service over LingoFuse IPC and ships Pascal client units plus two LCL graphical demos.
 
@@ -311,7 +311,6 @@ Grouped by project source-files:
 ---
 
 ## 13. Screenshots
-
 
 Real screenshots from the running LCL demos (1280×840, no mouse cursor).
 
