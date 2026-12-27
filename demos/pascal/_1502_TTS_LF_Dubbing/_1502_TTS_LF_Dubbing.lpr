@@ -5,11 +5,12 @@ program _1502_TTS_LF_Dubbing;
 
 uses
   Interfaces, Forms, TTSDubbing.Form;
+{$R *.res}
 
 var
   DubbingForm: TTTSDubbingForm;
 begin
-  RequireDerivedFormResource := False;
+  RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'Dubbing Studio';

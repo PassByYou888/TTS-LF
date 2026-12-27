@@ -20,6 +20,7 @@ object TTSDubbingForm: TTTSDubbingForm
     Color = 1182731
     Font.Color = 16775419
     Font.Height = -17
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Microsoft YaHei UI'
     Lines.Strings = (
       'FMemo1'
@@ -36,6 +37,7 @@ object TTSDubbingForm: TTTSDubbingForm
     Color = 1182731
     Font.Color = 16775419
     Font.Height = -17
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Microsoft YaHei UI'
     Lines.Strings = (
       'FMemo2'
@@ -52,6 +54,7 @@ object TTSDubbingForm: TTTSDubbingForm
     Color = 1182731
     Font.Color = 16775419
     Font.Height = -17
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Microsoft YaHei UI'
     Lines.Strings = (
       'FMemo3'

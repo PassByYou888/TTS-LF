@@ -20,6 +20,7 @@ object TTSStudioForm: TTTSStudioForm
     Color = 1904393
     Font.Color = 16775408
     Font.Height = -19
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Microsoft YaHei UI'
     Lines.Strings = (
       'FMemo'

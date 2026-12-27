@@ -5,11 +5,12 @@ program _1501_TTS_LF_Studio;
 
 uses
   Interfaces, Forms, TTSStudio.Form;
+{$R *.res}
 
 var
   StudioForm: TTTSStudioForm;
 begin
-  RequireDerivedFormResource := False;
+  RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'TTS-LF Voice Studio';
